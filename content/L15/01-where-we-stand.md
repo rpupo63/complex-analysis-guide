@@ -1,14 +1,12 @@
 ---
 id: q1
-slide: Slide 2
+slide: Slide 1
 title: Where we stand
 ---
 
-<p>The Riemann mapping theorem (@thm:riemann-mapping-theorem-general, Lecture 14) gives a conformal map of every nonempty simply connected open set $\Omega\ne\mathbb C$ onto $D(0,1)$. Composed with the inverse of the Cayley map (@prop:cayley-map), it gives one onto $\Omega$ from the upper half-plane $\mathbb H$. The explicit maps so far are affine maps, powers, $e^z$, $\log z$, the Cayley map $C$ and the automorphisms $\varphi_a$ (@def:automorphism-varphi-a). They are enough for sectors, strips and half-disks (@sec:n11).</p>
-<p>This lecture covers:</p>
+<p>The maximum principle controls a harmonic or holomorphic function on a bounded region by its values on the boundary (@cor:maximum-principle, @lem:maximum-modulus). This lecture does two things with it.</p>
 <ul>
-<li>the method of images and the reflection principle, which extend a function across a segment;</li>
-<li>the Schwarz–Christoffel formula, an explicit conformal map of $\mathbb H$ onto a polygon;</li>
-<li>examples: a half-strip, triangles, rectangles, and a doubly periodic function;</li>
-<li>electrostatics: the field near a corner, and at the edge of a capacitor.</li>
+<li><b>Reflection</b> (Slides 2–8). A harmonic function that is $0$ on a real segment, or a holomorphic function that is real there, extends across the segment by a mirror image. The proof solves a Dirichlet problem on a square and uses the maximum principle. Lines and circles work in the same way, through the Cayley map (@prop:cayley-map).</li>
+<li><b>Bounds</b> (Slides 9–15). Borel–Carathéodory bounds $|f|$ by an upper bound for $\operatorname{Re}f$ alone. Hadamard's three circles theorem says that $\log\class{ntn-Mr}{M}(r)$ is a convex function of $\log r$. Phragmén–Lindelöf extends the maximum principle to a strip, which is unbounded, under a growth condition. The three lines theorem is its convexity form.</li>
 </ul>
+<p>The last sections are a supplement from an earlier, unofficial handout: the method of images, conformal maps onto polygons (the Schwarz–Christoffel formula) and two problems from electrostatics.</p>

@@ -9,5 +9,5 @@ Steps 2, 3 and 5 of the proof show more: among all injective holomorphic $F:\Ome
 :::
 
 ::: remark {#rem:what-is-not-proved name="what is not proved here"}
-Two cited results remain. @fact:simply-connected-sets-satisfy-c is used for the grid regions $V_n$ and for the square roots. Carathéodory's theorem on boundary behaviour (@sec:n17) is not needed for the theorem, but Lecture 15 uses it for polygons (@fact:caratheodory).
+Two cited results remain. @fact:simply-connected-sets-satisfy-c is used for the grid regions $V_n$ and for the square roots. Carathéodory's theorem on boundary behaviour (@sec:n17) is not needed for the theorem, but the supplement to Lecture 15 uses it for polygons (@fact:caratheodory).
 :::

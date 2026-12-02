@@ -481,3 +481,67 @@ groups:
     - (C) is necessary; star-shaped sets satisfy (C)
     - - prop:c-is-necessary
       - lem:star-shaped-sets-satisfy-c
+- title: Lecture 15
+  rows:
+  - - derived
+    - Reflection for harmonic and holomorphic functions; lines and circles; the cut plane
+    - - thm:harmonic-reflection
+      - thm:schwarz-reflection
+      - cor:reflection-in-a-line
+      - cor:reflection-in-a-circle
+      - prop:the-cut-plane
+      - cor:consequences-of-reflection
+  - - derived
+    - Borel–Carathéodory; three circles; Phragmén–Lindelöf; three lines
+    - - thm:borel-caratheodory
+      - lem:maximum-modulus-on-a-bounded-region
+      - thm:three-circles
+      - thm:phragmen-lindelof
+      - cor:three-lines
+  - - derived
+    - 'Supplement: Schwarz–Christoffel formula and its converse'
+    - - thm:schwarz-christoffel
+      - thm:schwarz-christoffel-converse
+- title: Lecture 16
+  rows:
+  - - defined
+    - Univalent functions; the classes $\mathcal S$ and $\Sigma$
+    - - def:univalent
+      - def:class-sigma
+  - - derived
+    - Koebe function; area theorem; odd square roots; Bieberbach; Koebe one-quarter
+    - - prop:the-koebe-function
+      - thm:area-theorem
+      - lem:area-as-a-contour-integral
+      - lem:odd-square-root
+      - thm:bieberbach
+      - thm:koebe-one-quarter
+      - cor:koebe-for-any-univalent
+- title: Lecture 17
+  rows:
+  - - defined
+    - Mellin transform
+    - - def:mellin-transform
+  - - derived
+    - Blaschke condition (disk and half-plane); Mellin inversion
+    - - thm:blaschke-condition
+      - cor:blaschke-half-plane
+      - thm:mellin-inversion
+  - - derived
+    - Müntz–Szász theorem
+    - - thm:muntz
+      - prop:muntz-density-in-l2
+      - prop:muntz-blaschke-product
+- title: Lecture 18
+  rows:
+  - - derived
+    - Picard's little theorem; Bloch's theorem; Bloch at every scale
+    - - thm:picard-little
+      - thm:bloch
+      - cor:bloch-at-every-scale
+  - - derived
+    - $F=\cosh^2H$; the grid $\Gamma$; an injective disk; a good disk
+    - - lem:picard-cosh-squared
+      - lem:picard-grid
+      - lem:bloch-injective-disk
+      - lem:bloch-good-disk

@@ -34,5 +34,5 @@ But $F\circ f_n^{-1}$ maps $D(0,1)$ into itself and $0$ to $0$, so by the Schwar
 :::
 
 ::: remark {#rem:the-whole-sequence-converges name="the whole sequence converges"}
-Not just a subsequence: $f_n\to f$ uniformly on compact subsets of $\Omega$. Otherwise some compact $K$, some $\varepsilon\gt0$ and a subsequence would have $\max_K|f_n-f|\ge\varepsilon$. Applying steps 4 and 5 to that subsequence gives a further subsequence converging to a conformal map of $\Omega$ onto the disk with the same normalization, which is $f$ by @prop:uniqueness: a contradiction. So the Riemann map is the limit of the Riemann maps of the grid regions, as Lecture 15's first slide says: the proof constructs the map.
+Not just a subsequence: $f_n\to f$ uniformly on compact subsets of $\Omega$. Otherwise some compact $K$, some $\varepsilon\gt0$ and a subsequence would have $\max_K|f_n-f|\ge\varepsilon$. Applying steps 4 and 5 to that subsequence gives a further subsequence converging to a conformal map of $\Omega$ onto the disk with the same normalization, which is $f$ by @prop:uniqueness: a contradiction. So the Riemann map is the limit of the Riemann maps of the grid regions, as the unofficial Lecture 15 handout says: the proof constructs the map.
 :::

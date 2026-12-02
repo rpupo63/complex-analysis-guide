@@ -1,7 +1,7 @@
 <header>
-  <div class="eyebrow">A textbook companion · Lectures 1–15</div>
+  <div class="eyebrow">A textbook companion · Lectures 1–18</div>
   <h1>Holomorphic Functions</h1>
-  <p class="lede">A textbook built from the slides of a thirteen-lecture course in complex analysis. Part I asks whether a harmonic function is determined by, and can be found from, its boundary values, and answers with finite elements. Part II develops Cauchy's integral theory. Part III uses it to compute integrals and Fourier transforms and to prove the sampling theorem. Part IV studies entire functions through their zeros, ending with the Gamma function. Part V studies conformal maps and closes the circle: the solution of Part I's Dirichlet problem produces the Riemann map.</p>
+  <p class="lede">A textbook built from the slides of a course in complex analysis. Part I asks whether a harmonic function is determined by, and can be found from, its boundary values, and answers with finite elements. Part II develops Cauchy's integral theory. Part III uses it to compute integrals and Fourier transforms and to prove the sampling theorem. Part IV studies entire functions through their zeros, ending with the Gamma function. Part V studies conformal maps and closes the circle: the solution of Part I's Dirichlet problem produces the Riemann map. Part VI asks what injectivity, density and omitted values force: Bieberbach and Koebe, Müntz, and Picard.</p>
 <p>The main text follows the slides one by one, with every step justified. Background the slides take for granted is collected in a lettered appendix.</p>
 </header>
 
@@ -25,7 +25,7 @@
 <p>After any jump, the <b>Back</b> button in the corner returns you to where you clicked, one step at a time. Each appendix entry lists every place that cites it, and the outside references (Wikipedia and similar) are kept there.</p>
 
 <h3 id="roadmap">How the course fits together</h3>
-<p>The course was taught as a sequence of self-contained lectures. Read as a book, it falls into five parts.</p>
+<p>The course was taught as a sequence of self-contained lectures. Read as a book, it falls into six parts.</p>
 <div class="tbl"><table class="roadmap">
 <thead><tr><th>Part</th><th>Question</th><th>Answer</th></tr></thead>
 <tbody>
@@ -56,7 +56,7 @@
 </tbody></table></div>
 
 <h3 id="problems">Homework and practice midterms</h3>
-<p>Every problem from the two homework sets and the three practice midterms appears as an exercise, placed in the section that supplies the last tool it needs. Each has a hidden hint (the official hint where the sheet gives one) and a full solution. The practice midterms share a pattern: Problem 1 is a trigonometric integral by residues (Lecture 8), Problem 2 is growth bounds and the identity theorem (Lectures 6 and 10), Problem 3 is Rouché (Lecture 11), and Problem 4 is conformal maps and the Schwarz lemma (Lecture 12).</p>
+<p>Every problem from the four homework sets and the three practice midterms appears as an exercise, placed in the section that supplies the last tool it needs. Each has a hidden hint (the official hint where the sheet gives one) and a full solution. The practice midterms share a pattern: Problem 1 is a trigonometric integral by residues (Lecture 8), Problem 2 is growth bounds and the identity theorem (Lectures 6 and 10), Problem 3 is Rouché (Lecture 11), and Problem 4 is conformal maps and the Schwarz lemma (Lecture 12).</p>
 {{problems-table}}
 <h3>Contents</h3>
 {{toc}}<p class="toc-unit">Reference</p>

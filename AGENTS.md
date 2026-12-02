@@ -1,6 +1,6 @@
 # AGENTS.md: Complex Analysis Companion
 
-This repo (`Complex Analysis/guide/`) is the source for a one-page HTML textbook of a complex analysis course (Lectures 1–15; Lecture 14 is reconstructed, not from slides). `python build.py` turns the source into `build/guide.html` (TeX still in it; MathJax 3.2.2 typesets it in the browser). `node tools/prerender.mjs` then typesets every formula at build time into `build/index.html`, the published page: self-contained, with no MathJax script (only the fonts load from a CDN). `just build` runs both.
+This repo (`Complex Analysis/guide/`) is the source for a one-page HTML textbook of a complex analysis course (Lectures 1–18; Lecture 14 is reconstructed, not from slides). `python build.py` turns the source into `build/guide.html` (TeX still in it; MathJax 3.2.2 typesets it in the browser). `node tools/prerender.mjs` then typesets every formula at build time into `build/index.html`, the published page: self-contained, with no MathJax script (only the fonts load from a CDN). `just build` runs both.
 
 ## Rules
 
@@ -17,12 +17,12 @@ This repo (`Complex Analysis/guide/`) is the source for a one-page HTML textbook
 | Path | What it holds |
 |---|---|
 | `content/front.md` | Header, "How to read this guide", roadmap text, threads, techniques, problem-table intro. `{{roadmap-rows}}`, `{{problems-table}}` and `{{toc}}` are generated. |
-| `content/parts.yaml` | Parts P1–P5: numeral, title, lecture list, `motivation`, intro, roadmap question and answer. |
+| `content/parts.yaml` | Parts P1–P6: numeral, title, lecture list, `motivation`, intro, roadmap question and answer. |
 | `content/LNN/lecture.md` | Lecture title (`toc:` if the contents line differs), overview box (`motivation`, `goal`, `main_results`, `uses`, `used_later`), body text. |
 | `content/LNN/KK-slug.md` | One file per section, in order. Front matter has `id` (historical, e.g. `x16`, `s20`; never change it), `slide`, `title` and an optional `toc`. The file order sets the section number. |
 | `content/index.yaml` | Index of the main text: groups of `[status, description, [labels]]`. |
 | `exercises/*.md` | Homework and practice-midterm problems (see "Adding things"). |
-| `appendix/*.md`, `appendix/parts.yaml` | Appendix entries A1–E20 (front matter `id`, `title`, `status` list) and the intros of parts A–E. |
+| `appendix/*.md`, `appendix/parts.yaml` | Appendix entries A1–E21 (front matter `id`, `title`, `status` list) and the intros of parts A–E. |
 | `notation.yaml` | Notation entries, in order of first definition. |
 | `figures/*.svg` | Inline SVG figures, included with `{{fig:NAME}}`. |
 | `theme/` | `page.html` skeleton, `style.css`, `mathjax-config.js`, `guide.js` (`__NOTE__` is replaced by the notation JSON). |
@@ -35,12 +35,13 @@ This repo lives at `Complex Analysis/guide/`. Next to it, `Complex Analysis/Comp
 | Material | Path (from this repo) | Covered in the guide by |
 |---|---|---|
 | Lecture N slides | `../Complex/lectureNN.pdf` (PDF page = slide number) | `content/LNN/`; each section's `slide:` front matter names its slides |
-| Homework 1 / Homework 2 / Homework 3 | `../Complex/hw.pdf`, `../Complex/hw2.pdf`, `../Complex/hw3.pdf` | `exercises/hw1-*.md`, `exercises/hw2-*.md`, `exercises/hw3-*.md` |
+| Homework 1 / Homework 2 / Homework 3 / Homework 4 | `../Complex/hw.pdf`, `../Complex/hw2.pdf`, `../Complex/hw3.pdf`, `../Complex/hw4.pdf` | `exercises/hw1-*.md` … `exercises/hw4-*.md` |
 | Practice midterms 1–3 | `../Complex/practice-midterm-K.pdf` | `exercises/pmK-*.md` |
 | FreeFEM (teacher's files) | `../Complex/FreeFEM/` | `exercises/hw1-optional-freefem-bonus.md` |
 | Coin-change handout (not in the teacher's repo) | `../handouts/coin_counting.pdf` | §6.20, `content/L06/20-worked-example-making-change.md` |
-| Lecture 15 slides, "Reflection and polygons" (not in the teacher's repo; **unverified, may be wrong in places**) | `../handouts/lecture15.pdf` | `content/L15/`. Do not copy these slides blindly: check each claim. Where a slide is wrong, the guide corrects it in a remark named "correction to the slide" (`grep -l 'correction to the slide' content/L15/*.md`). If the teacher later adds `../Complex/lecture15.pdf`, compare it with this file and switch the source. |
-| Lecture 14 (no slides exist) | none | `content/L14/`, reconstructed: the general Riemann mapping theorem, which Lecture 15's slide 2 assumes. Section `slide:` fields say "Reconstructed". If real Lecture 14 slides appear, replace this lecture with them. |
+| Lecture 15 slides, "Reflection and bounds" (official) | `../Complex/lecture15.pdf` | `content/L15/01`–`10` |
+| Unofficial Lecture 15 handout, "Reflection and polygons" (**unverified, may be wrong in places**) | `../handouts/lecture15.pdf` | Its reflection slides match the official ones (`content/L15/02`–`04`). Its other material is kept as a supplement, `content/L15/11`–`21`, with `slide:` fields "Handout slide N". Where the handout is wrong, the guide corrects it in a remark named "correction to the slide" (`grep -l 'correction to the slide' content/L15/*.md`). |
+| Lecture 14 (no slides exist) | none | `content/L14/`, reconstructed: the general Riemann mapping theorem, which Lecture 16's slide 2 assumes. Section `slide:` fields say "Reconstructed". If real Lecture 14 slides appear, replace this lecture with them. |
 | Beto's own FreeFEM work | `../freefem-work/` | not part of the guide |
 
 Read PDFs with `pdftotext -layout FILE -`; look at the page image when formulas come out garbled. The build never reads them.
@@ -114,7 +115,7 @@ Let $f,g$ be holomorphic on a [connected](apx:C4) open set $U$ ...
 
 - **An item:** add a directive to the right section file. The number is assigned automatically.
 - **A section:** add a file `content/LNN/KK-slug.md` with a new unique `id`. Later section files must be renamed so the file order stays correct. Adding a section renumbers the later sections of that lecture, and the TOC updates itself.
-- **An exercise:** add a file `exercises/<hw1|hw2|hw3|pm1|pm2|pm3>-<problem>.md` with front matter `label`, `source` (for example "Homework 2, Problem 1(b)"; separate several sources with "; "), `title`, `placement` and `order`. A solution that is not written yet says `TBD` and names the items it will use.
+- **An exercise:** add a file `exercises/<hw1|hw2|hw3|hw4|pm1|pm2|pm3>-<problem>.md` with front matter `label`, `source` (for example "Homework 2, Problem 1(b)"; separate several sources with "; "), `title`, `placement` and `order`. A solution that is not written yet says `TBD` and names the items it will use.
   - `placement` is the id of the section that supplies the last tool the exercise needs.
   - `order` sets the position among the exercises placed in the same section.
   - The body is the statement, followed by `<details class="sol"><summary>Hint</summary>…</details>` and `<details class="sol"><summary>Solution</summary>…</details>`.
