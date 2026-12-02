@@ -23,11 +23,11 @@ The Cayley map satisfies $C(\bar w)=\dfrac{\bar w-i}{\bar w+i}=1/\overline{C(w)}
 <ul>
 <li>If $f(x)\ne a+r$, then $f\ne a+r$ on $D^+\cup(D\cap\mathbb R)$ for a small disk $D$ about $x$, by continuity. There $E:=C^{-1}\big((f-a)/r\big)$ is holomorphic on $D^+$, continuous up to $D\cap\mathbb R$, and real on $D\cap\mathbb R$. Extend $E$ by @thm:schwarz-reflection and put $F:=a+r\,C(E)$, which equals $f$ on $D^+$. Then
 \[ F(\bar z)=a+r\,C\big(\overline{E(z)}\big)=a+\frac{r}{\overline{C(E(z))}}=a+\frac{r^2}{\overline{F(z)-a}}. \]</li>
-<li>If $f(x)=a+r$, do the same with $C^{-1}\big((a-f)/r\big)$, which is defined near $x$, since $(a-f(x))/r=-1$.</li>
+<li>If $f(x)=a+r$, do the same with $E:=C^{-1}\big((a-f)/r\big)$, which is defined near $x$, since $(a-f(x))/r=-1$, and put $F:=a-r\,C(E)$. The same computation gives the same formula for $F(\bar z)$.</li>
 </ul>
 The local extensions agree where they overlap, since each is given on $\Omega^-$ by the displayed formula. $F$ has a pole exactly where $F(z)=a$ for $z\in\Omega^+$, at $\bar z$.
 :::
 
 ::: example {#eg:the-cayley-map-by-reflection name="the Cayley map"}
-$C$ maps $\mathbb R$ into the unit circle, and $C(\bar z)=\dfrac{\bar z-i}{\bar z+i}=1/\overline{C(z)}$: its pole $-i$ is the mirror image of its zero $i$.
+$|C(z)|=1$ exactly for real $z$: $|z-i|=|z+i|$ says that $z$ is equidistant from $i$ and $-i$, that is, $z\in\mathbb R$. Also $C(\bar z)=\dfrac{\bar z-i}{\bar z+i}=1/\overline{C(z)}$: its pole $-i$ is the mirror image of its zero $i$.
 :::

@@ -16,7 +16,7 @@ Let $f$ be holomorphic near $|z|\le R$, let $A:=\max_{|z|=R}\operatorname{Re}f(z
 If $f$ is constant, then $f\equiv f(0)=0$ and there is nothing to prove. Let $f$ be non-constant.
 <ol>
 <li><em>$\operatorname{Re}f\lt A$ on $D(0,R)$.</em> $\operatorname{Re}f$ is harmonic (@prop:if-satisfy-the-cauchy-riemann). It is not constant: otherwise $\operatorname{Im}f$ would be constant too, by the Cauchy–Riemann equations (@thm:cauchy-riemann), and $f$ would be constant. By the maximum principle (@cor:maximum-principle) $\operatorname{Re}f\le A$ on the closed disk, and by @thm:strong-maximum-principle the value $A$ is not taken inside. In particular $A\gt\operatorname{Re}f(0)=0$.</li>
-<li><em>A map into the unit disk.</em> If $\operatorname{Re}w\lt A$, then $w$ is closer to $0$ than to $2A$, because the perpendicular bisector of $0$ and $2A$ is the line $\operatorname{Re}w=A$. So $|w|\lt|2A-w|$. Hence $2A-f\ne0$ on $D(0,R)$, and
+<li><em>A map into the unit disk.</em> If $\operatorname{Re}w\lt A$, then $w$ is closer to $0$ than to $2A$, because the perpendicular bisector of $0$ and $2A$ is the line $\operatorname{Re}w=A$. (The slide's picture: the half-plane $\operatorname{Re}w\lt A$ lies on the side of the vertical line through $A$ that contains $0$.) So $|w|\lt|2A-w|$. Hence $2A-f\ne0$ on $D(0,R)$, and
 \[ g:=\frac{f}{2A-f} \]
 is holomorphic on $D(0,R)$, with $|g|\lt1$ and $g(0)=0$.</li>
 <li><em>Schwarz lemma.</em> Applied to $z\mapsto g(Rz)$ on $D(0,1)$, @thm:schwarz-lemma gives $|g(Rz)|\le|z|$, that is, $|g(z)|\le|z|/R$ for $|z|\lt R$.</li>

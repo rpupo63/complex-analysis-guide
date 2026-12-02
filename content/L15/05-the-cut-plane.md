@@ -4,6 +4,8 @@ slide: Slide 7
 title: The cut plane
 ---
 
+<p>The slide's figure shows $\mathbb H$ above, $-\mathbb H$ below, and the interval $I$ between $\alpha$ and $\beta$ on the real line; the two rays outside $I$ are removed.</p>
+
 <p>@thm:schwarz-reflection starts from a symmetric open set $\Omega$. Often only the upper half-plane $\mathbb H$ and an interval $I$ of the real line are given. The slide builds the largest symmetric set that fits.</p>
 
 ::: proposition {#prop:the-cut-plane name="the cut plane"}

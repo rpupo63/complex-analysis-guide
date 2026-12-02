@@ -8,6 +8,7 @@ toc: 'Steps 3 and 4: the grid Γ'
 ::: lemma {#lem:picard-grid name="the grid $\Gamma$"}
 For $n\ge1$ let $b_n:=\log\big(\sqrt n+\sqrt{n-1}\big)$, and let
 \[ \Gamma:=\{\pm b_n+2\pi ik:\ n\ge1,\ k\in\mathbb Z\}. \]
+The slide's figure plots these points for $n\le15$, $|k|\le1$: three horizontal rows at heights $0,\pm2\pi$, each spreading out from $0$ with gaps shrinking like $\frac1{2n}$ (as $b_n\approx\frac12\log(4n)$).
 <ol>
 <li>$\cosh^2$ takes the value $n$ at each point $\pm b_n+2\pi ik$.</li>
 <li>Every disk of radius $4$ meets $\Gamma$.</li>

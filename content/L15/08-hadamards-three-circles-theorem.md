@@ -22,6 +22,8 @@ Let $0\lt r_1\lt r_2$, let $f$ be holomorphic near the closed annulus $r_1\le|z|
 \[ \class{ntn-Mr}{M}(r)\le\class{ntn-Mr}{M}(r_1)^{1-\lambda}\,\class{ntn-Mr}{M}(r_2)^{\lambda}. \]
 Equivalently, if $f\not\equiv0$, then $\log\class{ntn-Mr}{M}(r)$ is a convex function of $\log r$ on $[\log r_1,\log r_2]$.
 :::
+
+<p>The slide's figure plots $\log\class{ntn-Mr}{M}$ against $\log r$ between $\log r_1$ and $\log r_2$: the graph lies below the chord joining its endpoints.</p>
 ::: proof
 If $f\equiv0$ there is nothing to prove. Otherwise $f$ is not identically $0$ on either boundary circle (@thm:identity-theorem-l10, on a connected open neighbourhood of the annulus), so $M_1:=\class{ntn-Mr}{M}(r_1)\gt0$ and $M_2:=\class{ntn-Mr}{M}(r_2)\gt0$.
 <ol>

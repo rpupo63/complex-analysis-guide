@@ -26,6 +26,8 @@ So $k$ is the composite of three maps.</li>
 All three maps are bijections, so $k$ is injective on $D$ with $k(D)=\mathbb C\setminus(-\infty,-\frac14]$. Also $k(0)=0$ and $k'(0)=a_1=1$, so $k\in\mathcal S$.
 :::
 
+<p>The slide's figure shows the images of the circles $|z|=r$ and of the radii under $k$. As $r\to1$ the image curves fill the plane minus the slit $(-\infty,-\frac14]$; the radius ending at $z=-1$ maps onto the part of the slit's complement on the negative axis, $(-\frac14,0]$, since $k(-t)=-t/(1+t)^2$ decreases from $0$ to $-\frac14$.</p>
+
 ::: plain
 <p>The Koebe function is injective on the disk and fills the plane except for one ray. Its coefficients are $1,2,3,\dots$. It will show that the bounds of this lecture cannot be improved.</p>
 :::

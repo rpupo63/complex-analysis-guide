@@ -27,3 +27,5 @@ Let $U$, $V$, $W$ be open.<br>
 :::
 
 <p>Consequences. If $W$ is connected and $U\ne\emptyset$, a continuation of $f$ to $W$ is unique, if it exists; so it makes sense to speak of <em>the</em> continuation. And <b>identities continue</b>: $\sin^2z+\cos^2z-1$ is entire and vanishes on $\R$, hence on $\mathbb C$.</p>
+
+<p>Continuation along a curve, through a chain of overlapping disks, and its use for differential equations: [placeholder summary](apx:E22) of the lecture of 2 December 2026.</p>

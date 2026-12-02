@@ -15,7 +15,7 @@ The terms are bounded by $\class{ntn-pn}{p}(m)e^{(n-m)t}$, which is summable (@p
 :::
 <p>This is Cauchy's coefficient formula of @thm:power-series, $\class{ntn-pn}{p}(n)=\frac1{2\pi i}\oint_{|z|=e^{-t}}\class{ntn-Pz}{P}(z)z^{-n-1}dz$, written with $z=e^{-t+i\theta}$, $dz=iz\,d\theta$ and $z^{-n}=e^{n\class{ntn-tau}{\tau}}$.</p>
 <p>The integrand has modulus $e^{nt}|\class{ntn-Pz}{P}(e^{-t+i\theta})|$. Since $|\class{ntn-Pz}{P}(z)|\le\sum \class{ntn-pn}{p}(m)|z|^m=\class{ntn-Pz}{P}(|z|)$, with equality at $\theta=0$, it is largest at $\theta=0$, and in fact sharply peaked there.</p>
-<figure>{{fig:f14-1}}<figcaption>Blue: $\log|\class{ntn-Pz}{P}(e^{-t+i\theta})|$ for $n=1000$, $t=\pi/\sqrt{6n}$. Red dashed: the formula of @lem:lemma-a, which uses only the pole at $z=1$. The peaks at other roots of unity are much lower.</figcaption></figure>
+<figure>{{fig:f14-1}}<figcaption>Blue: $\log|\class{ntn-Pz}{P}(e^{-t+i\theta})|$ for $n=1000$, $t=\pi/\sqrt{6n}$. Red dashed: the formula of @lem:lemma-a, which uses only the pole at $z=1$. The peaks at other roots of unity, such as $z=-1$ and $z=ie^{2\pi i/3}$ (labelled on the slide), are much lower.</figcaption></figure>
 <p>The plan (the [circle method](apx:E19) of Hardy and Ramanujan) splits the circle in two:</p>
 <ul>
 <li><b>Major arc</b> $|\theta|\le t$: near $z=1$, where @lem:lemma-a gives a precise formula for $P$.</li>
