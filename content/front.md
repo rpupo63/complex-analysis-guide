@@ -55,14 +55,14 @@
 <tr><td>Choose the radius to balance growth against decay</td><td>@cor:cauchys-estimate, @thm:upper-bound, @cor:counting-zeros, @thm:zeros-versus-order</td></tr>
 </tbody></table></div>
 
-<h3 id="problems">Homework and practice midterms</h3>
-<p>Every problem from the four homework sets and the three practice midterms appears as an exercise, placed in the section that supplies the last tool it needs. Each has a hidden hint (the official hint where the sheet gives one) and a full solution. The practice midterms share a pattern: Problem 1 is a trigonometric integral by residues (Lecture 8), Problem 2 is growth bounds and the identity theorem (Lectures 6 and 10), Problem 3 is Rouché (Lecture 11), and Problem 4 is conformal maps and the Schwarz lemma (Lecture 12).</p>
+<h3 id="problems">Homework, practice midterms and practice finals</h3>
+<p>Every problem from the four homework sets, the three practice midterms and the two practice finals appears as an exercise, placed in the section that supplies the last tool it needs. Each has a hidden hint (the official hint where the sheet gives one) and a full solution. The practice midterms share a pattern: Problem 1 is a trigonometric integral by residues (Lecture 8), Problem 2 is growth bounds and the identity theorem (Lectures 6 and 10), Problem 3 is Rouché (Lecture 11), and Problem 4 is conformal maps and the Schwarz lemma (Lecture 12). The practice finals mix real-line residues (Lecture 8), Rouché and Liouville (Lectures 11–12), growth and the identity theorem (Lectures 6 and 10), the Joukowski map (Lecture 12), and harmonic functions (Lecture 2).</p>
 {{problems-table}}
 <h3>Contents</h3>
 {{toc}}<p class="toc-unit">Reference</p>
 <ol class="toc">
   <li><span class="n">Roadmap</span><a href="#roadmap">How the course fits together</a></li>
-  <li><span class="n">Problems</span><a href="#problems">Homework and practice midterms</a></li>
+  <li><span class="n">Problems</span><a href="#problems">Homework, practice midterms and practice finals</a></li>
   <li><span class="n">Index</span><a href="#index">Index of the main text</a></li>
   <li><span class="n">Notation</span><a href="#notation">Index of notation</a></li>
   <li><span class="n">App. A</span><a href="#apxA">Calculus and analysis</a></li>
