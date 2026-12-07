@@ -2,8 +2,8 @@
 label: ex:no-holomorphic-exponential-decay-values
 source: Practice final 2, Problem 3(b)
 title: no holomorphic exponential-decay values
-placement: k2
-order: 5
+placement: g1
+order: 1
 ---
 Show that there is no holomorphic function $f$ on $D(0,1)$ with $f(1/n)=e^{-n}$ for every integer $n\ge2$.
 <details class="sol"><summary>Hint</summary>
