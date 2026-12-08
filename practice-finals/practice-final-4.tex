@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large Complex Analysis: Practice Exam 4}\\[4pt]
+Time: 2 hours
+\end{center}
+
+This is a closed-book exam. Justify your answers and provide all necessary details. Answer all five problems; each problem is worth 20 points.
+Notation: $\D=\{z\in\C:|z|<1\}$ is the open unit disk, $\HH=\{z\in\C:\Im z>0\}$ is the upper half-plane and $D(a,r)=\{z:|z-a|<r\}$. Circles are oriented counterclockwise.
+
+\prob{1} Show that
+\[ \int_0^{\infty}\cos(x^2)\,dx=\int_0^{\infty}\sin(x^2)\,dx=\frac{\sqrt{2\pi}}{4}. \]
+[Hint: integrate $e^{iz^2}$ over the boundary of the sector $\{|z|<R,\ 0<\arg z<\pi/4\}$ and let $R\to\infty$. On the arc use $\sin\varphi\ge 2\varphi/\pi$ for $0\le\varphi\le\pi/2$. You may use $\int_0^\infty e^{-t^2}\,dt=\sqrt\pi/2$.]
+
+\prob{2} Let $\lambda>1$ and $h(z)=\lambda-z-e^{-z}$.
+\begin{enumerate}[label=(\alph*)]
+\item {}[6] Show that every zero $z$ of $h$ with $\Re z\ge0$ lies in the open disk $D(\lambda,1)$.
+\item {}[8] Show that $h$ has exactly one zero in $D(\lambda,1)$, counted with multiplicity.
+\item {}[6] Deduce that $h$ has exactly one zero in the half-plane $\{\Re z>0\}$, and that this zero is real and lies in $(\lambda-1,\lambda)$.
+\end{enumerate}
+
+\prob{3}
+\begin{enumerate}[label=(\alph*)]
+\item {}[8] Let $f$ be entire, and suppose there are constants $A,B$ with $|f(z)|\le A+B|z|^{3/2}$ for all $z\in\C$. Show that $f(z)=a+bz$ for some $a,b\in\C$. [Hint: Cauchy's estimate.]
+\item {}[6] Let $f$ be entire with $f(z+1)=f(z)$ and $f(z+i)=f(z)$ for all $z$. Show that $f$ is constant.
+\item {}[6] Show that there is no entire function $f$ with $f(z+1)=f(z)$ and $f(z+i)=f(z)+1$ for all $z$.
+\end{enumerate}
+
+\prob{4} For $z\in\HH$ let $\Arg z\in(0,\pi)$ be its argument.
+\begin{enumerate}[label=(\alph*)]
+\item {}[6] Show that $u(z)=1-\frac1\pi\Arg z$ is harmonic on $\HH$, and find the limit of $u(z)$ as $z\to x$, for each real $x\ne0$.
+\item {}[7] Let $G(w)=i\,\dfrac{1-w}{1+w}$. Show that $G$ maps $\D$ bijectively onto $\HH$, and that $G(e^{i\theta})=\tan(\theta/2)$ for $\theta\in(0,2\pi)$, $\theta\ne\pi$.
+\item {}[7] Find a harmonic function $U$ on $\D$ with $U(w)\to1$ as $w\to e^{i\theta}$ for $0<\theta<\pi$, and $U(w)\to0$ as $w\to e^{i\theta}$ for $\pi<\theta<2\pi$. Compute $U(0)$ and $U(i/2)$.
+\end{enumerate}
+
+\prob{5} Recall that a twice continuously differentiable $u$ is harmonic if $u_{xx}+u_{yy}=0$.
+\begin{enumerate}[label=(\alph*)]
+\item {}[6] Show that $u(x,y)=e^x\cos y+x^2-y^2$ is harmonic on $\C$, and find the entire function $f$ with $\Re f=u$ and $f(0)=1$.
+\item {}[8] Let $u$ be harmonic on $\C$ and bounded above. Show that $u$ is constant. [Hint: first show that $u=\Re F$ for an entire $F$.]
+\item {}[6] Let $u$ be harmonic on $\D$ with $u(0)=0$. Show that for every $0<r<1$ there is a point $z$ with $|z|=r$ and $u(z)=0$.
+\end{enumerate}
+
+\end{document}

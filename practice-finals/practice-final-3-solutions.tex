@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large Complex Analysis: Practice Exam 3 --- Solutions}\\[4pt]
+with the reasoning behind each step
+\end{center}
+
+\textbf{How to use this.} Do the exam first, timed (2 hours), from \texttt{practice-final-3.pdf}. Then read each solution in this order: \emph{How to recognise it} (the cue in the problem that tells you which tool to use), \emph{Plan}, the \emph{exam write-up} (what a full-marks answer looks like), \emph{Why these steps}, and \emph{Common mistakes}. Each theorem is cited by name and by the lecture where the guide proves it.
+
+\begin{center}
+\small\begin{tabular}{lll}
+Problem & Skill & Closest earlier problems\\\hline
+1 & Real integral by residues, double pole & PF1 P1, HW3 P1\\
+2 & Rouché on two circles (annulus count) & PF1 P2, PM3 P3, HW3 P3\\
+3 & Liouville after a clever composition & PF1 P3, HW3 P5\\
+4 & Maximum modulus + Rouché & PF1 P4, HW3 P6, HW4 P4\\
+5 & Schwarz lemma moved by $\varphi_a$ & PF1 P5, PM3 4(b), HW4 P9--P10
+\end{tabular}
+\end{center}
+
+%==================================================================
+\section*{Problem 1}
+\recog A real integral over $(-\infty,\infty)$ of (trig function)$/$(polynomial) with the degree of the denominator at least $2$ more than the numerator. That is the signal for ``close the contour with a big semicircle in the upper half-plane and use the residue theorem''. The $\cos 2x$ tells you to use $e^{2iz}$, because $e^{2iz}$ is \emph{small} in the upper half-plane while $\cos 2z$ is not.
+
+\plan (1) Choose $f(z)=e^{2iz}/(1+z^2)^2$. (2) Residue at the only pole inside, $z=i$ (a double pole). (3) Show the arc integral tends to $0$. (4) Let $R\to\infty$ and take real parts.
+
+\sol Let $f(z)=\dfrac{e^{2iz}}{(1+z^2)^2}=\dfrac{e^{2iz}}{(z-i)^2(z+i)^2}$. Its poles are $z=\pm i$, each of order $2$. For $R>1$ let $\Gamma_R$ be the segment $[-R,R]$ followed by the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. Only $z=i$ lies inside $\Gamma_R$, so by the residue theorem (Lecture 6)
+\[ \int_{-R}^{R}f(x)\,dx+\int_{C_R}f(z)\,dz=2\pi i\,\Res_{z=i}f. \]
+
+\emph{Residue.} For a pole of order 2 at $i$, $\Res_{z=i}f=\dfrac{d}{dz}\Bigl[(z-i)^2f(z)\Bigr]_{z=i}$. Here $(z-i)^2f(z)=e^{2iz}(z+i)^{-2}$, so
+\[ \frac{d}{dz}\Bigl[e^{2iz}(z+i)^{-2}\Bigr]=e^{2iz}\Bigl(\frac{2i}{(z+i)^2}-\frac{2}{(z+i)^3}\Bigr). \]
+At $z=i$: $e^{2i\cdot i}=e^{-2}$, $(2i)^2=-4$, $(2i)^3=-8i$, so
+\[ \Res_{z=i}f=e^{-2}\Bigl(\frac{2i}{-4}-\frac{2}{-8i}\Bigr)=e^{-2}\Bigl(-\frac i2+\frac1{4i}\Bigr)=e^{-2}\Bigl(-\frac i2-\frac i4\Bigr)=-\frac{3i}{4e^2}. \]
+Hence $2\pi i\,\Res_{z=i}f=2\pi i\cdot\bigl(-\tfrac{3i}{4e^2}\bigr)=\dfrac{3\pi}{2e^2}$.
+
+\emph{The arc.} On $C_R$ we have $\Im z\ge0$, so $|e^{2iz}|=e^{-2\Im z}\le1$. By the reverse triangle inequality $|1+z^2|\ge|z|^2-1=R^2-1$. The arc has length $\pi R$, so by the $ML$-estimate
+\[ \Bigl|\int_{C_R}f\Bigr|\le\pi R\cdot\frac{1}{(R^2-1)^2}\xrightarrow[R\to\infty]{}0. \]
+
+\emph{Conclusion.} Since $|f(x)|\le(1+x^2)^{-2}$ on $\R$, the integral $\int_{-\infty}^\infty f(x)\,dx$ converges absolutely, and letting $R\to\infty$ gives $\int_{-\infty}^{\infty}\frac{e^{2ix}}{(1+x^2)^2}dx=\frac{3\pi}{2e^2}$. Taking real parts ($\Re e^{2ix}=\cos 2x$):
+\[ \int_{-\infty}^{\infty}\frac{\cos 2x}{(1+x^2)^2}\,dx=\frac{3\pi}{2e^2}.\qquad\blacksquare \]
+(Imaginary parts give $\int\sin 2x/(1+x^2)^2\,dx=0$, which is also clear because the integrand is odd --- a useful check that your residue came out real after multiplying by $2\pi i$.)
+
+\why The whole method is ``closed integral $=$ residues'' plus ``the part we added vanishes''. Every exam of this type is graded on those two pieces: a correct residue and a \emph{justified} bound on the extra piece. The bound needs two facts, and you must write both: $|e^{2iz}|\le1$ in the upper half-plane, and a lower bound on the denominator. The double pole is the new feature compared to PF1 P1: for a pole of order $m$,
+\[ \Res_{z=a}f=\frac{1}{(m-1)!}\lim_{z\to a}\frac{d^{m-1}}{dz^{m-1}}\bigl[(z-a)^mf(z)\bigr]. \]
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Using $\cos 2z/(1+z^2)^2$ instead of $e^{2iz}/(1+z^2)^2$: $|\cos 2z|\approx\frac12e^{2|\Im z|}$ is huge on the arc, so the arc term does not go to $0$.
+\item Closing in the \emph{lower} half-plane with $e^{2iz}$: there $|e^{2iz}|=e^{-2\Im z}$ is large. (With $e^{-2iz}$ you would close below and pick up $-2\pi i\Res_{z=-i}$.)
+\item Treating $z=i$ as a simple pole and writing $\Res=e^{-2}/(2i)^2$. Always check the order of the pole first.
+\item Forgetting the bound $|z^2+1|\ge R^2-1$ (writing $|z^2+1|\ge R^2$ is false in general).
+\end{itemize}
+
+\related PF1 P1 (same contour, simple pole), HW3 P1 (sector contour), PM1--PM3 P1 (trig integrals by $z=e^{i\theta}$). Guide: residue theorem (L6), Lecture 8 (integrals by closing the contour).
+
+%==================================================================
+\section*{Problem 2}
+\recog ``Exactly $k$ zeros in a disk/annulus'' for a polynomial: Rouché. In an annulus $r_1<|z|<r_2$ you count zeros in $D(0,r_2)$, subtract the zeros in $D(0,r_1)$, and check that there are none \emph{on} $|z|=r_1$. On each circle, the dominant term is the one with the largest modulus there: $z^5$ wins when $|z|=2$ ($32$ vs.\ $31$), $15z$ wins when $|z|=3/2$.
+
+\plan (a) Rouché with $z^5$ on $|z|=2$ and with $15z$ on $|z|=3/2$. (b) Intermediate value theorem on $[-1/15,0]$, plus uniqueness from (a). (c) $p'>0$ on $\R$.
+
+\sol \textbf{(a)} We use Rouché's theorem (Lecture 11): if $F,G$ are holomorphic on an open set containing $\overline{D(0,r)}$ and $|F-G|<|F|$ on $|z|=r$, then $F$ and $G$ have equally many zeros in $D(0,r)$.
+
+\emph{Circle $|z|=2$.} Take $F(z)=z^5$, $G=p$. Then $|F-G|=|15z+1|\le15\cdot2+1=31<32=|z^5|=|F|$. So $p$ has as many zeros in $D(0,2)$ as $z^5$, namely $5$.
+
+\emph{Circle $|z|=3/2$.} Take $F(z)=15z$, $G=p$. Then $|F-G|=|z^5+1|\le(3/2)^5+1=\tfrac{243}{32}+1=\tfrac{275}{32}<9<\tfrac{45}{2}=|15z|=|F|$. So $p$ has as many zeros in $D(0,3/2)$ as $15z$, namely $1$.
+
+\emph{No zeros on $|z|=3/2$.} If $p(z)=0$ with $|z|=3/2$ then $|F(z)-G(z)|=|F(z)|$, contradicting the strict inequality above.
+
+So the number of zeros with $3/2<|z|<2$ is $5-1=4$.
+
+\textbf{(b)} $p$ is real on $\R$, $p(0)=1>0$ and $p(-1/15)=(-1/15)^5-1+1=-15^{-5}<0$. By the intermediate value theorem $p$ has a real zero $x_0\in(-1/15,0)$. Since $|x_0|<1/15<3/2$, $x_0\in D(0,3/2)$. By (a) $p$ has only one zero in $D(0,3/2)$, so it is $x_0$.
+
+\textbf{(c)} For real $x$, $p'(x)=5x^4+15>0$, so $p$ is strictly increasing on $\R$ and has at most one real zero; by (b) it has exactly one, $x_0$. The four zeros in the annulus are therefore non-real. Since $p$ has real coefficients, $\overline{p(z)}=p(\bar z)$, so non-real zeros come in conjugate pairs $z,\bar z$ (with the same multiplicity). Four non-real zeros thus form two conjugate pairs. $\blacksquare$
+
+\why Rouché turns ``count zeros of a messy function'' into ``count zeros of a simple one'' at the cost of one inequality on a circle. The skill is choosing $F$: on $|z|=r$, compute the size of each term ($|z^5|=r^5$, $|15z|=15r$, $|1|=1$) and pick the largest; the rest must add up to strictly less. For the annulus, the step ``no zeros on the inner circle'' is what makes the subtraction legal, and it comes for free from the strict inequality.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Using $\le$ instead of $<$ in Rouché. The inequality must be strict at every point of the circle.
+\item Bounding $|15z+1|$ by $15|z|-1$: for an \emph{upper} bound use the triangle inequality $|a+b|\le|a|+|b|$.
+\item Forgetting to rule out zeros on $|z|=3/2$ before subtracting.
+\item In (b), finding the real zero but not saying why it is \emph{the} zero inside $D(0,3/2)$ (you need the count ``exactly one'' from (a)).
+\end{itemize}
+
+\related PF1 P2 (Rouché with $z^n$), PM3 P3 ($z^4+6z+3$, same ``one zero and it is real'' pattern), PM2 P3, PM1 P3, HW3 P3. Guide: Rouché (L11), Exercise ``counting solutions with Rouché'' in L11.
+
+%==================================================================
+\section*{Problem 3}
+\recog ``Entire, and the values avoid a big set $\Rightarrow$ constant.'' The tool is always Liouville's theorem (Lecture 12), but applied to a function built from $f$ that turns ``avoids a set'' into ``bounded''. Typical builders: $e^{f}$ or $e^{-f}$ (for a half-plane), $1/(f-c)$ (for a disk), and a conformal map of the omitted region's complement into a half-plane (for a slit).
+
+\plan (a) $|e^f|=e^{\Re f}\le e^3$. (b) $s\circ f$ lands in the upper half-plane; $1/(s\circ f+i)$ is bounded by $1$.
+
+\sol \textbf{(a)} $g=e^{f}$ is entire (composition of entire functions) and $|g(z)|=e^{\Re f(z)}\le e^3$. By Liouville's theorem $g$ is constant, so $0=g'=f'e^{f}$. Since $e^{f}$ never vanishes, $f'\equiv0$, so $f$ is constant (its power series at $0$ has $a_n=f^{(n)}(0)/n!=0$ for $n\ge1$).
+
+(Alternative: $|f(z)-4|\ge\Re(4-f(z))\ge1$, so $1/(f-4)$ is entire and bounded by $1$, hence constant.)
+
+\textbf{(b)} First justify the hint. Let $\sqrt{\zeta}=\exp(\tfrac12\Log\zeta)$ be the principal square root, holomorphic on $\C\setminus(-\infty,0]$, with $\Re\sqrt\zeta>0$ there (its argument is $\tfrac12\Arg\zeta\in(-\tfrac\pi2,\tfrac\pi2)$). If $w\in\Omega=\C\setminus[0,\infty)$ then $-w\in\C\setminus(-\infty,0]$, so $s(w)=i\sqrt{-w}$ is holomorphic on $\Omega$, $s(w)^2=i^2(-w)=w$, and $\Im s(w)=\Re\sqrt{-w}>0$.
+
+Now $f(\C)\subset\Omega$, so $S=s\circ f$ is entire with $\Im S(z)>0$. Then $\Im\bigl(S(z)+i\bigr)>1$, hence $|S(z)+i|\ge\Im(S(z)+i)>1$. So $S+i$ never vanishes and $h=1/(S+i)$ is entire with $|h|<1$. By Liouville's theorem $h$ is constant, so $S$ is constant, so $f=S^2$ is constant. $\blacksquare$
+
+\why Liouville only speaks about \emph{bounded} entire functions, so the job is to convert the hypothesis into a bound. In (a) the hypothesis is about $\Re f$, and $|e^f|=e^{\Re f}$ converts real parts into moduli. In (b) the omitted set $[0,\infty)$ is a ray; the square root ``opens'' the slit plane into a half-plane (it halves angles), and a half-plane is easy to push into a bounded set ($w\mapsto1/(w+i)$ sends $\HH$ into $\D$). This is the same idea as HW3 P5 (``image misses a disk'') with one more conformal map in front.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Writing $\sqrt{f(z)}$ without saying which branch and why it is holomorphic on the values of $f$. The principal root is \emph{not} holomorphic on $(-\infty,0]$; that is why the hint uses $\sqrt{-w}$.
+\item In (a), concluding ``$e^f$ constant $\Rightarrow f$ constant'' without an argument: $e^f$ constant only says $f$ takes values in $c+2\pi i\mathbb Z$. You need $f'e^f=0$ (or: $f$ is continuous on a connected set with values in a discrete set).
+\item Applying Liouville to $f$ itself: $f$ need not be bounded (e.g.\ $\Re f\le3$ allows $|\Im f|$ huge).
+\end{itemize}
+
+\related PF1 P3 (image dense), HW3 P5 (image misses a disk; $\Re f\le(\Im f)^2$), PM2 2(a), HW3 P4. Guide: Liouville (L12), principal logarithm and powers (Appendix C8). The strongest version is Picard's little theorem (L18): the image misses at most one point.
+
+%==================================================================
+\section*{Problem 4}
+\recog ``$|f|=1$ on the circle'' plus ``holomorphic on the closed disk'' is the setting of the maximum modulus principle, applied to $f$ \emph{and} $1/f$ (which also has modulus $1$ on the circle). ``Show $f$ takes every value $w$'' is a zero-counting question about $f-w$, so Rouché.
+
+\plan (a) Argue by contradiction: no zeros $\Rightarrow$ $1/f$ is holomorphic $\Rightarrow$ $|f|\le1$ and $|f|\ge1$ $\Rightarrow$ $|f|\equiv1$ $\Rightarrow$ $f$ constant. (b) $f(\D)\subseteq\D$ by maximum modulus and open mapping; $f(\D)\supseteq\D$ by Rouché with (a).
+
+\sol \textbf{(a)} Suppose $f$ has no zero in $\D$. Since $|f|=1$ on the circle, $f$ has no zero on $\overline{\D}$. Let $U$ be an open set containing $\overline{\D}$ on which $f$ is holomorphic. The zero set $Z$ of $f$ is closed, so $U\setminus Z$ is open, contains $\overline\D$, and $1/f$ is holomorphic there. By the maximum modulus principle (Lecture 9), for $|z|\le1$:
+\[ |f(z)|\le\max_{|\zeta|=1}|f(\zeta)|=1,\qquad \frac1{|f(z)|}\le\max_{|\zeta|=1}\frac1{|f(\zeta)|}=1. \]
+Hence $|f(z)|=1$ for all $z\in\D$. But $f$ is not constant, so by the open mapping theorem (Lecture 12) $f(\D)$ is an open set; it lies in the unit circle, which contains no open disk. Contradiction. So $f$ has a zero in $\D$.
+
+\textbf{(b)} \emph{$f(\D)\subseteq\D$.} By maximum modulus $|f|\le1$ on $\D$, so $f(\D)\subseteq\overline\D$. By the open mapping theorem $f(\D)$ is open, and an open subset of $\overline\D$ lies in $\D$ (a point with $|f(z)|=1$ would have points of modulus $>1$ arbitrarily close to it in the open set $f(\D)$).
+
+\emph{$\D\subseteq f(\D)$.} Fix $w$ with $|w|<1$. Apply Rouché on $|z|=1$ with $F=f$ and $G=f-w$, both holomorphic on $U$: on $|z|=1$,
+\[ |F-G|=|w|<1=|f|=|F|. \]
+So $f-w$ has as many zeros in $\D$ as $f$, and $f$ has at least one by (a). Hence $f(z)=w$ for some $z\in\D$.
+
+Together, $f(\D)=\D$. $\blacksquare$
+
+\why Part (a) is the ``minimum modulus principle'': a nonvanishing holomorphic function also has its \emph{minimum} modulus on the boundary, because the minimum of $|f|$ is the maximum of $|1/f|$. Part (b) shows why (a) matters: Rouché transfers ``$f$ has a zero'' to ``$f-w$ has a zero'' for every small $w$, which is the same as ``$f$ hits $w$''. These $f$ are exactly the finite Blaschke products of HW3 P6, so (b) says every non-constant finite Blaschke product maps $\D$ onto $\D$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Applying maximum modulus to $1/f$ without first showing $f\ne0$ on the \emph{closed} disk (and so on a neighbourhood of it).
+\item Stopping at $|f|\equiv1$: you still need ``constant modulus $\Rightarrow$ constant'' (open mapping, or HW3 P6(b)).
+\item Rouché with $|F-G|\le|F|$: here strictness comes from $|w|<1$, so this is why (b) only works for $|w|<1$.
+\end{itemize}
+
+\related PF1 P4 (maximum modulus for a polynomial), HW3 P6 (Blaschke products), HW4 P4 ($\max|p|\ge1$ via $q(z)=z^n\overline{p(1/\bar z)}$). Guide: maximum modulus (L9), open mapping (L12), Rouché (L11), Blaschke products (L13).
+
+%==================================================================
+\section*{Problem 5}
+\recog A map $\D\to\D$ with a condition at one point $a$ (not necessarily $0$): move $a$ to $0$ with the disk automorphism $\varphi_a$, apply the Schwarz lemma, move back. If the condition is on the value $f(0)=a$, compose on the \emph{left} ($\varphi_a\circ f$). If the condition is on a zero $f(a)=0$, compose on the \emph{right} ($f\circ\varphi_a$).
+
+\plan Compute $\varphi_a'$ once; use the chain rule at the right point; equality in Schwarz forces a rotation.
+
+\sol \emph{Derivative of $\varphi_a$.} By the quotient rule
+\[ \varphi_a'(z)=\frac{-(1-\bar az)+\bar a(a-z)}{(1-\bar az)^2}=\frac{|a|^2-1}{(1-\bar az)^2}, \]
+so $\varphi_a'(0)=|a|^2-1$ and $\varphi_a'(a)=\dfrac{|a|^2-1}{(1-|a|^2)^2}=-\dfrac{1}{1-|a|^2}$.
+
+\textbf{(a)} Let $g=\varphi_a\circ f$. Then $g$ is holomorphic on $\D$, $|g|<1$ (as $f(\D)\subseteq\D$ and $\varphi_a(\D)=\D$), and $g(0)=\varphi_a(a)=0$. By the Schwarz lemma (Lecture 12) $|g'(0)|\le1$. By the chain rule $g'(0)=\varphi_a'(f(0))f'(0)=\varphi_a'(a)f'(0)=-\dfrac{f'(0)}{1-|a|^2}$. Hence $|f'(0)|\le1-|a|^2$.
+
+\textbf{(b)} With $a=\tfrac12$: $1-|a|^2=\tfrac34$, so $f'(0)=\tfrac34$ is the equality case of (a): $|g'(0)|=1$ with $g=\varphi_{1/2}\circ f$. By the equality case of the Schwarz lemma, $g(z)=cz$ with $|c|=1$. Since $\varphi_{1/2}\circ\varphi_{1/2}=\mathrm{id}$,
+\[ f(z)=\varphi_{1/2}(cz)=\frac{\tfrac12-cz}{1-\tfrac12cz}=\frac{1-2cz}{2-cz}. \]
+Then $g'(0)=-f'(0)/(3/4)$ gives $c=g'(0)=-1$, so the only such function is
+\[ f(z)=\frac{1+2z}{2+z}. \]
+Check: $f(0)=\tfrac12$; $f'(z)=\dfrac{2(2+z)-(1+2z)}{(2+z)^2}=\dfrac{3}{(2+z)^2}$, so $f'(0)=\tfrac34$; and $f=\varphi_{1/2}(-z)$ maps $\D$ onto $\D$.
+
+\textbf{(c)} Let $g=f\circ\varphi_{1/2}$. Then $g:\D\to\D$ is holomorphic and $g(0)=f(\varphi_{1/2}(0))=f(\tfrac12)=0$. By the Schwarz lemma $|g'(0)|\le1$. By the chain rule
+\[ g'(0)=f'\bigl(\varphi_{1/2}(0)\bigr)\varphi_{1/2}'(0)=f'(\tfrac12)\bigl(\tfrac14-1\bigr)=-\tfrac34f'(\tfrac12). \]
+So $\tfrac34|f'(\tfrac12)|\le1$, i.e.\ $|f'(\tfrac12)|\le\tfrac43$. Equality holds iff $|g'(0)|=1$, iff $g(z)=cz$ with $|c|=1$, iff $f=g\circ\varphi_{1/2}=c\,\varphi_{1/2}$, that is
+\[ f(z)=c\,\frac{\tfrac12-z}{1-\tfrac12z}=c\,\frac{1-2z}{2-z},\qquad|c|=1. \]
+(Check: $|f'(\tfrac12)|=|\varphi_{1/2}'(\tfrac12)|=\dfrac{1}{1-1/4}=\tfrac43$.) $\blacksquare$
+
+\why The Schwarz lemma only knows about the point $0$. Disk automorphisms let you put any point at $0$ without leaving the class ``holomorphic maps $\D\to\D$''. Part (a) is the Schwarz--Pick inequality at $0$; it is the single most reused fact about maps of the disk. The equality case of Schwarz (a rotation) becomes ``$f$ is an automorphism'' after you undo $\varphi_a$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Composing on the wrong side. For a condition on $f(0)$, use $\varphi_a\circ f$; for a zero $f(a)=0$, use $f\circ\varphi_a$. Check: the composite must send $0$ to $0$.
+\item Using a different formula for $\varphi_a$ (some books use $(z-a)/(1-\bar az)$) and then mixing signs. Any version works if you compute its derivative consistently; this course uses $(a-z)/(1-\bar az)$, which is its own inverse.
+\item Evaluating $\varphi_a'$ at the wrong point in the chain rule ($\varphi_a'(a)$ in (a), $\varphi_a'(0)$ in (c)).
+\item Forgetting to verify that your extremal $f$ actually maps $\D$ into $\D$.
+\end{itemize}
+
+\related PF1 P5 (Schwarz and iterates), PM1 4(b), PM3 4(b) ($f(\tfrac12)=0\Rightarrow|f(0)|\le\tfrac12$), PM2 4(b) (Schwarz on $\HH$), HW4 P9 (two zeros), HW4 P10 (Schwarz applied to $(f-1)/(f+1)$). Guide: automorphisms $\varphi_a$ and Schwarz lemma (L12).
+
+\end{document}

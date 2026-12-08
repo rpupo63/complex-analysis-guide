@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large Complex Analysis: Practice Exam 3}\\[4pt]
+Time: 2 hours
+\end{center}
+
+This is a closed-book exam. Justify your answers and provide all necessary details. Answer all five problems; each problem is worth 20 points.
+Notation: $\D=\{z\in\C:|z|<1\}$ is the open unit disk and $D(a,r)=\{z:|z-a|<r\}$. Circles are oriented counterclockwise.
+
+\prob{1} Show that
+\[ \int_{-\infty}^{\infty}\frac{\cos 2x}{(1+x^2)^2}\,dx=\frac{3\pi}{2e^2}. \]
+[Hint: integrate $e^{2iz}/(1+z^2)^2$ over the boundary of the half-disk $\{|z|<R,\ \Im z>0\}$ and let $R\to\infty$. The pole inside is a double pole.]
+
+\prob{2} Let $p(z)=z^5+15z+1$.
+\begin{enumerate}[label=(\alph*)]
+\item {}[8] Show that $p$ has exactly four zeros, counted with multiplicity, in the annulus $\{3/2<|z|<2\}$.
+\item {}[6] Show that the remaining zero of $p$ is real and lies in the interval $(-1/15,\,0)$.
+\item {}[6] Show that $p$ has exactly one real zero, so the four zeros in the annulus form two pairs of complex conjugates.
+\end{enumerate}
+
+\prob{3}
+\begin{enumerate}[label=(\alph*)]
+\item {}[8] Let $f$ be entire with $\Re f(z)\le 3$ for all $z\in\C$. Show that $f$ is constant. [Hint: look at $e^{f}$.]
+\item {}[12] Let $f$ be entire, and suppose that $f(z)\notin[0,\infty)$ for every $z\in\C$. Show that $f$ is constant.
+[Hint: on $\Omega=\C\setminus[0,\infty)$ the function $s(w)=i\sqrt{-w}$, with the principal square root, is holomorphic, satisfies $s(w)^2=w$, and has $\Im s(w)>0$. Look at $1/\bigl(s(f(z))+i\bigr)$.]
+\end{enumerate}
+
+\prob{4} Let $f$ be holomorphic on an open set containing $\{|z|\le1\}$, not constant, with $|f(z)|=1$ whenever $|z|=1$.
+\begin{enumerate}[label=(\alph*)]
+\item {}[10] Show that $f$ has at least one zero in $\D$. [Hint: if not, apply the maximum modulus principle to $f$ and to $1/f$.]
+\item {}[10] Show that $f(\D)=\D$. [Hint: for $|w|<1$, compare $f$ and $f-w$ on the unit circle.]
+\end{enumerate}
+
+\prob{5} For $a\in\D$ let $\varphi_a(z)=\dfrac{a-z}{1-\bar a z}$. You may use that $\varphi_a$ is an automorphism of $\D$ with $\varphi_a(0)=a$, $\varphi_a(a)=0$ and $\varphi_a\circ\varphi_a=\mathrm{id}$.
+\begin{enumerate}[label=(\alph*)]
+\item {}[8] Let $f:\D\to\D$ be holomorphic and let $a=f(0)$. Show that $|f'(0)|\le 1-|a|^2$. [Hint: apply the Schwarz lemma to $\varphi_a\circ f$.]
+\item {}[6] Find all holomorphic $f:\D\to\D$ with $f(0)=\tfrac12$ and $f'(0)=\tfrac34$.
+\item {}[6] Let $f:\D\to\D$ be holomorphic with $f(\tfrac12)=0$. Show that $|f'(\tfrac12)|\le\tfrac43$, and find all $f$ for which equality holds.
+\end{enumerate}
+
+\end{document}

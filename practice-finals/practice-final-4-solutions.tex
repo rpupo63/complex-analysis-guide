@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\begin{document}
+\begin{center}
+{\Large Complex Analysis: Practice Exam 4 --- Solutions}\\[4pt]
+with the reasoning behind each step
+\end{center}
+
+\textbf{How to use this.} Do the exam first, timed (2 hours), from \texttt{practice-final-4.pdf}. Then read each solution in this order: \emph{How to recognise it}, \emph{Plan}, the \emph{exam write-up}, \emph{Why these steps}, and \emph{Common mistakes}. Each theorem is cited by name and by the lecture where the guide proves it.
+
+\begin{center}
+\small\begin{tabular}{lll}
+Problem & Skill & Closest earlier problems\\\hline
+1 & Sector contour, arc bound & HW3 P1, PF2 P1\\
+2 & Rouché with an exponential & PM1 P3, PM2 P3, PF1 P2\\
+3 & Cauchy's estimate, Liouville, periodicity & PF2 P2, PM3 2(a), HW3 P4, HW4 P7\\
+4 & Conformal maps carry harmonic functions & PM1--PM3 4(a), HW4 P11\\
+5 & Harmonic: conjugate, Liouville, mean value & PF2 P5, HW4 P12
+\end{tabular}
+\end{center}
+
+%==================================================================
+\section*{Problem 1}
+\recog An integral of $\cos(x^2)$ or $\sin(x^2)$ has no polynomial denominator and no poles at all: $e^{iz^2}$ is entire. So the residue theorem gives ``$0$'', and the information must come from a \emph{second edge} of the contour where the integrand becomes something you know. On the ray $z=te^{i\pi/4}$ we get $iz^2=i\cdot it^2=-t^2$, a Gaussian. The angle $\pi/4$ is chosen to make that happen.
+
+\plan (1) Cauchy's theorem on the sector boundary. (2) Parametrise the slanted edge: Gaussian. (3) Bound the arc with $\sin\varphi\ge2\varphi/\pi$. (4) Let $R\to\infty$, split into real and imaginary parts.
+
+\sol Let $f(z)=e^{iz^2}$, entire. For $R>0$ the boundary of the sector consists of $I_1=[0,R]$, the arc $C_R=\{Re^{i\theta}:0\le\theta\le\pi/4\}$, and the segment $I_2$ from $Re^{i\pi/4}$ back to $0$. By Cauchy's theorem (Lecture 6; no poles inside),
+\[ \int_0^Re^{ix^2}dx+\int_{C_R}f(z)\,dz+\int_{I_2}f(z)\,dz=0. \]
+
+\emph{Slanted edge.} Parametrise $z=te^{i\pi/4}$, $0\le t\le R$, traversed from $t=R$ to $t=0$: $dz=e^{i\pi/4}dt$ and $iz^2=i\,t^2e^{i\pi/2}=i\cdot it^2=-t^2$. So
+\[ \int_{I_2}f=-e^{i\pi/4}\int_0^Re^{-t^2}dt\xrightarrow[R\to\infty]{}-e^{i\pi/4}\frac{\sqrt\pi}2. \]
+
+\emph{Arc.} On $z=Re^{i\theta}$: $iz^2=iR^2(\cos2\theta+i\sin2\theta)$, so $|e^{iz^2}|=e^{-R^2\sin2\theta}$, and $|dz|=R\,d\theta$. For $0\le\theta\le\pi/4$ we have $0\le2\theta\le\pi/2$, so $\sin2\theta\ge\frac{2}{\pi}\cdot2\theta=\frac{4\theta}{\pi}$. Hence
+\[ \Bigl|\int_{C_R}f\Bigr|\le\int_0^{\pi/4}e^{-R^2\sin2\theta}R\,d\theta\le R\int_0^{\infty}e^{-4R^2\theta/\pi}\,d\theta=R\cdot\frac{\pi}{4R^2}=\frac{\pi}{4R}\xrightarrow[R\to\infty]{}0. \]
+
+\emph{Conclusion.} From the first display, $\int_0^Re^{ix^2}dx=-\int_{C_R}f-\int_{I_2}f$, and the right side converges as $R\to\infty$. So the improper integral exists and
+\[ \int_0^\infty e^{ix^2}dx=e^{i\pi/4}\frac{\sqrt\pi}{2}=\Bigl(\frac1{\sqrt2}+\frac{i}{\sqrt2}\Bigr)\frac{\sqrt\pi}2=\frac{\sqrt{2\pi}}4+i\,\frac{\sqrt{2\pi}}4. \]
+Real and imaginary parts give $\int_0^\infty\cos(x^2)dx=\int_0^\infty\sin(x^2)dx=\dfrac{\sqrt{2\pi}}{4}$. $\blacksquare$
+
+\why Every contour problem has the same skeleton as PF1 P1 and PF2 P1: closed integral (here $0$), the edge you want, an edge you can compute (here a Gaussian; in PF2 P1 a multiple of the bottom edge), and pieces that vanish. Here the plain $ML$-bound fails on the arc: $|f|\le1$ only, and the length is $\pi R/4\to\infty$. You must use that $|f|$ is \emph{exponentially small} on most of the arc; the inequality $\sin\varphi\ge2\varphi/\pi$ (the chord lies below the concave graph of $\sin$ on $[0,\pi/2]$) makes that precise. Note also that the integral $\int_0^\infty e^{ix^2}dx$ is not absolutely convergent; the contour argument itself proves it converges.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Writing $|\int_{C_R}|\le\text{length}\cdot\max|f|=\frac{\pi R}{4}\cdot1$ and claiming it tends to $0$.
+\item Forgetting the factor $e^{i\pi/4}$ from $dz$ on the slanted edge, or its sign (the edge is traversed inward).
+\item Choosing the sector angle $\pi/2$: then on the edge $z=it$ you get $e^{-it^2}$, which is not simpler.
+\end{itemize}
+
+\related HW3 P1 (sector of angle $2\pi/n$), PF2 P1 (rectangle; a shifted edge relates to the original). Guide: Cauchy's theorem and residue theorem (L6), Lecture 8.
+
+%==================================================================
+\section*{Problem 2}
+\recog Counting zeros of ``polynomial $+$ exponential'': Rouché with the exponential as the small term. The course states Rouché for disks, so you need a disk on whose boundary $|e^{-z}|$ is smaller than $|\lambda-z|$. On $D(\lambda,1)$ the circle is where $|\lambda-z|=1$, and there $\Re z\ge\lambda-1>0$, so $|e^{-z}|=e^{-\Re z}<1$. Part (a) shows that this small disk already contains every zero in the right half-plane.
+
+\plan (a) $h(z)=0\Rightarrow|\lambda-z|=|e^{-z}|=e^{-\Re z}\le1$; rule out equality. (b) Rouché with $F(z)=\lambda-z$. (c) Combine; intermediate value theorem for the real zero.
+
+\sol \textbf{(a)} Let $h(z)=0$ with $\Re z\ge0$. Then $\lambda-z=e^{-z}$, so $|\lambda-z|=e^{-\Re z}\le1$. If $|\lambda-z|=1$, then $e^{-\Re z}=1$, so $\Re z=0$, $z=iy$, and $|\lambda-iy|=\sqrt{\lambda^2+y^2}\ge\lambda>1$, a contradiction. So $|\lambda-z|<1$, i.e.\ $z\in D(\lambda,1)$.
+
+\textbf{(b)} Let $F(z)=\lambda-z$ and $G=h$, both entire. On the circle $|z-\lambda|=1$ we have $\Re z\ge\lambda-1>0$, so
+\[ |F(z)-G(z)|=|e^{-z}|=e^{-\Re z}<1=|\lambda-z|=|F(z)|. \]
+By Rouché's theorem (Lecture 11) $h$ has as many zeros in $D(\lambda,1)$ as $F$, which has exactly one ($z=\lambda$, simple).
+
+\textbf{(c)} $D(\lambda,1)\subset\{\Re z>\lambda-1\}\subset\{\Re z>0\}$. By (a) every zero with $\Re z>0$ is in $D(\lambda,1)$, and by (b) there is exactly one there. So $h$ has exactly one zero in $\{\Re z>0\}$.
+
+On $\R$, $h$ is real and continuous, with $h(\lambda-1)=1-e^{1-\lambda}>0$ (as $\lambda>1$) and $h(\lambda)=-e^{-\lambda}<0$. By the intermediate value theorem $h$ has a zero $x_0\in(\lambda-1,\lambda)$. Since $x_0>0$, it is the unique zero of $h$ in the right half-plane. $\blacksquare$
+
+\why Rouché is only usable on a curve where you can prove a strict inequality, so the real work is choosing the curve. A big circle $|z|=R$ fails here (on its left half $e^{-z}$ is enormous). The trick of part (a) --- use the equation itself to locate the zeros, \emph{then} pick a disk --- is worth remembering: whenever ``$F(z)=$ small'' at a zero, the zeros sit near the zeros of $F$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Applying Rouché on a half-disk or half-plane boundary. The course version is for disks (the argument principle covers other curves, but then you must say so and justify it).
+\item Forgetting the boundary case $\Re z=0$ in (a), which is where $|e^{-z}|=1$ exactly.
+\item Showing a real zero exists but not that it is the \emph{only} zero in the right half-plane (that needs (a) and (b)).
+\end{itemize}
+
+\related PM1 P3 ($ze^{\lambda-z}=1$), PM2 P3 ($e^z=az^n$), PF1 P2. Guide: Rouché (L11), argument principle (L7).
+
+%==================================================================
+\section*{Problem 3}
+\recog ``Entire $+$ growth bound $\Rightarrow$ polynomial'': Cauchy's estimate on $|z|=r$, then $r\to\infty$. ``Entire $+$ periodic in two independent directions'': bounded on one period cell, hence bounded everywhere, hence Liouville. Relations like $f(z+i)=f(z)+1$: differentiate to get a doubly periodic function.
+
+\plan (a) $|a_n|\le(A+Br^{3/2})r^{-n}\to0$ for $n\ge2$. (b) Compact period square. (c) $f'$ is doubly periodic, so $f'$ is constant; contradiction.
+
+\sol \textbf{(a)} Write $f(z)=\sum_{n\ge0}a_nz^n$ (valid on all of $\C$, Lecture 6). By Cauchy's estimate (Lecture 6), for every $r>0$, $|a_n|\le M(r)r^{-n}$ with $M(r)=\max_{|z|=r}|f|\le A+Br^{3/2}$. For $n\ge2$,
+\[ |a_n|\le\frac{A+Br^{3/2}}{r^n}=Ar^{-n}+Br^{3/2-n}\xrightarrow[r\to\infty]{}0, \]
+because $3/2-n\le-1/2<0$. So $a_n=0$ for $n\ge2$ and $f(z)=a_0+a_1z$.
+
+\textbf{(b)} Let $Q=\{x+iy:0\le x,y\le1\}$, a compact set; $f$ is continuous, so $|f|\le M$ on $Q$. Every $z\in\C$ can be written $z=q+m+ni$ with $q\in Q$ and $m,n\in\mathbb Z$ ($m=\lfloor\Re z\rfloor$, $n=\lfloor\Im z\rfloor$). Applying the two periodicities $|m|+|n|$ times (forwards or backwards), $f(z)=f(q)$, so $|f(z)|\le M$. By Liouville's theorem (Lecture 12) $f$ is constant.
+
+\textbf{(c)} Suppose such an $f$ exists. Differentiating the two relations gives $f'(z+1)=f'(z)$ and $f'(z+i)=f'(z)$. $f'$ is entire, so by (b) $f'\equiv c$ is constant, and $f(z)=cz+d$. Then $f(z+1)=f(z)$ gives $c=0$, so $f$ is constant, and $f(z+i)=f(z)+1$ becomes $d=d+1$. Contradiction. $\blacksquare$
+
+\why Cauchy's estimate is the quantitative form of Liouville: a growth rate $|f|\lesssim r^{k}$ kills every coefficient $a_n$ with $n>k$. With exponent $3/2$ the cutoff is ``$n>3/2$'', so degree $\le1$ (not $\le2$: the exponent need not be an integer, you just need $3/2-n<0$). In (b) and (c), the idea is that periodicity turns a statement on a compact cell into a global one, which is exactly what Liouville needs.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Concluding ``degree $\le2$'' in (a) by rounding $3/2$ up.
+\item Writing ``$f$ is periodic so bounded'' without the compactness of the period cell.
+\item In (c), trying to bound $f$ directly; $f$ is not periodic in the $i$-direction, but $f'$ is.
+\end{itemize}
+
+\related PF2 P2 (Cauchy estimate at a point), PM3 2(a) ($|f'|\le1+|z|$), PM2 2(a), HW3 P4, HW4 P7 (periodic entire functions). Guide: Cauchy's estimate (L6), Liouville (L12). Doubly periodic entire functions being constant is the starting point of the theory of elliptic functions.
+
+%==================================================================
+\section*{Problem 4}
+\recog ``Find a harmonic function on a region with prescribed boundary values'' where the region is a disk/half-plane/strip and the data are piecewise constant: solve it on the half-plane, where $\Arg$ does the job, and transport it with a conformal map. The tool is ``harmonic composed with holomorphic is harmonic'' (Lecture 12).
+
+\plan (a) $\Arg=\Im\Log$. (b) Show $\Re\frac{1-w}{1+w}>0$ on $\D$; compute the inverse; boundary values with half-angles. (c) $U=u\circ G$.
+
+\sol \textbf{(a)} On $\HH\subset\C\setminus(-\infty,0]$ the principal logarithm $\Log z=\ln|z|+i\Arg z$ is holomorphic, and $\Arg z=\Im\Log z\in(0,\pi)$. The real and imaginary parts of a holomorphic function are harmonic (Cauchy--Riemann, Lecture 12), so $\Arg$ is harmonic on $\HH$, hence so is $u=1-\frac1\pi\Arg$. Extend $\Arg$ to $\{\Im z\ge0\}\setminus\{0\}$ by the angle in $[0,\pi]$; it is continuous there, equal to $0$ on $(0,\infty)$ and to $\pi$ on $(-\infty,0)$. So as $z\to x$ from $\HH$: if $x>0$ then $\Arg z\to0$ and $u(z)\to1$; if $x<0$ then $\Arg z\to\pi$ and $u(z)\to0$.
+
+\textbf{(b)} For $w\ne-1$,
+\[ \frac{1-w}{1+w}=\frac{(1-w)(1+\bar w)}{|1+w|^2}=\frac{1-|w|^2+(\bar w-w)}{|1+w|^2}, \]
+and $\bar w-w$ is purely imaginary, so $\Re\frac{1-w}{1+w}=\frac{1-|w|^2}{|1+w|^2}$. Since $\Im(i\zeta)=\Re\zeta$, we get $\Im G(w)=\frac{1-|w|^2}{|1+w|^2}>0$ for $w\in\D$: $G(\D)\subseteq\HH$.
+
+\emph{Bijective.} Solving $z=i\frac{1-w}{1+w}$ for $w$: $z+zw=i-iw$, so $w=\dfrac{i-z}{i+z}$. For $z\in\HH$, $z$ is closer to $i$ than to $-i$, so $|i-z|<|i+z|$ and $w\in\D$. Thus $z\mapsto\frac{i-z}{i+z}$ maps $\HH$ into $\D$ and is a two-sided inverse of $G$; $G:\D\to\HH$ is a bijection (and holomorphic, so conformal).
+
+\emph{Boundary.} For $w=e^{i\theta}$, $\theta\ne\pi$, factor out $e^{i\theta/2}$:
+\[ \frac{1-e^{i\theta}}{1+e^{i\theta}}=\frac{e^{-i\theta/2}-e^{i\theta/2}}{e^{-i\theta/2}+e^{i\theta/2}}=\frac{-2i\sin(\theta/2)}{2\cos(\theta/2)}=-i\tan(\theta/2), \]
+so $G(e^{i\theta})=i\cdot(-i)\tan(\theta/2)=\tan(\theta/2)$. For $\theta\in(0,\pi)$ this is in $(0,\infty)$; for $\theta\in(\pi,2\pi)$ it is in $(-\infty,0)$.
+
+\textbf{(c)} Let
+\[ U(w)=u(G(w))=1-\frac1\pi\Arg\Bigl(i\,\frac{1-w}{1+w}\Bigr). \]
+$U$ is harmonic on $\D$ because $G:\D\to\HH$ is holomorphic and $u$ is harmonic on $\HH$ (harmonic composed with holomorphic, Lecture 12). $G$ is continuous at every $e^{i\theta}\ne-1$. If $0<\theta<\pi$ and $w\to e^{i\theta}$ within $\D$, then $G(w)\to\tan(\theta/2)>0$ with $G(w)\in\HH$, so by (a) $U(w)\to1$. If $\pi<\theta<2\pi$, then $G(w)\to\tan(\theta/2)<0$ and $U(w)\to0$.
+
+\emph{Values.} $G(0)=i$ and $\Arg i=\pi/2$, so $U(0)=1-\tfrac12=\tfrac12$. For $w=i/2$:
+\[ G(i/2)=i\,\frac{1-i/2}{1+i/2}=i\,\frac{(1-i/2)^2}{1+1/4}=i\cdot\frac45\Bigl(\frac34-i\Bigr)=\frac45+\frac35i, \]
+so $\Arg G(i/2)=\arctan\frac34$ and $U(i/2)=1-\frac1\pi\arctan\frac34\approx0.795$. $\blacksquare$
+
+\emph{Sanity checks.} $U(0)=\tfrac12$ is the average of the boundary data ($1$ on half the circle, $0$ on the other half), as the mean value property (Lecture 4) predicts. $U(i/2)$ is closer to $1$ because $i/2$ is closer to the upper arc.
+
+\why Harmonic functions are hard to write down on a disk with discontinuous data, but on a half-plane the angle $\Arg z$ is harmonic and is constant on each half of the boundary. A conformal map moves the region and keeps harmonicity, so the whole problem is: find a conformal map that sends the boundary arcs to the boundary rays you want. Always check where the map sends the boundary (here: $\theta\mapsto\tan(\theta/2)$), not just the interior.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Using the Cayley map $C(z)=\frac{z-i}{z+i}$ in the wrong direction: $C$ goes $\HH\to\D$, and you need $\D\to\HH$ here. Also check orientation: $i\frac{1+w}{1-w}$ also maps $\D$ onto $\HH$, but it sends the upper arc to the \emph{negative} axis, so it would give $1-U$.
+\item Claiming $\Arg$ is harmonic ``because it is an angle'': say it is $\Im$ of the holomorphic function $\Log$.
+\item Forgetting that $\Arg z\in(0,\pi)$ on $\HH$ (so no branch problem there).
+\end{itemize}
+
+\related PM1--PM3 4(a) (build a conformal map in steps), HW4 P11 (parabola onto $\HH$), PF2 P4 (Joukowski). Guide: harmonic composed with holomorphic, transporting harmonic functions (L12), the Dirichlet problem (Part I).
+
+%==================================================================
+\section*{Problem 5}
+\recog Three standard harmonic-function moves. (a) Given $u$, find $v$: integrate the Cauchy--Riemann equations. (b) ``Harmonic on $\C$ $+$ one-sided bound'': it is the real part of an entire $F$; exponentiate and use Liouville (the real-part version of Problem 3(a) of Practice Exam 3). (c) ``Value at the centre'' is the mean value property (Lecture 4).
+
+\plan (a) $v_y=u_x$, $v_x=-u_y$. (b) Glue harmonic conjugates on growing disks; $|e^{F}|=e^{u}$. (c) Average $=0$ forces a sign change on the circle, then the intermediate value theorem.
+
+\sol \textbf{(a)} $u_x=e^x\cos y+2x$, $u_{xx}=e^x\cos y+2$; $u_y=-e^x\sin y-2y$, $u_{yy}=-e^x\cos y-2$. So $u_{xx}+u_{yy}=0$. We want $v$ with $v_y=u_x$ and $v_x=-u_y$. From $v_y=e^x\cos y+2x$: $v=e^x\sin y+2xy+\psi(x)$. Then $v_x=e^x\sin y+2y+\psi'(x)$ must equal $-u_y=e^x\sin y+2y$, so $\psi'=0$, $\psi=c$. Hence
+\[ f=u+iv=e^x(\cos y+i\sin y)+(x^2-y^2+2ixy)+ic=e^z+z^2+ic. \]
+$f(0)=1+ic=1$ forces $c=0$: $f(z)=e^z+z^2$.
+
+\textbf{(b)} \emph{Step 1: $u=\Re F$ with $F$ entire.} For each $R>0$, by the harmonic conjugate lemma (Lecture 12) there is $F_R$ holomorphic on $D(0,R)$ with $\Re F_R=u$; subtracting a purely imaginary constant we may assume $\Im F_R(0)=0$. If $R<R'$, then $F_{R'}-F_R$ is holomorphic on $D(0,R)$ with real part $0$; by the open mapping theorem (a non-constant holomorphic function cannot map into the imaginary axis, which contains no open set) it is a constant, which is $0$ at the origin. So the $F_R$ agree where they overlap, and $F(z)=F_R(z)$ for any $R>|z|$ is a well-defined entire function with $\Re F=u$.
+
+\emph{Step 2.} Let $u\le M$. Then $e^{F}$ is entire and $|e^{F}|=e^{\Re F}=e^u\le e^M$. By Liouville's theorem $e^F$ is constant, so $F'e^F=0$, so $F'\equiv0$, so $F$ is constant and $u=\Re F$ is constant.
+
+\textbf{(c)} Fix $0<r<1$. The closed disk $|z|\le r$ lies in $\D$, so by the mean value property (Lecture 4)
+\[ 0=u(0)=\frac1{2\pi}\int_0^{2\pi}u(re^{i\theta})\,d\theta. \]
+The function $\theta\mapsto u(re^{i\theta})$ is continuous on $[0,2\pi]$. If it were $>0$ everywhere, its minimum $m$ would be $>0$ and the average would be $\ge m>0$; similarly it cannot be $<0$ everywhere. So it takes a value $\ge0$ at some $\theta_1$ and a value $\le0$ at some $\theta_2$. By the intermediate value theorem there is $\theta$ between them with $u(re^{i\theta})=0$. $\blacksquare$
+
+\why (a) is mechanical; the check $f(0)=1$ fixes the free imaginary constant, which is the only non-uniqueness. A quick way to guess $f$: set $y=0$, $x=z$ in $f'(z)=u_x-iu_y$, which here gives $f'(z)=e^z+2z$. For (b), a harmonic function on $\C$ is ``half'' of an entire function, and one-sided bounds on $\Re F$ become two-sided bounds on $|e^{F}|$ (or on $|1/(F-M-1)|$). The gluing in step 1 is needed because the course proves the harmonic conjugate on disks only. For (c): the mean value property is the defining feature of harmonic functions in Part I of the course, and ``average zero $\Rightarrow$ sign change'' is the standard way to use it.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item In (a), forgetting $\psi(x)$ when integrating $v_y$ in $y$, or leaving the constant $c$ undetermined.
+\item In (b), applying Liouville to $u$: Liouville is about holomorphic functions, and $u$ is only bounded on one side anyway.
+\item In (b), asserting a harmonic conjugate on $\C$ without justification (fine to cite if your course proves it on simply connected sets; here we glued disks).
+\item In (c), writing ``average $0$ so $u$ has a zero'' without the continuity/IVT step.
+\end{itemize}
+
+\related PF2 P5 (harmonic $u$ with $u^2$ harmonic; $uv$ harmonic), HW4 P12 (harmonic with logarithmic growth is constant), PM2 2(a). Guide: harmonic conjugate on a disk, Liouville (L12), mean value property (L4).
+
+\end{document}
