@@ -12,6 +12,7 @@ Let $0\lt a\lt1$. Show that
 </details>
 <details class="sol"><summary>Solution</summary>
 <p><b>How to recognise it.</b> The integrand involves $e^x$, which has period $2\pi i$. Shifting by $2\pi i$ multiplies $e^{az}/(1+e^z)$ by the constant $e^{2\pi ia}$, so the top side of a rectangle of height $2\pi$ gives back the original integral.</p>
+<figure>{{fig:pf2-rect}}<figcaption>The rectangle, traversed counterclockwise. Only the pole $\pi i$ is inside. The dashed arrow is the key fact: $e^{z}$ has period $2\pi i$, so the denominator $1+e^{z}$ is the same at $x$ and at $x+2\pi i$, and only the numerator changes, by the constant factor $e^{2\pi ia}$. So the top side is $-e^{2\pi ia}$ times the bottom side (minus, because it runs right to left), and the vertical sides tend to $0$.</figcaption></figure>
 <p><b>Solution.</b> Let $f(z)=\frac{e^{az}}{1+e^z}$ and $I=\int_{-\infty}^\infty f(x)\,dx$. It converges: the integrand is at most $e^{ax}$ as $x\to-\infty$ and at most $e^{(a-1)x}$ as $x\to\infty$. The poles are where $e^z=-1$, at $z=(2k+1)\pi i$; only $z=\pi i$ lies in the rectangle. It is simple, with
 \[ \operatorname{Res}_{z=\pi i}f=\frac{e^{a\pi i}}{(e^z)'|_{z=\pi i}}=\frac{e^{\pi ia}}{e^{\pi i}}=-e^{\pi ia}. \]
 <em>Top side.</em> $f(x+2\pi i)=e^{2\pi ia}f(x)$, and the top is traversed from right to left, so it contributes $-e^{2\pi ia}\int_{-R}^Rf(x)\,dx$.<br>
