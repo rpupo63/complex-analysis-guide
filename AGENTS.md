@@ -37,6 +37,7 @@ This repo lives at `Complex Analysis/guide/`. Next to it, `Complex Analysis/Comp
 | Lecture N slides | `../Complex/lectureNN.pdf` (PDF page = slide number) | `content/LNN/`; each section's `slide:` front matter names its slides |
 | Homework 1 / Homework 2 / Homework 3 / Homework 4 | `../Complex/hw.pdf`, `../Complex/hw2.pdf`, `../Complex/hw3.pdf`, `../Complex/hw4.pdf` | `exercises/hw1-*.md` … `exercises/hw4-*.md` |
 | Practice midterms 1–3 | `../Complex/practice-midterm-K.pdf` | `exercises/pmK-*.md` |
+| Practice finals 3–4 (extra practice written for Beto, not from the teacher) | `practice-finals/` (LaTeX + PDFs) | `exercises/pf3-*.md`, `exercises/pf4-*.md` |
 | FreeFEM (teacher's files) | `../Complex/FreeFEM/` | `exercises/hw1-optional-freefem-bonus.md` |
 | Coin-change handout (not in the teacher's repo) | `../handouts/coin_counting.pdf` | §6.20, `content/L06/20-worked-example-making-change.md` |
 | Lecture 15 slides, "Reflection and bounds" (official) | `../Complex/lecture15.pdf` | `content/L15/01`–`10` |
@@ -115,11 +116,11 @@ Let $f,g$ be holomorphic on a [connected](apx:C4) open set $U$ ...
 
 - **An item:** add a directive to the right section file. The number is assigned automatically.
 - **A section:** add a file `content/LNN/KK-slug.md` with a new unique `id`. Later section files must be renamed so the file order stays correct. Adding a section renumbers the later sections of that lecture, and the TOC updates itself.
-- **An exercise:** add a file `exercises/<hw1|hw2|hw3|hw4|pm1|pm2|pm3>-<problem>.md` with front matter `label`, `source` (for example "Homework 2, Problem 1(b)"; separate several sources with "; "), `title`, `placement` and `order`. A solution that is not written yet says `TBD` and names the items it will use.
+- **An exercise:** add a file `exercises/<hw1|hw2|hw3|hw4|pm1|pm2|pm3|pf3|pf4>-<problem>.md` with front matter `label`, `source` (for example "Homework 2, Problem 1(b)"; separate several sources with "; "), `title`, `placement` and `order`. A solution that is not written yet says `TBD` and names the items it will use.
   - `placement` is the id of the section that supplies the last tool the exercise needs.
   - `order` sets the position among the exercises placed in the same section.
   - The body is the statement, followed by `<details class="sol"><summary>Hint</summary>…</details>` and `<details class="sol"><summary>Solution</summary>…</details>`.
-  - The exercise is appended to that section, and the "Homework and practice midterms" table updates itself.
+  - The exercise is appended to that section, and the "Homework, practice midterms and practice finals" table updates itself. A new problem group (for example "Practice final 5") must also be added to `PROBLEM_GROUPS` in `build.py`.
 - **A notation entry:** add it to `notation.yaml` (`h` symbol HTML, `d` meaning, `target` label of the defining item), then use `\class{ntn-KEY}{…}` in formulas.
 - **An appendix entry:** add a file `appendix/<ID>-slug.md` with `id`, `title` and `status`. `derived` is shown as "Proved here".
 - **An index row:** add it to `content/index.yaml`.
