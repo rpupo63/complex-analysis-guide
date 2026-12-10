@@ -1,0 +1,43 @@
+% skill: L^2 removability via Laurent coefficients; square roots on slit domains | closest: Qual 2018-09 P3, Qual 2020-09 P3, Qual 2026-01 P1, HW3 P9, HW4 P5
+\section*{Problem 5}
+\recog (a)--(b): a size condition on $f$ near an isolated singularity, but not a pointwise bound. The Laurent coefficients are averages over circles, so any bound on circle averages controls them; an area integral is a stack of circle averages. A negative power $z^m$, $m\le-1$, has $\int_0^1|z^m|^2\,r\,dr=\infty$, so square integrability kills every negative coefficient. (c): ``is there a holomorphic square root?'' For (i) the answer is no, and the obstruction is local at $0$ once (b) or boundedness fills in the point. For (ii) reduce to a square root on a slit plane, which is simply connected.
+
+\plan (a) Write $c_m$ as a Fourier coefficient on $|z|=r$ and apply Cauchy--Schwarz. (b) Integrate (a) against $r\,dr$ on $\varepsilon<r<\rho$; for $m\le-1$ the right side grows like $\log(1/\varepsilon)$ unless $c_m=0$. Then $f$ is a power series. (c)(i) $|g|^2=|z|$ is bounded near $0$, so $g$ extends with $g(0)=0$; factor out $z$ and get $1=z\,k(z)^2\to0$. (ii) $G(z)=(z+1)\,s\bigl(\frac{z-1}{z+1}\bigr)$, where $s$ is a square root on $\C\setminus(-\infty,0]$.
+
+\sol \textbf{(a)} Fix $0<r<1$ and an integer $m$. On $|z|=r$, $f(re^{i\theta})e^{-im\theta}=\sum_n c_nr^ne^{i(n-m)\theta}$, and this series converges uniformly in $\theta$ (multiplying by $e^{-im\theta}$, of modulus $1$, keeps the convergence uniform). So we may integrate term by term. Since $\int_0^{2\pi}e^{i(n-m)\theta}\,d\theta$ is $2\pi$ for $n=m$ and $0$ for $n\ne m$,
+\[ c_mr^m=\frac1{2\pi}\int_0^{2\pi}f(re^{i\theta})e^{-im\theta}\,d\theta. \]
+By the Cauchy--Schwarz inequality, with $|e^{-im\theta}|=1$,
+\[ |c_m|^2r^{2m}\le\Bigl(\frac1{2\pi}\int_0^{2\pi}|f(re^{i\theta})|\,d\theta\Bigr)^2\le\frac1{2\pi}\int_0^{2\pi}|f(re^{i\theta})|^2\,d\theta. \]
+
+\textbf{(b)} Let $I=\iint_{\D^*}|f|^2\,dx\,dy<\infty$, fix $m\le-1$, and let $0<\varepsilon<1/2$. In polar coordinates, and by (a) for each $r$,
+\[ I\ge\iint_{\varepsilon<|z|<1/2}|f|^2\,dx\,dy=\int_\varepsilon^{1/2}\Bigl(\int_0^{2\pi}|f(re^{i\theta})|^2\,d\theta\Bigr)r\,dr\ge2\pi|c_m|^2\int_\varepsilon^{1/2}r^{2m+1}\,dr. \]
+For $0<r<1$ and $2m+1\le-1$ we have $r^{2m+1}\ge r^{-1}$, so the last integral is at least $\int_\varepsilon^{1/2}\frac{dr}r=\log\frac1{2\varepsilon}$. Hence $2\pi|c_m|^2\log\frac1{2\varepsilon}\le I$ for every $\varepsilon\in(0,\frac12)$. Letting $\varepsilon\to0$, the left side tends to $\infty$ unless $c_m=0$. So $c_m=0$ for every $m\le-1$, and
+\[ f(z)=\sum_{m\ge0}c_mz^m\qquad(0<|z|<1). \]
+This power series converges at every point of $\D^*$, so its radius of convergence is at least $1$, and its sum $F(z)=\sum_{m\ge0}c_mz^m$ is holomorphic on the whole disk $|z|<1$ (a power series is holomorphic inside its disk of convergence, Appendix A.19(c)). Since $F=f$ on $\D^*$, setting $f(0):=c_0$ extends $f$ holomorphically to $\D$: the singularity is removable. (Equivalently: $F$ is continuous at $0$, so $f$ is bounded near $0$, and the removable singularities lemma, Lecture 9, applies.)
+
+\textbf{(c)(i)} Suppose $g$ is holomorphic on $\C\setminus\{0\}$ and $g(z)^2=z$. Then $|g(z)|=|z|^{1/2}\le1$ on $\D^*$, so $g$ is bounded near $0$, and by the removable singularities lemma (Lecture 9) $g$ extends holomorphically to $\D$. (Alternatively, $\iint_{\D^*}|g|^2=\iint_{\D^*}|z|\,dx\,dy=\frac{2\pi}3<\infty$, and (b) applies.) By continuity $g(0)^2=\lim_{z\to0}z=0$, so $g(0)=0$. Expanding $g$ in its Taylor series at $0$ (Lecture 6), $g(z)=\sum_{n\ge1}a_nz^n=z\,k(z)$ with $k(z)=\sum_{n\ge1}a_nz^{n-1}$ holomorphic on $\D$. Then for $0<|z|<1$, $z=g(z)^2=z^2k(z)^2$, so
+\[ 1=z\,k(z)^2\qquad(0<|z|<1). \]
+As $z\to0$ the right side tends to $0\cdot k(0)^2=0$, a contradiction. So no such $g$ exists (not even on $\D^*$).
+
+\textbf{(c)(ii)} Let $\Omega_0=\C\setminus(-\infty,0]$ and $\phi(z)=\frac{z-1}{z+1}$.
+
+\emph{$\phi$ maps $\Omega$ into $\Omega_0$.} $\phi$ is holomorphic on $\Omega$ (since $-1\notin\Omega$). If $\phi(z)=-t$ with $t\ge0$, then $z-1=-tz-t$, so $z=\frac{1-t}{1+t}\in(-1,1]\subset[-1,1]$, i.e.\ $z\notin\Omega$. So $\phi(\Omega)\subseteq\Omega_0$.
+
+\emph{A square root on $\Omega_0$.} $\Omega_0$ is connected and its complement $(-\infty,0]$ is connected and unbounded, so $\Omega_0$ is simply connected (Lecture 12). The function $h(w)=w$ is holomorphic and nonzero on $\Omega_0$, so by the corollary on logarithms and square roots (Lecture 14) there is $s$ holomorphic on $\Omega_0$ with $s(w)^2=w$. (Concretely $s(w)=e^{\frac12\Log w}$, the principal square root.)
+
+\emph{The answer.} Let $G(z)=(z+1)\,s(\phi(z))$ for $z\in\Omega$. It is holomorphic on $\Omega$ as a product and composition of holomorphic functions, and
+\[ G(z)^2=(z+1)^2\,\frac{z-1}{z+1}=(z+1)(z-1)=z^2-1. \qquad\blacksquare \]
+
+\why In (a) the coefficient formula is the circle-average version of the Cauchy integral $c_m=\frac1{2\pi i}\oint_{|z|=r}f(z)z^{-m-1}\,dz$; Cauchy--Schwarz turns an $L^2$ bound on the circle into a bound on each coefficient, with no need for the full Parseval identity. In (b) the borderline is exactly $m=-1$: $\iint|z|^{-2}\,dx\,dy$ diverges logarithmically, and more negative powers diverge faster, so the $L^2$ condition is the sharp one that excludes $1/z$. In (c)(i) the obstruction is at the puncture: $z$ has a simple zero, and a square of a holomorphic function has zeros of even order. (ii) shows that a punctured or non-simply-connected domain is not by itself the obstruction: $z^2-1$ has two simple zeros, both in the hole $[-1,1]$, and going once around the hole the two sign changes cancel. The trick is to write $z^2-1=(z+1)^2\phi(z)$ with $\phi$ missing a ray, so the root is only needed on the simply connected set $\Omega_0$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item In (a), integrating the Laurent series term by term without saying that it converges uniformly on the circle.
+\item In (b), claiming $\iint|f|^2=\sum_m|c_m|^2\cdot2\pi\int_0^1r^{2m+1}\,dr$ and splitting it without justifying the interchange; fixing one $m$ at a time, as above, avoids this.
+\item In (b), stopping at ``the principal part is zero'' without saying why $\sum_{m\ge0}c_mz^m$ is holomorphic at $0$.
+\item In (c)(i), arguing ``$\sqrt z$ is not continuous on the negative axis'': that shows only that the principal root fails, not that every root fails.
+\item In (c)(ii), applying the corollary to $z^2-1$ on $\Omega$ directly: $\Omega$ is not simply connected (its complement $[-1,1]$ is bounded).
+\item In (c)(ii), forgetting to check that $\phi(\Omega)$ avoids the cut $(-\infty,0]$, including $\phi(z)=0$.
+\end{itemize}
+
+\related Qual 2018-09 P3 ($L^2$ removability via the mean value property), Qual 2020-09 P3 and HW3 P9 (square roots on disks and orders of zeros), Qual 2026-01 P1 and HW4 P5 (logarithms of nonvanishing functions), PF6 P2 (classifying singularities), Qual 2026-01 P2 (removable singularities). Guide: removable singularities (L9), Taylor series and Cauchy's formula (L6), logarithms and square roots on simply connected sets (L14).

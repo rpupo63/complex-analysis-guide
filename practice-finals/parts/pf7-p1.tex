@@ -1,0 +1,12 @@
+\prob{1} Circles are oriented counterclockwise.
+\begin{enumerate}[label=(\alph*)]
+\item {}[6] Let $f$ be holomorphic on $\C$ except for poles at finitely many points $z_1,\dots,z_m$, and suppose that the limit $L=\lim_{|z|\to\infty}zf(z)$ exists in $\C$. Show that
+\[ \sum_{j=1}^m\Res_{z=z_j}f=L. \]
+[Hint: fix $R>\max_j|z_j|$, and on the circle $|z|=R$ write $f(z)=\dfrac Lz+\Bigl(f(z)-\dfrac Lz\Bigr)$.]
+\item {}[8] Compute, with as little work as possible,
+\[ \text{(i)}\ \oint_{|z|=2}\frac{dz}{(z^{10}+2)(z-3)},\qquad\text{(ii)}\ \oint_{|z|=2}\frac{z^k}{z^n-1}\,dz\quad\text{for all integers }n\ge1,\ k\ge0. \]
+[Hint for (ii): for $k\ge n$, divide: $z^k=z^{k-n}(z^n-1)+z^{k-n}$.]
+\item {}[6] Show that
+\[ \int_0^\infty\frac{\sin x}{x(x^2+4)}\,dx=\frac{\pi}{8}\bigl(1-e^{-2}\bigr). \]
+[Hint: for $0<\varepsilon<1<2<R$ integrate $e^{iz}/(z(z^2+4))$ over the boundary of the half-annulus $\{\varepsilon\le|z|\le R,\ \Im z\ge0\}$. You may use without proof: if $g$ has a simple pole at $0$ with residue $c$, and $\gamma_\varepsilon$ is the upper half of the circle $|z|=\varepsilon$ traversed \emph{clockwise} (from $-\varepsilon$ to $\varepsilon$), then $\int_{\gamma_\varepsilon}g\,dz\to-\pi i\,c$ as $\varepsilon\to0$.]
+\end{enumerate}

@@ -1,0 +1,63 @@
+% skill: Residue at infinity (sum of all residues) + indented contour | closest: PF1 P1, PF3 P1, Qual 2025-01 P1, Qual 2012-01 P2, Qual 2019-09 P5
+\section*{Problem 1}
+\recog (a) and (b): a contour integral over a big circle that encloses \emph{many} poles (ten roots of $z^{10}=-2$, or $n$ roots of unity) and whose integrand decays at $\infty$. Computing all those residues is slow. The signal is ``look from outside'': the sum of \emph{all} residues is read off from the behaviour of $zf(z)$ at $\infty$, and only the few poles \emph{outside} the circle need to be computed. (c): a real integral whose complex version $e^{iz}/(z(z^2+4))$ has a pole \emph{on} the real axis. The signal is ``indent the contour around $0$ with a small semicircle'', which contributes half of the residue at $0$ (with a minus sign, because it is traversed clockwise).
+
+\plan (a) Residue theorem on $|z|=R$ for every large $R$; compare $f$ with $L/z$ by the $ML$-estimate; let $R\to\infty$. (b)(i) Sum of all residues is $0$; subtract the one pole outside. (b)(ii) For $0\le k\le n-1$ apply (a) directly; for $k\ge n$ divide and reduce $k$ by $n$. (c) Half-annulus; residue at $2i$; big arc by $ML$; small arc by the hint; combine the two segments into a sine integral.
+
+\sol \textbf{(a)} Fix $R_0>\max_j|z_j|$ and let $R\ge R_0$. All poles lie in $\{|z|<R\}$, so by the residue theorem (Lecture 6)
+\[ \oint_{|z|=R}f(z)\,dz=2\pi i\sum_{j=1}^m\Res_{z=z_j}f=:2\pi i\,S, \]
+and the left side does not depend on $R\ge R_0$. Also $\oint_{|z|=R}\frac{dz}z=2\pi i$. Let $\eta(R)=\max_{|z|=R}|zf(z)-L|$; the hypothesis $zf(z)\to L$ as $|z|\to\infty$ says exactly that $\eta(R)\to0$ as $R\to\infty$. On $|z|=R$,
+\[ \Bigl|f(z)-\frac Lz\Bigr|=\frac{|zf(z)-L|}{|z|}\le\frac{\eta(R)}R, \]
+so by the $ML$-estimate (length $2\pi R$)
+\[ |2\pi i\,S-2\pi i\,L|=\Bigl|\oint_{|z|=R}\Bigl(f(z)-\frac Lz\Bigr)dz\Bigr|\le2\pi R\cdot\frac{\eta(R)}R=2\pi\eta(R). \]
+The left side is a constant and the right side tends to $0$ as $R\to\infty$. Hence $S=L$. $\blacksquare$
+
+(In particular, if all poles lie in $|z|<R$ then $\oint_{|z|=R}f\,dz=2\pi iL$. The number $-L$ is usually called the residue of $f$ at $\infty$, and (a) says: the residues on the Riemann sphere add up to $0$.)
+
+\textbf{(b)(i)} Let $f(z)=\dfrac1{(z^{10}+2)(z-3)}$, a rational function whose poles are the ten roots of $z^{10}=-2$ and the point $3$. Since $|zf(z)|=\dfrac{|z|}{|z^{10}+2|\,|z-3|}\le\dfrac{|z|}{(|z|^{10}-2)(|z|-3)}\to0$, (a) applies with $L=0$:
+\[ \sum_{z^{10}=-2}\Res f+\Res_{z=3}f=0. \]
+The roots of $z^{10}=-2$ have modulus $2^{1/10}<2$, and $3$ lies outside $|z|\le2$. Near $3$, $f=A(z)/(z-3)$ with $A(z)=1/(z^{10}+2)$ holomorphic and $A(3)\ne0$, so $3$ is a simple pole with $\Res_{z=3}f=A(3)=\frac1{3^{10}+2}=\frac1{59051}$ (Lecture 6). By the residue theorem on $|z|\le2$ (Lecture 6),
+\[ \oint_{|z|=2}\frac{dz}{(z^{10}+2)(z-3)}=2\pi i\sum_{z^{10}=-2}\Res f=-2\pi i\Res_{z=3}f=-\frac{2\pi i}{59051}. \]
+
+\textbf{(b)(ii)} Let $J(k)=\oint_{|z|=2}\frac{z^k}{z^n-1}\,dz$. The poles of $z^k/(z^n-1)$ are among the $n$-th roots of unity, all on $|z|=1$, so inside $|z|<2$.
+
+\emph{Case $0\le k\le n-1$.} Here $\dfrac{z\cdot z^k}{z^n-1}=\dfrac{z^{k+1-n}}{1-z^{-n}}$. If $k\le n-2$ this tends to $0$ (since $|z^{k+1-n}|\le|z|^{-1}$ and $1-z^{-n}\to1$); if $k=n-1$ it equals $\frac1{1-z^{-n}}\to1$. By (a) and the residue theorem, $J(k)=2\pi iL$, i.e.
+\[ J(k)=0\ (0\le k\le n-2),\qquad J(n-1)=2\pi i. \]
+(Check for $k=n-1$: each root $\omega$ is a simple pole with residue $\frac{\omega^{n-1}}{n\omega^{n-1}}=\frac1n$, and there are $n$ of them.)
+
+\emph{Case $k\ge n$.} Since $z^k=z^{k-n}(z^n-1)+z^{k-n}$,
+\[ \frac{z^k}{z^n-1}=z^{k-n}+\frac{z^{k-n}}{z^n-1}, \]
+and $\oint_{|z|=2}z^{k-n}dz=0$ by Cauchy's theorem (Lecture 6), the polynomial being entire. So $J(k)=J(k-n)$. Repeating, $J(k)=J(r)$ where $r\in\{0,\dots,n-1\}$ is the remainder of $k$ modulo $n$. Hence
+\[ \oint_{|z|=2}\frac{z^k}{z^n-1}\,dz=\begin{cases}2\pi i,&k\equiv n-1\pmod n,\\0,&\text{otherwise.}\end{cases} \]
+(For $n=1$ every $k$ qualifies: $\oint z^k/(z-1)\,dz=2\pi i\cdot1^k$, as Cauchy's integral formula also gives.)
+
+\textbf{(c)} Let $f(z)=\dfrac{e^{iz}}{z(z^2+4)}$, with simple poles at $0,\pm2i$. For $0<\varepsilon<1$ and $R>2$ the boundary of the half-annulus $\{\varepsilon\le|z|\le R,\ \Im z\ge0\}$, positively oriented, is $[-R,-\varepsilon]$, then $\gamma_\varepsilon$ (clockwise upper semicircle of radius $\varepsilon$), then $[\varepsilon,R]$, then the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. The only pole of $f$ in the region is $2i$. By the residue theorem for this region (Lecture 8: it holds for regions bounded by piecewise $C^1$ curves),
+\[ \int_{-R}^{-\varepsilon}f(x)\,dx+\int_{\gamma_\varepsilon}f+\int_\varepsilon^Rf(x)\,dx+\int_{C_R}f=2\pi i\Res_{z=2i}f. \]
+
+\emph{Residue.} $f=A/B$ with $A(z)=e^{iz}$ and $B(z)=z^3+4z$, $B(2i)=0$, $B'(2i)=3(2i)^2+4=-8\ne0$; by the simple-pole formula (Lecture 6) $\Res_{z=2i}f=\frac{e^{-2}}{-8}$, so the right side is $-\frac{\pi i}{4}e^{-2}$.
+
+\emph{Segments.} Substituting $x=-t$ in the first integral, and using that $x(x^2+4)$ is odd,
+\[ \int_{-R}^{-\varepsilon}\frac{e^{ix}\,dx}{x(x^2+4)}=-\int_\varepsilon^R\frac{e^{-it}\,dt}{t(t^2+4)}, \]
+so the two segments together give
+\[ \int_\varepsilon^R\frac{e^{ix}-e^{-ix}}{x(x^2+4)}\,dx=2i\int_\varepsilon^R\frac{\sin x}{x(x^2+4)}\,dx. \]
+
+\emph{Big arc.} On $C_R$, $|e^{iz}|=e^{-\Im z}\le1$ and $|z(z^2+4)|\ge R(R^2-4)$, so by the $ML$-estimate $\bigl|\int_{C_R}f\bigr|\le\pi R\cdot\frac1{R(R^2-4)}=\frac{\pi}{R^2-4}\to0$.
+
+\emph{Small arc.} $f=g/z$ with $g(z)=e^{iz}/(z^2+4)$ holomorphic near $0$, $g(0)=\frac14\ne0$: a simple pole with residue $\frac14$. By the fact in the hint, $\int_{\gamma_\varepsilon}f\to-\frac{\pi i}4$ as $\varepsilon\to0$. (Reason: $f-\frac{1/4}z$ is bounded near $0$, so its integral over $\gamma_\varepsilon$ is at most $\pi\varepsilon\cdot\text{const}\to0$, while $\int_{\gamma_\varepsilon}\frac{dz}z=\int_\pi^0 i\,dt=-\pi i$.)
+
+\emph{Conclusion.} The integrand $\frac{\sin x}{x(x^2+4)}$ is continuous on $(0,\infty)$, tends to $\frac14$ at $0$, and is bounded by $\frac1{x^2+4}$ (as $|\sin x|\le|x|$), so $I=\int_0^\infty\frac{\sin x}{x(x^2+4)}dx$ converges absolutely. Letting $\varepsilon\to0$ and $R\to\infty$,
+\[ 2iI-\frac{\pi i}4=-\frac{\pi i}4e^{-2},\qquad I=\frac\pi8\bigl(1-e^{-2}\bigr).\qquad\blacksquare \]
+
+\why Part (a) turns a sum over many poles into one limit at $\infty$; the proof is nothing but the residue theorem on a circle so big that it sees every pole, plus one $ML$-estimate. In (b)(i) the circle $|z|=2$ separates ten poles (inside) from one (outside), so ``inside $=-$ outside'' replaces ten residue computations by one. In (b)(ii) the hypothesis of (a) fails for $k\ge n$ ($zf$ is unbounded), so first strip off the polynomial part, whose integral is $0$. In (c), $e^{iz}/(z(z^2+4))$ has a pole at $0$ on the path, so the plain half-disk is not allowed; the small semicircle avoids it and costs exactly $-\pi i\Res_0$, half of a full clockwise circle. We use $e^{iz}$, not $\sin z$, because $|e^{iz}|\le1$ in the upper half-plane.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item In (b)(i), computing $2\pi i\Res_{z=3}f$ and forgetting the minus sign: the inside poles sum to \emph{minus} the outside one.
+\item In (b)(i), counting $3$ as inside $|z|=2$, or the roots of $z^{10}=-2$ as outside ($2^{1/10}\approx1.07$).
+\item Applying (a) to $z^k/(z^n-1)$ with $k\ge n$, where $zf(z)\to\infty$; the limit $L$ must exist in $\C$.
+\item In (a), forgetting that $\oint_{|z|=R}f$ is the same for all large $R$, which is what allows letting $R\to\infty$.
+\item In (c), using a full residue $2\pi i\cdot\frac14$ (or $+\pi i\cdot\frac14$) for the small semicircle: it is half a circle, clockwise.
+\item In (c), taking the imaginary part of $\int e^{ix}/(x(x^2+4))$ over $\R$ as an ordinary integral: $\cos x/(x(x^2+4))$ is not integrable at $0$; combine the two segments first.
+\end{itemize}
+
+\related PF1 P1 and PF3 P1 (half-disk, $|e^{iz}|\le1$), PF5 P1 (keyhole: another contour that dodges a bad point). Quals 2025-01 P1 ($\oint_{|z|=2}dz/(z^4+1)$: $L=0$ at once), 2012-01 P2 (residues inside $|z|=2$), 2019-09 P5 ($\int\sin x/(x(x^2+1))$, the same indentation). Guide: residue theorem (L6), Lecture 8 (other contours), Appendix A.25 ($ML$-estimate).

@@ -1,0 +1,54 @@
+% skill: Summing a series by residues (pi cot pi z over squares) | closest: PF3 P1, PF1 P1, HW3 P1, Qual 2021-09 P3, Qual 2012-01 P1
+\section*{Problem 1}
+\recog A sum $\sum_{n\in\mathbb Z}g(n)$ where $g$ is a rational function that decays like $1/n^2$. The signal is ``multiply $g$ by a function with a simple pole of residue $1$ at every integer''. That function is $\pi\cot(\pi z)$: its poles are the zeros of $\sin(\pi z)$, and at $z=n$ the residue of $\pi\cot(\pi z)\,g(z)$ is exactly $g(n)$. The residue theorem on a large contour then says $\bigl(\text{partial sum}\bigr)+\bigl(\text{residues at the poles of }g\bigr)=\frac1{2\pi i}\oint$, and the integral tends to $0$. The squares through the half-integers are chosen so that $\cot(\pi z)$ stays bounded on them; on circles $|z|=R$ the bound fails near the real axis when $R$ is close to an integer.
+
+\plan (a) Locate the zeros of $\sin(\pi z)$ and of $z^2+a^2$; compute residues with ``$A/B'$''. (b) Residue theorem on $\Gamma_N$; bound $\oint_{\Gamma_N}f$ by the $ML$-estimate using $|\cot\pi z|\le2$ and $|z^2+a^2|\ge(N+\frac12)^2-a^2$; let $N\to\infty$. (c) Use the symmetry $n\leftrightarrow-n$; let $a\to0^+$ on both sides.
+
+\sol \textbf{(a)} \emph{Where $f$ is not holomorphic.} $f=\pi\cos(\pi z)/\bigl(\sin(\pi z)(z^2+a^2)\bigr)$ is a quotient of entire functions, so it is holomorphic away from the zeros of the denominator. Since $\sin(\pi z)=\frac{e^{i\pi z}-e^{-i\pi z}}{2i}$, we have $\sin(\pi z)=0\iff e^{2\pi iz}=1\iff z\in\mathbb Z$. The zeros of $z^2+a^2$ are $\pm ia$, which are not integers because $a>0$. So the only candidate poles are the integers and $\pm ia$.
+
+\emph{At an integer $n$.} The derivative of $\sin(\pi z)$ at $n$ is $\pi\cos(\pi n)=\pi(-1)^n\ne0$, so $\sin(\pi z)$ has a simple zero at $n$ (Lecture 6, order of a zero): $\sin(\pi z)=(z-n)h(z)$ with $h$ entire and $h(n)=\pi(-1)^n$ (from the Taylor series of $\sin(\pi z)$ at $n$, Lecture 6). Hence
+\[ f(z)=\frac{g(z)}{z-n},\qquad g(z)=\frac{\pi\cos(\pi z)}{h(z)(z^2+a^2)}, \]
+with $g$ holomorphic near $n$ and $g(n)=\dfrac{\pi(-1)^n}{\pi(-1)^n(n^2+a^2)}=\dfrac1{n^2+a^2}\ne0$. By the definition of a pole and its residue (Lecture 6), $f$ has a simple pole at $n$ with $\Res_{z=n}f=g(n)=\dfrac1{n^2+a^2}$.
+
+\emph{At $\pm ia$.} Use $\cos(iy)=\cosh y$ and $\sin(iy)=i\sinh y$ for real $y$. Then $\sin(\pm i\pi a)=\pm i\sinh(\pi a)\ne0$, so $A(z)=\pi\cot(\pi z)$ is holomorphic near $\pm ia$, and
+\[ A(ia)=\pi\frac{\cosh(\pi a)}{i\sinh(\pi a)}=-i\pi\coth(\pi a)\ne0,\qquad A(-ia)=i\pi\coth(\pi a) \]
+($\cot$ is odd). With $B(z)=z^2+a^2$, $B(\pm ia)=0$ and $B'(\pm ia)=\pm2ia\ne0$. By the rule for simple poles of a quotient (Lecture 6), $f=A/B$ has simple poles at $\pm ia$ with
+\[ \Res_{z=ia}f=\frac{-i\pi\coth(\pi a)}{2ia}=-\frac{\pi\coth(\pi a)}{2a},\qquad \Res_{z=-ia}f=\frac{i\pi\coth(\pi a)}{-2ia}=-\frac{\pi\coth(\pi a)}{2a}. \]
+
+\textbf{(b)} Let $L=N+\frac12$ with $N>a$ an integer. \emph{What is inside $\Gamma_N$.} The integers inside are $n=-N,\dots,N$, and $\pm ia$ are inside because $a<N<L$. No pole lies on $\Gamma_N$: a real point of $\Gamma_N$ is $\pm L$, not an integer, and $\pm ia\in\Gamma_N$ would force $a=L>a$. By the residue theorem (Lecture 6; used for the square as the hint allows) and (a),
+\[ \oint_{\Gamma_N}f(z)\,dz=2\pi i\Bigl(\sum_{n=-N}^{N}\frac1{n^2+a^2}-\frac{\pi\coth(\pi a)}{a}\Bigr).\tag{1} \]
+
+\emph{The bound on $\cot$.} On a vertical side, $z=\pm L+iy$. Since $\cot$ has period $\pi$ and $\cot(w+\frac\pi2)=-\tan w$, $\cot(\pi z)=\cot(\frac\pi2+i\pi y)=-\tan(i\pi y)=-i\tanh(\pi y)$, so $|\cot(\pi z)|\le1$. On a horizontal side, $z=x+iy$ with $|y|=L\ge\frac12$, and $|e^{i\pi z}|=e^{-\pi y}$, $|e^{-i\pi z}|=e^{\pi y}$. By the triangle and reverse triangle inequalities
+\[ |\cot(\pi z)|=\frac{|e^{i\pi z}+e^{-i\pi z}|}{|e^{i\pi z}-e^{-i\pi z}|}\le\frac{e^{\pi|y|}+e^{-\pi|y|}}{e^{\pi|y|}-e^{-\pi|y|}}=\coth(\pi|y|)\le\coth\frac\pi2=\frac{e^\pi+1}{e^\pi-1}<2, \]
+since $\coth$ decreases on $(0,\infty)$ and $e^\pi>3$. So $|\cot(\pi z)|\le2$ on $\Gamma_N$.
+
+\emph{The denominator.} Every $z=x+iy\in\Gamma_N$ has $\max(|x|,|y|)=L$, so $|z|\ge L$, and by the reverse triangle inequality $|z^2+a^2|\ge|z|^2-a^2\ge L^2-a^2>0$.
+
+\emph{The integral tends to $0$.} $\Gamma_N$ has length $8L$. By the $ML$-estimate
+\[ \Bigl|\oint_{\Gamma_N}f\Bigr|\le 8L\cdot\frac{2\pi}{L^2-a^2}=\frac{16\pi L}{L^2-a^2}\xrightarrow[N\to\infty]{}0. \]
+
+\emph{Conclusion.} For $n\ne0$, $0<\frac1{n^2+a^2}\le\frac1{n^2}$, so $\sum_{n\in\mathbb Z}\frac1{n^2+a^2}$ converges absolutely, and its symmetric partial sums $\sum_{|n|\le N}$ converge to it. Dividing (1) by $2\pi i$ and letting $N\to\infty$:
+\[ \sum_{n=-\infty}^{\infty}\frac1{n^2+a^2}=\frac{\pi}{a}\coth(\pi a).\qquad\blacksquare \]
+
+\textbf{(c)} The terms for $n$ and $-n$ are equal, and the $n=0$ term is $\frac1{a^2}$. So by (b)
+\[ \frac1{a^2}+2\sum_{n=1}^\infty\frac1{n^2+a^2}=\frac{\pi\coth(\pi a)}{a},\qquad\text{so}\qquad \sum_{n=1}^\infty\frac1{n^2+a^2}=\frac{\pi a\coth(\pi a)-1}{2a^2}. \]
+With $a=1$: $\displaystyle\sum_{n\ge1}\frac1{n^2+1}=\frac{\pi\coth\pi-1}2\approx1.0767$.
+
+\emph{Let $a\to0^+$, left side.} $\sum1/n^2$ converges, and
+\[ 0\le\sum_{n\ge1}\frac1{n^2}-\sum_{n\ge1}\frac1{n^2+a^2}=\sum_{n\ge1}\frac{a^2}{n^2(n^2+a^2)}\le a^2\sum_{n\ge1}\frac1{n^4}\xrightarrow[a\to0]{}0. \]
+\emph{Right side.} Put $x=\pi a$. Then $x\coth x-1=\dfrac{\cosh x-\frac{\sinh x}{x}}{\frac{\sinh x}x}$. From the power series, $\cosh x=1+\frac{x^2}2+O(x^4)$ and $\frac{\sinh x}x=1+\frac{x^2}6+O(x^4)$, so
+\[ \frac{x\coth x-1}{x^2}=\frac{\frac13+O(x^2)}{1+O(x^2)}\xrightarrow[x\to0]{}\frac13,\qquad \frac{\pi a\coth(\pi a)-1}{2a^2}=\frac{\pi^2}{2}\cdot\frac{x\coth x-1}{x^2}\to\frac{\pi^2}6. \]
+Equating the limits, $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$. $\blacksquare$
+
+\why The function $\pi\cot(\pi z)$ is a ``residue-$1$ comb'': it puts a simple pole of residue $1$ at every integer, so multiplying by $g$ turns the residues into the terms $g(n)$. The rest of the method is the same two pieces as any contour computation: correct residues, and a justified bound showing the integral over the added contour tends to $0$. Here the bound needs $\cot$ to stay bounded, and that is why the square passes through the half-integers $\pm(N+\frac12)$, halfway between the poles. The poles of $g$ at $\pm ia$ are where the answer $\frac\pi a\coth(\pi a)$ comes from. Part (c) shows that the course's Basel sum (Lecture 10, from Euler's sine product) also drops out of this method; the qual version (Qual 2021-09 P3) uses $\pi\cot(\pi z)/z^2$ directly, which has a triple pole at $0$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Getting $\cot(i\pi a)=\coth(\pi a)$ instead of $-i\coth(\pi a)$: use $\cos(iy)=\cosh y$, $\sin(iy)=i\sinh y$. The final answer must be real and positive, which is a check on the sign.
+\item Using circles $|z|=R$ without care: $\cot(\pi z)$ is unbounded near the real axis if $R$ is close to an integer. The squares through $\pm(N+\frac12)$ avoid every pole.
+\item Writing the residue at $n$ as ``$\frac1{n^2+a^2}$'' without showing that $\sin(\pi z)$ has a \emph{simple} zero at $n$ with derivative $\pi(-1)^n$, which cancels $\pi\cos(\pi n)$.
+\item Forgetting to say that the symmetric partial sums converge to the full sum (absolute convergence).
+\item In (c), forgetting the $n=0$ term $\frac1{a^2}$, or letting $a\to0$ in each term without a uniform bound such as $a^2\sum n^{-4}$.
+\end{itemize}
+
+\related Qual 2021-09 P3 ($\pi\cot(\pi z)/z^2$, Basel sum), Qual 2012-01 P1 ($\sum(-1)^k/k^2$: use $\pi/\sin(\pi z)$, whose residue at $n$ is $(-1)^n$), PF3 P1 and PF1 P1 (same ``residues $+$ vanishing contour'' method for integrals). Guide: residue theorem (L6), simple poles of a quotient (L6), the Basel sum from Euler's product (L10, Appendix E18).

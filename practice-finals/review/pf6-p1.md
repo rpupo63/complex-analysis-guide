@@ -1,0 +1,9 @@
+pf6-p1: OK
+- Cold solution written first (`chk-pf6-p1/my-solution.txt`). Same answers as the author: Res_n = 1/(n^2+a^2), Res_{+-ia} = -pi coth(pi a)/(2a), full sum (pi/a) coth(pi a), half sum (pi a coth(pi a) - 1)/(2a^2), a=1 gives 1.0767, limit pi^2/6.
+- Numerics (mpmath, 30 digits, a = 0.3, 1, 2.7): residues by small-circle quad match; the contour integral over Gamma_N (N = floor(a)+1) equals 2 pi i (partial sum - pi coth(pi a)/a); nsum of both series matches the closed forms; a = 1e-8 gives 1.644934066848 = pi^2/6.
+- Hint bound: max |cot(pi z)| over 16000 random points per square on Gamma_N, N = 0..5, is 1.0903 = coth(pi/2), so |cot| <= 2 holds as stated for all N >= 0. The hint's identities (vertical sides -i tanh(pi y); |e^{+-i pi z}| = e^{-+pi y}) are correct and enough.
+- Hypotheses: N > a puts +-ia inside and no pole on Gamma_N; ia is never an integer for a > 0. Points 6 + 10 + 4 = 20. Length is similar to PF1 P1; doable in about 24 minutes.
+- Written solution: every step correct; cot shift, coth(pi/2) < 2, |z^2+a^2| >= L^2 - a^2, ML bound 16 pi L/(L^2-a^2), symmetric partial sums via absolute convergence, a -> 0 with uniform bound a^2 sum n^-4 and Taylor limit 1/3. Lectures: residue theorem, order of zero, power series, pole/residue, quotient rule all Lecture 6 (items.json); Euler product Lecture 10. Skill comment line present.
+- Guide .md: statement matches the .tex in meaning; label unique; source line correct; placement f9 (L06 residue theorem) supplies the last tool used (Lecture 10 is only a marked forward remark); all @labels exist (def:order-of-a-zero, thm:power-series, def:pole-of-order-m, def:residue, prop:simple-poles-of-a-quotient, thm:residue-theorem, thm:euler, ex:pf3-fourier-integral-double-pole); apx A21, A25, E18 exist; no Markdown, \gt/\lt used.
+- Statement + solution compile alone with pdflatex -halt-on-error: no errors, no overfull hbox.
+- No fixes.

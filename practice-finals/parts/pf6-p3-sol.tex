@@ -1,0 +1,53 @@
+% skill: Radius of convergence; natural boundary vs continuation | closest: Guide Prop. 11.2.2, HW3 P7, Qual 2014-01 P2, Qual 2018-09 P4
+\section*{Problem 3}
+\recog ``Radius of convergence'' means the Cauchy--Hadamard formula $1/\rho=\limsup_n|c_n|^{1/n}$ (Appendix A.19), and the ratio test only when $|c_{n+1}/c_n|$ actually has a limit. A series with huge gaps in its exponents ($z^{2^n}$, $z^{n!}$) and non-negative coefficients is the standard example of a natural boundary (Lecture 11): along the radius to a suitable root of unity all late terms become positive reals and the sum blows up. A series whose coefficients follow a simple geometric pattern sums to a rational function, and a rational function continues to $\C$ minus its poles.
+
+\plan (a) Root test for $f$ and $G$ (coefficients oscillate or vanish), ratio test for $g$. (b) Assume a continuation $H$ exists near $w_0$; pick a root of unity $\zeta$ in that neighbourhood; show $|G(r\zeta)|\to\infty$, contradicting continuity of $H$ at $\zeta$. (c) Sum two geometric series; the result is holomorphic off four points; the uniqueness part of ``gluing and uniqueness'' (Lecture 11) gives uniqueness; a pole at $\tfrac13$ blocks continuation there.
+
+\sol \textbf{(a)} We use the Cauchy--Hadamard formula (Appendix A.19): $\sum c_nz^n$ has radius $\rho$ with $1/\rho=\limsup_n|c_n|^{1/n}$.
+
+\emph{Series $f$.} $c_n=3^n$ for $n$ even and $c_n=1$ for $n$ odd, so $|c_n|^{1/n}$ equals $3$ for even $n$ and $1$ for odd $n$. The $\limsup$ is $3$, and $\rho_f=\tfrac13$. The ratio test fails: $c_{n+1}/c_n$ equals $3^{-n}$ for $n$ even and $3^{n+1}$ for $n$ odd, so it has no limit (its $\liminf$ is $0$ and its $\limsup$ is $\infty$).
+
+\emph{Series $g$.} Here $c_n=n^n/n!>0$ and
+\[ \frac{c_{n+1}}{c_n}=\frac{(n+1)^{n+1}}{(n+1)!}\cdot\frac{n!}{n^n}=\Bigl(1+\frac1n\Bigr)^n\longrightarrow e. \]
+By the ratio test, $\sum c_n|z|^n$ converges for $|z|<1/e$ and its terms do not tend to $0$ for $|z|>1/e$ (then $c_{n+1}|z|^{n+1}/(c_n|z|^n)\to e|z|>1$). So $\rho_g=1/e$.
+
+\emph{Series $G$.} As a power series $G(z)=\sum_k c_kz^k$ with $c_k=n$ if $k=n!$ ($n\ge1$; the numbers $1!,2!,3!,\dots$ are distinct) and $c_k=0$ otherwise. Infinitely many $c_k$ are $0$, so $c_{k+1}/c_k$ is undefined infinitely often and the ratio test cannot be applied. For $k=n!$, $|c_k|^{1/k}=n^{1/n!}=\exp\bigl(\tfrac{\ln n}{n!}\bigr)\to1$, since $0\le\ln n\le n\le n!$ gives $\tfrac{\ln n}{n!}\le\tfrac{1}{(n-1)!}\to0$. The other $|c_k|^{1/k}$ are $0$. So $\limsup_k|c_k|^{1/k}=1$ and $\rho_G=1$.
+
+\textbf{(b)} By (a) and Appendix A.19, $G$ is holomorphic on $D(0,1)$. Suppose, for a contradiction, that $H$ is holomorphic on $D(0,1)\cup D(w_0,\delta)$, $|w_0|=1$, $\delta>0$, and $H=G$ on $D(0,1)$.
+
+\emph{Step 1: a root of unity near $w_0$.} The arc $A$ of the unit circle inside $D(w_0,\delta)$ has positive length $\ell$. For each $q$ the points $e^{2\pi ip/q}$, $p=1,\dots,q$, are equally spaced with gaps $2\pi/q$; choosing $q>2\pi/\ell$, one of them, $\zeta=e^{2\pi ip/q}$, lies in $A$.
+
+\emph{Step 2: $H(\zeta)$ is a radial limit of $G$.} For $r<1$ close to $1$, $r\zeta\in D(0,1)\cap D(w_0,\delta)$, where $H=G$. Since $H$ is continuous at $\zeta$, $H(\zeta)=\lim_{r\to1^-}G(r\zeta)$; in particular $|G(r\zeta)|$ stays bounded as $r\to1^-$.
+
+\emph{Step 3: $G$ blows up along that radius.} For $n\ge q$, $q$ divides $n!$, so $\zeta^{n!}=e^{2\pi ip\,(n!/q)}=1$. Hence for $0<r<1$
+\[ G(r\zeta)=\sum_{n=1}^{q-1}n\,(r\zeta)^{n!}+\sum_{n\ge q}n\,r^{n!}. \]
+The first sum has modulus at most $\sum_{n<q}n<q^2$. The second sum has positive terms, so for every integer $M\ge1$ it is at least $\sum_{n=q}^{q+M-1}n\,r^{n!}\ge\sum_{n=q}^{q+M-1}r^{n!}$. By the reverse triangle inequality,
+\[ |G(r\zeta)|\ge\sum_{n=q}^{q+M-1}r^{n!}-q^2\xrightarrow[r\to1^-]{}M-q^2. \]
+So $|H(\zeta)|=\lim_{r\to1^-}|G(r\zeta)|\ge M-q^2$ for every $M$, which is impossible for the finite number $H(\zeta)$. Hence no such $H$ exists, and the unit circle is a natural boundary of $G$ (Lecture 11). $\blacksquare$
+
+\textbf{(c)} For $|z|<\tfrac13$ the series for $f$ converges absolutely, so we may split it into even and odd $n$ (Appendix A.21):
+\[ f(z)=\sum_{m\ge0}3^{2m}z^{2m}+\sum_{m\ge0}z^{2m+1}=\sum_{m\ge0}(9z^2)^m+z\sum_{m\ge0}(z^2)^m=\frac{1}{1-9z^2}+\frac{z}{1-z^2}, \]
+two geometric series with ratios $|9z^2|<1$ and $|z^2|<1$. So $f=R$ on $D(0,\tfrac13)$, where $R(z)=\frac{1}{1-9z^2}+\frac{z}{1-z^2}$ is rational.
+
+\emph{Continuation.} $R$ is holomorphic on $W:=\C\setminus\{\pm1,\pm\tfrac13\}$ (quotients of polynomials with non-zero denominators), and $R=f$ on $D(0,\tfrac13)\subset W$. So $F:=R$ is a continuation of $f$ to $W$. $W$ is $\C$ minus four points, so it is open and connected. If $\tilde F$ is another continuation, $F$ and $\tilde F$ agree on the non-empty open set $D(0,\tfrac13)$, so $F=\tilde F$ on $W$ by the uniqueness part of ``gluing and uniqueness'' (Lecture 11), which rests on the identity theorem (Lecture 10). Thus
+\[ F(2)=\frac{1}{1-36}+\frac{2}{1-4}=-\frac1{35}-\frac23=-\frac{73}{105}, \]
+although the series for $f$ diverges at $z=2$.
+
+\emph{No continuation past $\tfrac13$.} Suppose $H$ is holomorphic on $D(0,\tfrac13)\cup D(\tfrac13,\delta)$ with $H=f$ on $D(0,\tfrac13)$. As in (b), $H(\tfrac13)=\lim_{r\to1^-}f(\tfrac r3)$. But for $0<r<1$,
+\[ f\bigl(\tfrac r3\bigr)=\frac1{1-r^2}+\frac{r/3}{1-r^2/9}\ge\frac{1}{1-r^2}\xrightarrow[r\to1^-]{}\infty, \]
+a contradiction. So $f$ cannot be continued across $\tfrac13$. $\blacksquare$
+
+\why Part (a) is graded on choosing the right test: the ratio test needs a limit of $|c_{n+1}/c_n|$, which fails for oscillating coefficients ($f$) and for gap series ($G$); Cauchy--Hadamard always works. In (b) the two ideas are (1) a continuation is continuous at boundary points it covers, so it forces a finite radial limit, and (2) at a root of unity of order $q$ all terms with $n\ge q$ line up on the positive axis, so nothing cancels. The roots of unity are dense, so every boundary arc contains one; this is why the whole circle is blocked and not just a few points. Part (c) is the opposite situation: the radius is $\tfrac13$ only because of the poles $\pm\tfrac13$, and the function lives on in all of $\C$ except four points. The radius of convergence is the distance to the nearest singularity, not the edge of the function.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Applying the ratio test to $f$ and concluding $\rho=0$ or $\rho=\infty$ from one subsequence of ratios; or saying $\rho_f=1$ (from the odd terms) instead of using the $\limsup$.
+\item Writing $\rho_G=0$ because ``$n$ grows'': the exponent $n!$ grows much faster, and $n^{1/n!}\to1$.
+\item In (b), proving only that the series diverges at $z=1$. Divergence of the series on the circle says nothing about continuation; you must show every arc is blocked.
+\item In (b), forgetting the first $q-1$ terms, or bounding them by $1$ each when the coefficients are $n$.
+\item In (c), claiming uniqueness without saying that $\C\setminus\{\pm1,\pm\frac13\}$ is connected.
+\item Thinking the series for $f$ ``equals'' $F$ at $z=2$: the series diverges there; only the continuation has a value.
+\end{itemize}
+
+\related Lecture 11, Proposition 11.2.2 (the same argument for $\sum z^{2^n}$, with dyadic roots of unity); Lecture 9, Exercise 9.1.2 (HW3 P7) (radius equals the distance to the nearest singularity); Qual 2014-01 P2, 2018-09 P4, 2016-09 P4.

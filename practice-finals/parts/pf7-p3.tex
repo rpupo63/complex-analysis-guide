@@ -1,0 +1,9 @@
+\prob{3} Let
+\[ f(z)=\prod_{n=1}^{\infty}\Bigl(1-\frac{z}{2^n}\Bigr),\qquad M_h(r):=\max_{|z|=r}|h(z)|\ \text{ for $h$ entire.} \]
+\begin{enumerate}[label=(\alph*)]
+\item {}[5] Show that the product converges uniformly on every closed disk to an entire function $f$ with $f(0)=1$, whose zeros are exactly the points $2,4,8,\dots$, all simple.
+\item {}[8] Show that for $r\ge2$
+\[ \log M_f(r)\le\frac{(\log r)^2}{2\log2}+\frac{\log r}{2}+2, \]
+and deduce that $f$ has order $0$. [Hint: let $N\ge1$ be the integer with $2^N\le r<2^{N+1}$. For $n\le N$ use $1+r/2^n\le 2r/2^n$; for $n>N$ use $\log(1+x)\le x$.]
+\item {}[7] Let $g$ be any entire function with $g(0)=1$ and $g(2^n)=0$ for all $n\ge1$. Using Jensen's formula, show that $\log M_g(R)\ge\sum_{n\ge1,\ 2^n<R}\log\dfrac{R}{2^n}\ge\dfrac{(\log R)^2}{2\log 2}-\dfrac{\log R}{2}$ for $R\ge1$. Conclude that $\log M_f(r)/(\log r)^2\to1/(2\log2)$ as $r\to\infty$, so no such $g$ grows more slowly than $f$, to leading order.
+\end{enumerate}

@@ -46,7 +46,7 @@ STATUS = {'defined': ('d', 'Defined'), 'derived': ('r', 'Derived'), 'assumed': (
 LETTER_STATUS = {'d': 'defined', 'r': 'derived', 'a': 'assumed', 'c': 'cited'}
 DEFAULT_STATUS = {'thm': 'derived', 'def': 'defined', 'asm': 'assumed', 'rem': None, 'ex': None}
 ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
-PROBLEM_GROUPS = ['Homework 1', 'Homework 2', 'Homework 3', 'Homework 4', 'Practice midterm 1', 'Practice midterm 2', 'Practice midterm 3', 'Practice final 1', 'Practice final 2', 'Practice final 3', 'Practice final 4']
+PROBLEM_GROUPS = ['Homework 1', 'Homework 2', 'Homework 3', 'Homework 4', 'Practice midterm 1', 'Practice midterm 2', 'Practice midterm 3', 'Practice final 1', 'Practice final 2', 'Practice final 3', 'Practice final 4', 'Practice final 5', 'Practice final 6', 'Practice final 7']
 EXERCISE_HEADING = ('\n<h3>Exercises</h3>\n<p class="ext">From the homework, the practice midterms and the extra practice finals. '
                     'Each has a hint and a full solution; open them only after trying.</p>\n')
 

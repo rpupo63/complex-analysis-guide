@@ -1,0 +1,10 @@
+\prob{1} Fix $a>0$ and let
+\[ f(z)=\frac{\pi\cot(\pi z)}{z^2+a^2},\qquad \cot w=\frac{\cos w}{\sin w}. \]
+For an integer $N>a$ let $\Gamma_N$ be the boundary of the square with vertices $\pm(N+\tfrac12)\pm i(N+\tfrac12)$, oriented counterclockwise.
+\begin{enumerate}[label=(\alph*)]
+\item {}[6] Find all poles of $f$ and show that they are simple. Show that $\Res_{z=n}f=\dfrac1{n^2+a^2}$ for every $n\in\mathbb Z$, and that $\Res_{z=ia}f=\Res_{z=-ia}f=-\dfrac{\pi\coth(\pi a)}{2a}$, where $\coth x=\dfrac{\cosh x}{\sinh x}$.
+\item {}[10] Show that
+\[ \sum_{n=-\infty}^{\infty}\frac1{n^2+a^2}=\frac{\pi}{a}\coth(\pi a). \]
+[Hint: you may use the residue theorem for the square $\Gamma_N$, and that $|\cot(\pi z)|\le2$ for all $z$ on $\Gamma_N$ and all $N\ge0$. Proof idea for the bound: on the vertical sides $z=\pm(N+\tfrac12)+iy$ one has $\cot(\pi z)=-i\tanh(\pi y)$; on the horizontal sides $z=x\pm i(N+\tfrac12)$ write $\cot(\pi z)=i\,\dfrac{e^{i\pi z}+e^{-i\pi z}}{e^{i\pi z}-e^{-i\pi z}}$ and use $|e^{\pm i\pi z}|=e^{\mp\pi y}$.]
+\item {}[4] Deduce that $\displaystyle\sum_{n=1}^{\infty}\frac1{n^2+a^2}=\frac{\pi a\coth(\pi a)-1}{2a^2}$, and compute $\displaystyle\sum_{n=1}^\infty\frac1{n^2+1}$. Then let $a\to0^+$ to show that $\displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$.
+\end{enumerate}

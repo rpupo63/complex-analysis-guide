@@ -1,0 +1,8 @@
+pf7-p4: OK
+- Solved cold (scratch chk-pf7-p4/). (a) reflection in the unit circle, then the identity on H, L, R, then no zeros. (b) g=f/B, apply (a), two-sided bound on closed H, mirror formula bounds L, Liouville. Example f=(2i-z)/(2i+z), f(i)=1/3. (c) conj of (h-F)(z-bar) vanishes on R, so it is 0. All match the written solution.
+- Numerics (mpmath): f(0)=1, f(i)=1/3, |f|=1 on R, |f|->1 at infinity, argument principle on a semicircle of radius 50 gives 1.0001 zeros in H, F(z-bar)conj F(z)=1 at random points, |B|=1 on R for a double zero.
+- Multiplicity: "exactly a_1..a_n (listed with multiplicity)" is handled. Sol Step 1 says B has the same zeros with the same orders. Step 2 removes each common zero of order m. Correct.
+- Cited items are correct: cor:reflection-in-a-circle (15.4.2, q5, Slide 6, a=0, r=1, Omega=C, I=R is an allowed set:a-symmetric-open-set, poles at z-bar where f(z)=0); thm:schwarz-reflection step 1 (15.3.1); rem:zero-on-a-segment = part 2 of cor:consequences-of-reflection (15.6.3/15.6.1, q17); thm:power-series L6, lem:removable-singularities L9, thm:liouville L12; apx:C5 exists. All of them are from the official slides.
+- Placement: q17 is content/L15/06 "Consequences of reflection", official Slide 8, NOT the handout supplement (11-21). It supplies the last tool (rem:zero-on-a-segment in (c)). Kept. order 57 unique in q17.
+- Points 5+9+6=20. (a) is mostly a quote plus a short identity check, so 5 is a bit generous, but (c) is of similar size. Kept; no rebalance needed.
+- .tex and .md statements agree in meaning; .md is HTML, \lt/\gt used; skill comment line present; compile clean (no errors, no overfull hbox).

@@ -1,0 +1,59 @@
+% skill: Laurent series in annuli + classifying singularities (incl. at infinity) | closest: HW4 P7, PF2 P3, Qual 2022-01 P1, Qual 2017-01 P2, Qual 2020-09 P1, Qual 2023-09 P3
+\section*{Problem 2}
+\recog ``Laurent expansion in each annulus centred at $0$'' for a rational function: the annuli are cut out by the circles through the poles ($|z|=1$ for $\pm i$, $|z|=2$ for $2$). Split into partial fractions, and expand each fraction by a geometric series: in powers of $z$ inside its pole's circle, in powers of $1/z$ outside it. A contour integral over $|z|=r$ is then $2\pi i\,c_{-1}$ for the expansion valid \emph{on that circle}. ``Classify the singularities'' means: removable (bounded), pole of order $m$ ($g/(z-a)^m$ with $g(a)\neq0$), or essential (neither); at $\infty$ substitute $z=1/w$.
+
+\plan (a) Check the partial fractions; three geometric series for each of the two terms. (b) Read off $c_{-1}$ in each region; primitive $\Leftrightarrow$ $c_{-1}=0$ (one direction by integrating, the other by term-by-term primitive). (c) Power series near each finite singularity; a ray along which $|(z-a)^kg|\to\infty$ for the essential ones; the Laurent coefficient $c_{-1}$ of $z^2e^{1/z}$.
+
+\sol \textbf{(a)} $2(z^2+1)+(1-2z)(z-2)=2z^2+2+z-2-2z^2+4z=5z$, so
+\[ f(z)=\frac{2}{z-2}+\frac{1-2z}{z^2+1}\qquad(z\neq\pm i,2). \]
+Geometric series $\frac1{1-q}=\sum_{n\ge0}q^n$ ($|q|<1$) give:
+\[ \frac{2}{z-2}=-\frac{1}{1-z/2}=-\sum_{n\ge0}\frac{z^n}{2^n}\ (|z|<2),\qquad \frac{2}{z-2}=\frac{2/z}{1-2/z}=\sum_{n\ge1}\frac{2^n}{z^n}\ (|z|>2), \]
+\[ \frac{1}{z^2+1}=\sum_{k\ge0}(-1)^kz^{2k}\ (|z|<1),\qquad \frac{1}{z^2+1}=\frac{z^{-2}}{1+z^{-2}}=\sum_{k\ge0}(-1)^kz^{-2k-2}\ (|z|>1). \]
+Multiplying the last two by $1-2z$ and adding:
+
+\emph{$|z|<1$} (a Taylor series, as $f$ is holomorphic on $D(0,2)\setminus\{\pm i\}\supset\D$):
+\[ f(z)=\sum_{k\ge0}\Bigl[\bigl((-1)^k-2^{-2k}\bigr)z^{2k}-\bigl(2(-1)^k+2^{-2k-1}\bigr)z^{2k+1}\Bigr]=-\tfrac52z-\tfrac54z^2+\tfrac{15}8z^3+\cdots. \]
+\emph{$1<|z|<2$:}
+\[ f(z)=-\sum_{n\ge0}\frac{z^n}{2^n}+\sum_{k\ge0}(-1)^k\Bigl(\frac{1}{z^{2k+2}}-\frac{2}{z^{2k+1}}\Bigr)=\cdots-\frac{1}{z^4}+\frac{2}{z^3}+\frac{1}{z^2}-\frac{2}{z}-1-\frac z2-\frac{z^2}4-\cdots. \]
+\emph{$|z|>2$:}
+\[ f(z)=\sum_{k\ge0}\Bigl[\frac{2^{2k+1}-2(-1)^k}{z^{2k+1}}+\frac{2^{2k+2}+(-1)^k}{z^{2k+2}}\Bigr]=\frac{0}{z}+\frac{5}{z^2}+\frac{10}{z^3}+\frac{15}{z^4}+\frac{30}{z^5}+\cdots. \]
+Each series converges absolutely in its region because each geometric series used does.
+
+\textbf{(b)} On a circle $|z|=r$ lying in one of the regions, each geometric series above converges uniformly (Weierstrass M-test: $|q|$ is a constant $<1$ on the circle), so we may integrate term by term. Since $\oint_{|z|=r}z^n\,dz=0$ for $n\neq-1$ (the integrand has the primitive $z^{n+1}/(n+1)$) and $=2\pi i$ for $n=-1$, we get $\oint_{|z|=r}f\,dz=2\pi i\,c_{-1}$ with $c_{-1}$ from the region containing the circle:
+\[ \oint_{|z|=1/2}f\,dz=0,\qquad \oint_{|z|=3/2}f\,dz=2\pi i\cdot(-2)=-4\pi i,\qquad \oint_{|z|=3}f\,dz=0. \]
+(Check with the residue theorem, Lecture 6: $f$ is holomorphic on $|z|\le\frac12$; $\Res_{\pm i}f=\Res_{\pm i}\frac{1-2z}{z^2+1}=\frac{1\mp2i}{\pm2i}$ sum to $-2$; and $\Res_2f=2$, total $0$.)
+
+\emph{Primitives.} If $F'=f$ on a region containing the closed circle $\gamma$, then $\oint_\gamma f\,dz=\int_0^{2\pi}\frac{d}{dt}F(\gamma(t))\,dt=0$ by the fundamental theorem of calculus. Since $\oint_{|z|=3/2}f=-4\pi i\neq0$, \textbf{$f$ has no primitive on $1<|z|<2$}.
+
+On $|z|<1$, $f=\sum_{n\ge0}c_nz^n$ is a power series with radius $\ge1$, and $F=\sum c_nz^{n+1}/(n+1)$ has the same radius and $F'=f$ (term-by-term differentiation of power series, Lecture 6). \textbf{So $f$ has a primitive on $|z|<1$.}
+
+On $|z|>2$, $c_{-1}=0$, so $f(z)=\sum_{n\ge2}c_{-n}z^{-n}$. The power series $\sum_{n\ge2}c_{-n}w^n$ converges for $|w|<\frac12$, hence so does $G(w)=\sum_{n\ge2}\frac{c_{-n}}{1-n}w^{n-1}$ (same radius), and $G'(w)=-\sum_{n\ge2}c_{-n}w^{n-2}$. Put $F(z)=G(1/z)$ for $|z|>2$. By the chain rule
+\[ F'(z)=-\frac{1}{z^2}G'(1/z)=\sum_{n\ge2}c_{-n}z^{-n}=f(z). \]
+\textbf{So $f$ has a primitive on $|z|>2$.} (The one region without a primitive is the only one where $c_{-1}\ne0$, and the obstruction is exactly the term $-2/z$.)
+
+\textbf{(c)} We use: a pole of order $m$ at $a$ means $g=h/(z-a)^m$ near $a$ with $h$ holomorphic, $h(a)\neq0$ (Lecture 6), and then $\Res_ag$ is the coefficient of $(z-a)^{-1}$, which is $h(a)$ if $m=1$; a bounded isolated singularity is removable (Riemann's removable singularities lemma, Lecture 9). \emph{Test for essential:} if $a$ is removable, $g$ is bounded near $a$; if $a$ is a pole of order $m$, then $(z-a)^kg=(z-a)^{k-m}h$ is bounded near $a$ for every $k\ge m$. So if $|(z-a)^kg(z)|$ is unbounded near $a$ for \emph{every} $k\ge0$, then $a$ is essential.
+
+\emph{(i) $g_1(z)=\dfrac{z}{\sin z}$.} $\sin z=\frac{e^{iz}-e^{-iz}}{2i}=0\iff e^{2iz}=1\iff 2iz\in2\pi i\mathbb Z\iff z=k\pi$, $k\in\mathbb Z$. Expanding $\sin$ about $k\pi$ (power series, Lecture 6): $\sin z=(z-k\pi)s_k(z)$ with $s_k$ entire and $s_k(k\pi)=\sin'(k\pi)=\cos k\pi=(-1)^k\neq0$; so $s_k\ne0$ on a disk about $k\pi$, and there $h_k:=z/s_k$ is holomorphic with
+\[ g_1(z)=\frac{h_k(z)}{z-k\pi},\qquad h_k(k\pi)=(-1)^kk\pi. \]
+For $k=0$: $g_1=1/s_0$ near $0$ ($z\neq0$), bounded, so \textbf{$0$ is removable} with value $1$. For $k\ne0$: $h_k(k\pi)\neq0$, so \textbf{$k\pi$ is a simple pole with $\Res_{k\pi}g_1=(-1)^kk\pi$} (e.g.\ $\Res_\pi g_1=-\pi$). At $\infty$: every set $\{|z|>R\}$ contains poles $k\pi$ ($|k|>R/\pi$), so $g_1$ is holomorphic on no such set: \textbf{$\infty$ is not an isolated singularity} (it is a limit of poles).
+
+\emph{(ii) $g_2(z)=z^2e^{1/z}$.} The only singularity in $\C$ is $0$. On the ray $z=x\in(0,1)$, for every $k\ge0$, using $e^s\ge s^{k+3}/(k+3)!$ for $s>0$,
+\[ |z^kg_2(z)|=x^{k+2}e^{1/x}\ge\frac{x^{k+2}x^{-k-3}}{(k+3)!}=\frac{1}{(k+3)!\,x}\xrightarrow[x\to0^+]{}\infty, \]
+so \textbf{$0$ is essential}. At $\infty$: $G_2(w)=g_2(1/w)=\dfrac{e^w}{w^2}$ with $e^w$ entire and $e^0=1\ne0$, so \textbf{$\infty$ is a pole of order $2$}.
+
+\emph{The integral.} For $z\ne0$, $g_2(z)=\sum_{n\ge0}\frac{z^{2-n}}{n!}$, and on $|z|=1$ the terms are bounded by $1/n!$, so the series converges uniformly there (M-test) and we integrate term by term as in (b). Only $n=3$ gives $z^{-1}$:
+\[ \oint_{|z|=1}z^2e^{1/z}\,dz=2\pi i\cdot\frac1{3!}=\frac{\pi i}{3}. \qquad\blacksquare \]
+
+\why The Laurent expansion is just bookkeeping with geometric series; the only decision is which way to expand each fraction, and that is dictated by which side of the pole's circle you are on. The payoff is (b): the integral over a circle sees only $c_{-1}$, and $c_{-1}$ \emph{changes from region to region} ($0,-2,0$), because crossing $|z|=1$ picks up the poles $\pm i$ (residue sum $-2$) and crossing $|z|=2$ picks up the pole $2$ (residue $+2$). The same coefficient decides primitives: $z^{-1}$ is the only power without a single-valued primitive (Lecture 1, $1/z$ on $\C\setminus\{0\}$). In (c), poles are recognised by factoring out $(z-a)^m$, removable points by boundedness, and essential points by failing both, which a single ray proves.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Expanding $\frac{2}{z-2}$ in powers of $z$ on $|z|>2$: the series $\sum z^n/2^n$ diverges there. Each region needs its own expansion of each term.
+\item Computing $\oint_{|z|=3/2}f$ from the expansion valid in $|z|<1$ (getting $0$). The right coefficient is the one of the expansion that converges \emph{on the circle}.
+\item Saying ``$f$ has a primitive on $|z|>2$ because $\oint_{|z|=3}f=0$'' without constructing it; one circle integral being $0$ needs an argument (here the term-by-term primitive).
+\item Calling $0$ a pole of $z/\sin z$ because $\sin 0=0$; the numerator vanishes too.
+\item Calling $\infty$ a pole or an essential singularity of $z/\sin z$: it is not isolated.
+\item For $z^2e^{1/z}$, taking the residue to be $1$ (the coefficient for $e^{1/z}$ alone): the factor $z^2$ shifts it to the $\frac{1}{3!}$ term.
+\end{itemize}
+
+\related HW4 P7 (Laurent coefficients of a function on $\C\setminus\{0\}$), PF5 P3 (the substitution $w=1/z$), PF2 P3 (zeros of order $m$). Quals 2022-01 P1, 2017-01 P2, 2020-09 P1, 2023-09 P3. Guide: poles and residues and the residue theorem (L6), removable singularities (L9), Laurent series (Appendix E5).

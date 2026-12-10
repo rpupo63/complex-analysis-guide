@@ -1,0 +1,38 @@
+% skill: Entire functions with polynomial behaviour at infinity (f(1/w), open mapping) | closest: HW4 P6, HW3 P8, PF1 P3, Qual 2026-01 P6, Qual 2009-09 P5
+\section*{Problem 3}
+\recog ``Entire, and some condition on the values near $\infty$ (or on how often values are taken) $\Rightarrow$ polynomial.'' A polynomial is exactly an entire function that grows at most like $|z|^m$, so the job is to get a growth bound and then use Cauchy's estimate (Lecture 6) in the form of the growth version of Liouville's theorem (Lecture 12). The substitution $w=1/z$ moves the point $\infty$ to $w=0$, where the removable-singularity lemma (Lecture 9) works. Counting preimages is a job for the open mapping theorem (Lecture 12).
+
+\plan (a) $g$ is bounded by $1/r$ near $0$, so it extends; its zero at $0$ has finite order $m$; then $|f(z)|\le A+B|z|^m$. (b) A value $c$ with the most preimages is ``full'': values near $c$ use up all their preimages near $z_1,\dots,z_k$, so $f$ stays away from $c$ outside those disks, and (a) applies. Then count preimages of a polynomial at a non-critical value. (c) Take $N=1$.
+
+\sol \textbf{(a)} For $0<|w|<1/R$ we have $|1/w|>R$, so $|f(1/w)-c|\ge r>0$. Hence $g(w)=1/(f(1/w)-c)$ is holomorphic on $0<|w|<1/R$ (a quotient of holomorphic functions with non-vanishing denominator) and $|g(w)|\le 1/r$. By the removable singularity lemma (Lecture 9), $g$ extends to a holomorphic function on $|w|<1/R$, still called $g$. Also $g(w)\neq0$ for $w\neq0$, so $g\not\equiv0$.
+
+If $g(0)\ne0$ put $m=0$ and $k=g$. If $g(0)=0$, the Taylor coefficients of $g$ at $0$ are not all zero (otherwise $g\equiv0$ near $0$ by the power series theorem, Lecture 6), so $g$ has a zero of some finite order $m\ge1$ at $0$, and $g(w)=w^mk(w)$ with $k$ holomorphic on $|w|<1/R$ and $k(0)\neq0$ ($k$ is the power series of $g$ shifted by $m$). In both cases $k(w)\neq0$ for $0<|w|<1/R$ as well, since $g(w)\neq0$ there. By continuity of $k$ at $0$ there is $\rho\in(0,1/R)$ with $|k(w)|\ge\tfrac12|k(0)|$ for $|w|\le\rho$.
+
+Now let $|z|\ge 1/\rho$ and put $w=1/z$, so $0<|w|\le\rho$. Then
+\[ |f(z)-c|=\frac1{|g(w)|}=\frac{1}{|w|^m|k(w)|}\le\frac{2|z|^m}{|k(0)|}. \]
+So $|f(z)|\le |c|+B|z|^m$ for $|z|\ge1/\rho$, with $B=2/|k(0)|$. On the compact disk $|z|\le1/\rho$ the continuous function $|f|$ is bounded by some $M$. Hence $|f(z)|\le A+B|z|^m$ for all $z$, with $A=M+|c|$.
+
+Write $f(z)=\sum_{n\ge0}a_nz^n$ on $\C$ (power series theorem, Lecture 6). Cauchy's estimate (Lecture 6) on $|z|=\varrho$ gives $|a_n|\le (A+B\varrho^m)\varrho^{-n}$ for every $\varrho>0$. For $n>m$ the right side tends to $0$ as $\varrho\to\infty$, so $a_n=0$. Thus $f$ is a polynomial of degree at most $m$. $\blacksquare$
+
+\textbf{(b)} \emph{$f$ is not constant:} a constant $f\equiv w_0$ would give $w_0$ infinitely many preimages. 
+
+\emph{A full value.} For $w\in\C$ let $n(w)\in\{0,1,\dots,N\}$ be the number of preimages of $w$. These are integers bounded by $N$, so $k=\max_w n(w)$ exists and is attained at some $c$; $k\ge1$ because $f$ takes some value. Let $z_1,\dots,z_k$ be the distinct preimages of $c$. Choose $\delta>0$ so small that the disks $D_j=D(z_j,\delta)$ are pairwise disjoint. Each $D_j$ is connected and $f$ is not constant on it (else $f$ would be constant on $\C$ by the identity theorem, Lecture 10), so $f(D_j)$ is open by the open mapping theorem (Lecture 12), and it contains $c=f(z_j)$. Hence there is $r>0$ with $D(c,r)\subseteq f(D_1)\cap\dots\cap f(D_k)$.
+
+\emph{$f$ stays away from $c$.} Let $z\notin D_1\cup\dots\cup D_k$ and suppose $|f(z)-c|<r$. Put $w=f(z)$. Then $w$ has a preimage in each $D_j$; these $k$ preimages are distinct because the disks are disjoint, and $z$ is a further preimage, not in any $D_j$. So $n(w)\ge k+1$, contradicting the maximality of $k$. Hence $|f(z)-c|\ge r$ whenever $z\notin\bigcup_jD_j$, in particular whenever $|z|\ge R:=\max_j|z_j|+\delta$. By (a), $f$ is a polynomial, of some degree $d\ge1$.
+
+\emph{The degree.} The derivative $f'$ is a polynomial of degree $d-1$, so it has at most $d-1$ zeros $\zeta$, and the set of ``critical values'' $f(\zeta)$ is finite. Choose $w$ not a critical value. By the fundamental theorem of algebra (Lecture 12, applied repeatedly), $f(z)-w=a\prod_{i=1}^d(z-\alpha_i)$ with $a\ne0$. If two of the $\alpha_i$ were equal, say $\alpha_1=\alpha_2=\alpha$, then $f(z)-w=(z-\alpha)^2q(z)$ with $q$ a polynomial, so $f'(\alpha)=0$ and $f(\alpha)=w$: then $w$ would be a critical value. Hence $\alpha_1,\dots,\alpha_d$ are distinct, $w$ has $d$ preimages, and $d\le N$. $\blacksquare$
+
+\textbf{(c)} If $f$ is entire and injective, every value has at most $1$ preimage. By (b) with $N=1$, $f$ is a polynomial of degree at most $1$, and its degree is exactly $1$ since (b) showed $f$ is not constant. So $f(z)=az+b$ with $a\neq0$. $\blacksquare$
+
+\why The point $\infty$ is not in $\C$, so ``behaviour near $\infty$'' is turned into behaviour near $0$ by $w=1/z$, where the course has a tool: bounded $\Rightarrow$ removable. The function $1/(f-c)$ (rather than $f$ itself) is used because the hypothesis bounds it; the order $m$ of the zero of $g$ at $0$ becomes the degree bound. In (b) the difficulty is that injectivity-type hypotheses say nothing directly about size. The open mapping theorem converts ``few preimages'' into ``$f$ avoids a disk outside a compact set''; choosing $c$ with the \emph{most} preimages is what makes the counting contradiction work, since for a general $c$ a nearby value could have extra preimages far away. This is the course's replacement for ``the singularity of $f(1/z)$ at $0$ is not essential'' (Casorati--Weierstrass is not needed).
+
+\pitfalls
+\begin{itemize}[nosep]
+\item In (a), forgetting the case $g(0)\ne0$ (then $f$ is bounded and constant), or asserting $g(0)=0$ without saying why the order of the zero is finite ($g\not\equiv0$).
+\item Bounding $|f|$ only for large $|z|$ and then applying Cauchy's estimate: you need a bound on every circle $|z|=\varrho$, so add the compactness bound on the inner disk.
+\item In (b), taking an arbitrary value $c$ instead of one with the maximal number of preimages; then the argument ``a value near $c$ already has $k$ preimages'' gives no contradiction.
+\item Forgetting that the disks $D_j$ must be disjoint, so that the $k$ preimages near $z_1,\dots,z_k$ are really distinct.
+\item Concluding $d\le N$ from ``$f-w$ has $d$ roots'' without arguing that for a suitable $w$ they are distinct.
+\end{itemize}
+
+\related HW4 P6 ($|f|\to\infty$ gives a polynomial, by dividing out the zeros), HW3 P8 (injective entire functions, step by step), PF1 P3 (values of a non-constant entire function are dense), PF4 P3(a) (growth bound gives a polynomial). Quals 2026-01 P6 and 2009-09 P5 ask for (c) directly. Guide: open mapping and Liouville (L12), removable singularities (L9).

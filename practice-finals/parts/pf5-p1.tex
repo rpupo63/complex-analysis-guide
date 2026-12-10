@@ -1,0 +1,10 @@
+\prob{1} For real $a$ let
+\[ I(a)=\int_0^\infty\frac{x^a}{(1+x)^2}\,dx . \]
+\begin{enumerate}[label=(\alph*)]
+\item {}[4] Show that the integral $I(a)$ converges (absolutely) when $-1<a<1$.
+\item {}[12] Show that $I(a)=\dfrac{\pi a}{\sin(\pi a)}$ for $-1<a<1$, $a\neq0$.
+[Hint: on $\C\setminus[0,\infty)$ let $z^a:=e^{i\pi a}(-z)^a$, with the principal power $(-z)^a=e^{a\Log(-z)}$. Then $z^a=|z|^ae^{ia\theta}$ for $z=|z|e^{i\theta}$, $0<\theta<2\pi$, and $z^a$ is holomorphic with derivative $a\,z^a/z$. For $0<r<1<R$ integrate $f(z)=z^a/(1+z)^2$ over the keyhole contour: from $r$ to $R$ along the upper edge of the cut $[0,\infty)$, once counterclockwise around $|z|=R$, from $R$ back to $r$ along the lower edge of the cut, and once clockwise around $|z|=r$. You may use the residue theorem for this contour, with $f(x)=x^a/(1+x)^2$ on the upper edge and $f(x)=e^{2\pi ia}x^a/(1+x)^2$ on the lower edge.]
+\item {}[4] Deduce that for $-1<b<3$, $b\neq1$,
+\[ \int_0^\infty\frac{t^b}{(1+t^2)^2}\,dt=\frac{\pi(1-b)}{4\cos(\pi b/2)}, \]
+and compute $\displaystyle\int_0^\infty\frac{\sqrt t}{(1+t^2)^2}\,dt$.
+\end{enumerate}

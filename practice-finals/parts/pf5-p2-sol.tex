@@ -1,0 +1,54 @@
+% skill: Argument principle on a quarter-disk; sum of zeros from z f'/f | closest: Qual 2012-09 P1, Qual 2011-09 P3(a) and P5, Qual 2026-09 P4, HW4 P8, PF3 P2
+\section*{Problem 2}
+\recog ``How many zeros in a quadrant (or a half-plane)'' for a polynomial with real coefficients: Rouché on a circle cannot see a quadrant, so you track the argument of $p$ along the boundary of a large quarter-disk: the positive real axis, the arc, and the imaginary axis. On the arc the leading term $z^4$ dominates; on each axis you look for a part of $p$ (real or imaginary) that never vanishes. ``$\oint z f'/f$'' is the residue theorem with residue $m a$ at a zero $a$ of order $m$, so it is the sum of the zeros inside.
+
+\plan (a) Arg change along $[0,R]$: $0$. Along the arc: $2\pi$ from $z^4$, plus a correction $\varphi=\Arg p(iR)$. Along $[iR,0]$: $-\varphi$, since $\Re p(iy)>0$. Total $2\pi$, so one zero. (b) Same factorisation on the full circle $|z|=2$, and conjugate symmetry. (c) Residues of $zp'/p$, then let the circle grow.
+
+\sol Write $p(z)=z^4\bigl(1+\varepsilon(z)\bigr)$ for $z\ne0$, with $\varepsilon(z)=(z^3+2z+3)/z^4$. For $|z|=R\ge2$,
+\[ |\varepsilon(z)|\le\frac{R^3+2R+3}{R^4}<1, \tag{$*$}\]
+because $g(R)=R^4-R^3-2R-3$ has $g(2)=1>0$ and $g'(R)=4R^3-3R^2-2>0$ for $R\ge2$. So on $|z|=R$ the number $1+\varepsilon(z)$ lies in the disk $D(1,1)$, hence in the right half-plane, and $p(z)\ne0$. In particular \emph{$p$ has no zeros with $|z|\ge2$}. On the right half-plane the principal logarithm $\Log$ and the principal argument $\Arg\in(-\pi/2,\pi/2)$ are continuous (and $\Log$ is holomorphic).
+
+\textbf{(a)} Let $R\ge2$ and let $\Gamma_R$ be the boundary of $Q_R$: the segment $[0,R]$, the arc $z=Re^{i\theta}$, $0\le\theta\le\pi/2$, and the segment from $iR$ to $0$. First, $p\ne0$ on $\Gamma_R$: for $x\ge0$, $p(x)\ge3>0$; on the arc by $(*)$; and for $y\in\R$,
+\[ p(iy)=y^4-iy^3+2iy+3=(y^4+3)+i\,(2y-y^3),\qquad \Re p(iy)=y^4+3\ge3>0. \]
+Now follow a continuous argument of $p$ around $\Gamma_R$; the change of the argument of a product is the sum of the changes.
+\begin{itemize}[nosep]
+\item On $[0,R]$: $p(x)>0$, so the argument stays $0$. Change: $0$.
+\item On the arc: $\arg z^4=4\theta$ increases from $0$ to $2\pi$. The factor $1+\varepsilon$ stays in the right half-plane, so its argument can be taken to be $\Arg(1+\varepsilon)$, which is continuous; its change is $\Arg(1+\varepsilon(iR))-\Arg(1+\varepsilon(R))$. At $z=R$: $1+\varepsilon(R)=p(R)/R^4>0$, so $\Arg=0$. At $z=iR$: $(iR)^4=R^4>0$, so $1+\varepsilon(iR)=p(iR)/R^4$ and $\Arg(1+\varepsilon(iR))=\Arg p(iR)=:\varphi$. Change: $2\pi+\varphi$.
+\item From $iR$ to $0$: $p(iy)$ stays in the right half-plane, so the argument can be taken to be $\Arg p(iy)$, continuous in $y$. It goes from $\Arg p(iR)=\varphi$ to $\Arg p(0)=\Arg 3=0$. Change: $-\varphi$.
+\end{itemize}
+The total change is $0+(2\pi+\varphi)-\varphi=2\pi$. By the argument principle for $\Gamma_R$ (given in the hint; for circles it is the argument principle of Lecture 7, read as a winding number), $p$ has exactly one zero in $Q_R$, for every $R\ge2$. A zero in the open first quadrant lies in $Q_R$ once $R$ is larger than its modulus, so $p$ has \emph{exactly one zero in the open first quadrant}, and it is simple (it is counted with multiplicity).
+
+\textbf{(b)} We showed $\Re p(iy)\ge3$, so there are no zeros on the imaginary axis, and none with $|z|\ge2$. On $|z|=2$, differentiate $p=z^4(1+\varepsilon)$:
+\[ \frac{p'}{p}=\frac4z+\frac{\varepsilon'}{1+\varepsilon}=\frac4z+\frac{d}{dz}\Log\bigl(1+\varepsilon(z)\bigr) \]
+on a neighbourhood of the circle where $|\varepsilon|<1$ (by continuity, $(*)$ extends to a thin annulus). The second term has a primitive there, so its integral around the closed circle is $0$, and $\oint_{|z|=2}\frac4z\,dz=8\pi i$. By the argument principle (Lecture 7), $p$ has $\frac1{2\pi i}\oint_{|z|=2}p'/p\,dz=4$ zeros in $|z|<2$, so four zeros in all.
+
+$p$ has real coefficients, so $p(\bar z)=\overline{p(z)}$, and $a\mapsto\bar a$ maps the zeros in the first quadrant onto those in the fourth quadrant, preserving orders. Hence the fourth quadrant also has exactly one zero. On the positive real axis $p\ge3$. So the right half-plane contains exactly $1+1=2$ zeros, the imaginary axis none, and the left half-plane the remaining $4-2=2$.
+
+\textbf{(c)} \emph{$I$ is the sum of the zeros.} Let $a$ be a zero of order $m$. Its Taylor series (Lecture 7, zero of order $m$) gives $p(z)=(z-a)^mh(z)$ with $h$ holomorphic and $h\ne0$ near $a$. Then
+\[ \frac{z\,p'(z)}{p(z)}=\frac{mz}{z-a}+\frac{z\,h'(z)}{h(z)}=\frac{ma}{z-a}+\Bigl(m+\frac{z\,h'(z)}{h(z)}\Bigr), \]
+and the bracket is holomorphic near $a$. So $zp'/p$ has at most a simple pole at $a$ with residue $ma$ (if $a=0$ it is removable, and $ma=0$ anyway; here $p(0)=3\ne0$). Elsewhere $zp'/p$ is holomorphic. All zeros lie in $|z|<2$, so by the residue theorem (Lecture 6), for every $R\ge2$,
+\[ \frac1{2\pi i}\oint_{|z|=R}\frac{z\,p'}{p}\,dz=\sum_{\text{zeros }a}m_a\,a=I. \]
+\emph{Computing $I$.} Since $zp'(z)-4p(z)=4z^4+3z^3+2z-4z^4-4z^3-8z-12=-(z^3+6z+12)$,
+\[ \frac{z\,p'}{p}=4-\frac{z^3+6z+12}{p}=4-\frac1z-r(z),\qquad r(z)=\frac{z(z^3+6z+12)-p(z)}{z\,p(z)}=\frac{-z^3+6z^2+10z-3}{z\,p(z)}. \]
+On $|z|=R\ge2$, $|p(z)|\ge R^4-(R^3+2R+3)>0$, so
+\[ \Bigl|\oint_{|z|=R}r\,dz\Bigr|\le2\pi R\cdot\frac{R^3+6R^2+10R+3}{R\,(R^4-R^3-2R-3)}\xrightarrow[R\to\infty]{}0 \]
+by the $ML$-estimate. Also $\oint4\,dz=0$ and $\oint dz/z=2\pi i$. Since the left side does not depend on $R$, letting $R\to\infty$ gives
+\[ I=\frac1{2\pi i}\bigl(0-2\pi i\bigr)-0=-1. \]
+\emph{The left zeros.} Let $\alpha$ be the zero in the first quadrant; by (a)--(b) the zeros are $\alpha,\bar\alpha,w_1,w_2$ (listed with multiplicity). Conjugation permutes the zeros and preserves the half-planes, so it maps $\{w_1,w_2\}$ to itself (as a list with multiplicity); hence $\overline{w_1+w_2}=w_1+w_2$ is real. From $I=-1$,
+\[ w_1+w_2=-1-(\alpha+\bar\alpha)=-1-2\Re\alpha<-1,\]
+since $\Re\alpha>0$. $\blacksquare$
+
+(Numerically $\alpha\approx0.714+1.137i$ and $w_{1,2}\approx-1.214\pm0.437i$, so $w_1+w_2\approx-2.43$.)
+
+\why The argument principle counts zeros inside any closed curve, not only circles, and the quarter-disk is the curve that sees one quadrant. Each piece of the boundary is handled by one observation: on the positive axis $p>0$; on the arc $p\approx z^4$, which turns by $4\cdot\frac\pi2$; on the imaginary axis $\Re p>0$, so $p(iy)$ cannot wind. The neat point is that the small arc correction $\varphi$ is exactly undone on the imaginary axis, so no limit $R\to\infty$ is needed. In (c), the residue of $zp'/p$ at a zero $a$ is $ma$, so $\oint zf'/f$ adds up the zeros; the value is then read off from the behaviour at infinity, $zp'/p=4-\frac1z+O(R^{-2})$. (This is Vieta's formula $\sum a=-1$ without factoring $p$.)
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Saying ``the arc contributes $2\pi$'' without controlling the factor $1+\varepsilon$: its argument changes too, and you must either show the change cancels (as here) or tends to $0$.
+\item Not checking $p\ne0$ on $\Gamma_R$, in particular on the imaginary axis.
+\item Counting the first quadrant and forgetting that it gives the fourth by conjugation only because the coefficients are real.
+\item Taking the residue of $zp'/p$ at $a$ to be $m$ (that is the residue of $p'/p$); it is $ma$.
+\item Claiming $\Re$ of the left zeros is negative and stopping: the question asks for the bound $w_1+w_2<-1$, which needs $\Re\alpha>0$ from (a).
+\end{itemize}
+
+\related Qual 2012-09 P1 (roots of $z^5-4z^3+6$ in a closed quadrant), Qual 2011-09 P3(a) and P5 (zeros from $\oint zf'/f$ and $\oint z^2f'/f$), Qual 2026-09 P4 (roots in the upper half of the disk), HW4 P8 ($\oint zf'/(f-w)=f^{-1}(w)$). Guide: argument principle (L7), residue theorem (L6).

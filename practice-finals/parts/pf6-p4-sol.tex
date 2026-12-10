@@ -1,0 +1,48 @@
+% skill: Half-strip onto H by cosh + Dirichlet problem with three boundary values | closest: Qual 2021-09 P2, Qual 2009-01 P4, Qual 2013-09 P4, PF4 P4, PF5 P4
+\section*{Problem 4}
+\recog A half-strip (two parallel edges and an end segment) and boundary data that are constant on each side: map the region onto $\HH$ with an elementary function ($\sin$ or $\cosh$ for a half-strip, $e^z$ for a full strip, $z^2$ for a quadrant), so that the three sides become the three pieces of $\R$ cut at $\pm1$. On $\HH$ the answer is a constant plus a combination of $\Arg(w-1)$ and $\Arg(w+1)$, and ``harmonic composed with holomorphic is harmonic'' (Lecture 12) carries it back.
+
+\plan (a) $\Im\cosh z>0$ on $S$; for bijectivity solve $\cosh z=w$ as a quadratic in $\zeta=e^z$ and locate its roots; read off the boundary images. (b) Solve on $\HH$ with $\alpha+\beta\Arg(w-1)+\gamma\Arg(w+1)$, fitting the three constants; compose with $\cosh$; evaluate on the midline $y=\pi/2$, where $\cosh z$ is purely imaginary. (c) For large $x$, $\cosh z\approx e^z/2$ has argument $\approx y$. For non-uniqueness add $\Im\cosh z$, which vanishes on all of $\partial S$.
+
+\sol \textbf{(a)} \emph{Into $\HH$.} $\cosh(x+iy)=\cosh x\cos y+i\sinh x\sin y$. On $S$, $\sinh x>0$ and $\sin y>0$, so $\cosh(S)\subseteq\HH$.
+
+\emph{Bijective.} Fix $w\in\HH$. With $\zeta=e^z$, the equation $\cosh z=w$ reads $\zeta+\zeta^{-1}=2w$, i.e.
+\[ \zeta^2-2w\zeta+1=0 ,\qquad \zeta_1\zeta_2=1,\quad \zeta_1+\zeta_2=2w \]
+for its two roots. No root lies on $|\zeta|=1$: if $\zeta=e^{it}$ then $w=\frac12(e^{it}+e^{-it})=\cos t\in\R$, which is false. Since $|\zeta_1||\zeta_2|=1$, exactly one root, say $\zeta_1$, has $|\zeta_1|>1$, and $|\zeta_2|<1$. Moreover $\zeta_2=1/\zeta_1=\bar\zeta_1/|\zeta_1|^2$, so
+\[ 2\Im w=\Im(\zeta_1+\zeta_2)=\Im\zeta_1\,\bigl(1-|\zeta_1|^{-2}\bigr). \]
+The left side and the bracket are positive, so $\Im\zeta_1>0$. Now $e^z$ maps the strip $\{0<y<\pi\}$ bijectively onto $\HH$ with $|e^{x+iy}|=e^x$ (the strip example, Lecture 12), so $z\in S$ exactly when $0<y<\pi$ and $|e^z|>1$, i.e.\ when $e^z\in\HH$ and $|e^z|>1$. A solution $z\in S$ of $\cosh z=w$ therefore has $e^z$ equal to a root in $\{|\zeta|>1,\ \Im\zeta>0\}$, which must be $\zeta_1$; and there is exactly one $z$ in the strip with $e^z=\zeta_1$, namely $z=\ln|\zeta_1|+i\Arg\zeta_1$, which lies in $S$. So every $w\in\HH$ has exactly one preimage in $S$: $\cosh:S\to\HH$ is a holomorphic bijection, its inverse is holomorphic by the inverse theorem (Lecture 12), and $\cosh$ is a conformal map of $S$ onto $\HH$.
+
+\emph{Boundary.} On the bottom edge, $\cosh x$ increases ($(\cosh)'=\sinh>0$) from $1$ to $\infty$, so the edge goes onto $(1,\infty)$. On the end segment, $\cosh(iy)=\cos y$ decreases from $1$ to $-1$, onto $(-1,1)$. On the top edge, $\cosh(x+i\pi)=-\cosh x$, onto $(-\infty,-1)$. The corners $0$ and $i\pi$ go to $1$ and $-1$.
+
+\textbf{(b)} \emph{The problem on $\HH$.} For real $a$, $w-a\in\HH$ when $w\in\HH$, and $\Arg(w-a)=\Im\Log(w-a)$ with $\Log$ the principal logarithm (Appendix C8), holomorphic on $\C\setminus(-\infty,0]\supseteq\HH$. The imaginary part of a holomorphic function is harmonic (Lecture 2), so $\Arg(w-a)$ is harmonic on $\HH$. On $\{\Im\xi\ge0\}\setminus\{0\}$ we have $\Arg\xi=\arccos(\Re\xi/|\xi|)$, a continuous function; hence $\Arg(w-a)\to0$ as $w\to t$ with $t>a$, and $\to\pi$ as $w\to t$ with $t<a$. Look for
+\[ h(w)=\alpha+\beta\Arg(w-1)+\gamma\Arg(w+1). \]
+On $(1,\infty)$: $h\to\alpha$, so $\alpha=0$. On $(-1,1)$: $h\to\pi\beta=2$, so $\beta=2/\pi$. On $(-\infty,-1)$: $h\to\pi\beta+\pi\gamma=2+\pi\gamma=1$, so $\gamma=-1/\pi$.
+
+\emph{Back to $S$.} Set
+\[ u(z)=h(\cosh z)=\frac2\pi\Arg(\cosh z-1)-\frac1\pi\Arg(\cosh z+1). \]
+It is harmonic on $S$, being a harmonic function composed with the holomorphic map $\cosh:S\to\HH$ (Lecture 12, harmonic composed with holomorphic). It is bounded: $|u|\le\frac2\pi\cdot\pi+\frac1\pi\cdot\pi=3$. Let $z_0\in\partial S$, $z_0\ne0,i\pi$. As $z\to z_0$ inside $S$, $w=\cosh z\in\HH$ tends to $t_0=\cosh z_0\in\R\setminus\{\pm1\}$, and by (a) $t_0\in(1,\infty)$, $(-1,1)$ or $(-\infty,-1)$ according as $z_0$ is on the bottom edge, the end, or the top edge. The limits of $h$ found above give $u(z)\to0$, $2$, $1$ respectively.
+
+\emph{Values.} On the midline, $\cosh(x+\frac{i\pi}2)=\cosh x\cos\frac\pi2+i\sinh x\sin\frac\pi2=i\sinh x$. For $w=is$ with $s>0$, $\Arg(is-1)=\pi-\arctan s$ and $\Arg(is+1)=\arctan s$, so
+\[ u\bigl(x+\tfrac{i\pi}2\bigr)=\frac2\pi(\pi-\arctan s)-\frac1\pi\arctan s=2-\frac3\pi\arctan s,\qquad s=\sinh x. \]
+$\sinh(\frac12\ln3)=\frac12(\sqrt3-\frac1{\sqrt3})=\frac1{\sqrt3}$ and $\sinh(\ln(2+\sqrt3))=\frac12\bigl((2+\sqrt3)-(2-\sqrt3)\bigr)=\sqrt3$. Hence
+\[ u\bigl(\tfrac12\ln3+\tfrac{i\pi}2\bigr)=2-\frac3\pi\cdot\frac\pi6=\frac32,\qquad u\bigl(\ln(2+\sqrt3)+\tfrac{i\pi}2\bigr)=2-\frac3\pi\cdot\frac\pi3=1. \]
+
+\textbf{(c)} \emph{Far field.} Fix $y\in(0,\pi)$. Then
+\[ \cosh z\mp1=\frac{e^z}2\bigl(1+\varepsilon_\pm\bigr),\qquad \varepsilon_\pm=e^{-2z}\mp2e^{-z},\quad|\varepsilon_\pm|\le e^{-2x}+2e^{-x}\xrightarrow[x\to\infty]{}0 . \]
+So $\Arg(\cosh z\mp1)\equiv y+\Arg(1+\varepsilon_\pm)\pmod{2\pi}$. For large $x$, $|\Arg(1+\varepsilon_\pm)|<\min(y,\pi-y)$, so $y+\Arg(1+\varepsilon_\pm)\in(0,\pi)$; the left side also lies in $(0,\pi)$, and two numbers of $(0,\pi)$ that agree mod $2\pi$ are equal. Hence $\Arg(\cosh z\mp1)\to y$ and
+\[ u(x+iy)\to\frac2\pi y-\frac1\pi y=\frac y\pi\qquad(x\to+\infty). \]
+
+\emph{Non-uniqueness.} $\Im\cosh z=\sinh x\sin y$ is harmonic (imaginary part of an entire function, Lecture 2), continuous on $\overline S$, and $0$ on the bottom edge ($\sin0=0$), the top edge ($\sin\pi=0$) and the end ($\sinh0=0$). So $v=u+\sinh x\sin y$ is harmonic on $S$ with the same boundary limits as $u$, and $v\ne u$. (It is unbounded: $v(x+\frac{i\pi}2)\ge\sinh x-3\to\infty$.) $\blacksquare$
+
+\why The map is chosen so that the three sides of $S$ become the three intervals of $\R$ cut at the two images $\pm1$ of the corners; on $\HH$, each jump of the data at a point $a$ costs one term $\Arg(w-a)$, with coefficient (jump)$/\pi$ (going from right to left). The quadratic in $e^z$ is the quickest bijectivity proof: it reduces ``exactly one preimage'' to ``exactly one root outside the unit circle'', which is forced by $\zeta_1\zeta_2=1$. The midline is where $\cosh z$ is purely imaginary, so the two arguments are complementary angles and the evaluation is one line. Part (c) checks the answer: far from the end the channel looks like a full strip, and the strip solution with $0$ below and $1$ above is the linear function $y/\pi$. It also explains why (b) says \emph{bounded}: on an unbounded region the boundary values alone do not fix a harmonic function (with the boundedness condition the solution is unique, by a Phragmén--Lindelöf argument that the course assumes rather than proves; see the remark in Lecture 15 on the capacitor). A second check: $w-1=2\sinh^2\frac z2$ and $w+1=2\cosh^2\frac z2$ give the real form $u=\frac4\pi\arctan\bigl(\coth\frac x2\tan\frac y2\bigr)-\frac2\pi\arctan\bigl(\tanh\frac x2\tan\frac y2\bigr)$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Proving only $\cosh(S)\subseteq\HH$: a conformal map onto $\HH$ also needs injectivity and surjectivity (here: one root outside the circle, and it lies in $\HH$).
+\item Writing $\Arg(\cosh z-1)+\Arg(\cosh z+1)=\Arg(\cosh^2z-1)$: the sum lies in $(0,2\pi)$ and is not a principal argument.
+\item Fitting the constants in the wrong order: on $(-\infty,-1)$ both $\Arg(w-1)$ and $\Arg(w+1)$ equal $\pi$, not only the second.
+\item Answering ``the solution is unique by the maximum principle'': the maximum principle of Lecture 4 is for bounded regions, and (c) shows the claim is false without a growth condition.
+\item Mixing up $\sin$ and $\cosh$: $\sin$ maps the vertical half-strip $\{|\Re z|<\frac\pi2,\ \Im z>0\}$ onto $\HH$; $\cosh z=\sin(iz+\frac\pi2)$ is the same map for the horizontal half-strip.
+\end{itemize}
+
+\related Qual 2021-09 P2 (half-strip onto $\HH$), Qual 2009-01 P4 (quadrant, piecewise-constant data, uniqueness), Qual 2013-09 P4 (three arcs with three values on the disk), PF4 P4 and PF5 P4 (Dirichlet problems by conformal map). Guide: harmonic composed with holomorphic and the strip example (L12), the half-strip and $\sin$ (L15).

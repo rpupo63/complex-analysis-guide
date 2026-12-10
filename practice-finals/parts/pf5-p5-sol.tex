@@ -1,0 +1,33 @@
+% skill: Schwarz lemma on H via Cayley | closest: PM2 4(b), PF3 P5, Qual 2025-01 P3, Qual 2026-05 P5
+\section*{Problem 5}
+\recog A holomorphic map $\HH\to\HH$ with a condition at one point: the Schwarz lemma lives on $\D$ and only knows the point $0$. Move the prescribed point and its image to $i$ with real affine maps (they preserve $\HH$), then conjugate by the Cayley map $C$, which sends $i$ to $0$. A bound on $f'$ comes from $|h'(0)|\le1$; a bound on a value comes from $|h(w)|\le|w|$.
+
+\plan (a) Direct computation. (b) Normalise $f(i)=1+2i$ to $g(i)=i$, conjugate by $C$, use the chain rule; for equality, use the equality case of Schwarz and compare with $\rho_\theta$. (c) Schwarz gives $|C(f(2i))|\le|C(2i)|=\tfrac13$; rewrite this as a disk.
+
+\sol \emph{A chain-rule fact.} $C'(z)=\dfrac{(z+i)-(z-i)}{(z+i)^2}=\dfrac{2i}{(z+i)^2}$, so $C'(i)=\dfrac{2i}{(2i)^2}=\dfrac1{2i}$, and $(C^{-1})'(w)=\dfrac{2i}{(1-w)^2}$, so $(C^{-1})'(0)=2i$. Hence if $\phi:\HH\to\HH$ is holomorphic with $\phi(i)=i$, then $h=C\circ\phi\circ C^{-1}$ is holomorphic on $\D$ with values in $\D$, $h(0)=C(\phi(i))=0$, and by the chain rule
+\[ h'(0)=C'(\phi(i))\,\phi'(i)\,(C^{-1})'(0)=\tfrac1{2i}\,\phi'(i)\,2i=\phi'(i). \tag{$*$} \]
+
+\textbf{(a)} Since $a,b,c,d$ are real, $\overline{cz+d}=c\bar z+d$, and
+\[ \psi(z)=\frac{(az+b)(c\bar z+d)}{|cz+d|^2}=\frac{ac|z|^2+bd+adz+bc\bar z}{|cz+d|^2}. \]
+The terms $ac|z|^2+bd$ are real, and $\Im(adz+bc\bar z)=(ad-bc)\Im z$. This gives the formula. (For $z\in\HH$, $cz+d\ne0$: otherwise $c\Im z=0$ forces $c=0$, then $d=0$, contradicting $ad-bc>0$.) So $\psi(\HH)\subseteq\HH$. The map $\chi(w)=\dfrac{dw-b}{-cw+a}$ has real coefficients with determinant $da-bc>0$, so also $\chi(\HH)\subseteq\HH$, and a direct substitution gives $\chi\circ\psi=\psi\circ\chi=\mathrm{id}$ on $\HH$. Hence $\psi:\HH\to\HH$ is a bijection. For $\rho_\theta$: $a=d=\cos\theta$, $b=\sin\theta$, $c=-\sin\theta$, and $ad-bc=\cos^2\theta+\sin^2\theta=1>0$. Next, $\rho_\theta(i)=\dfrac{i(\cos\theta-i\sin\theta)}{\cos\theta-i\sin\theta}=i$. By the quotient rule $\psi'(z)=\dfrac{ad-bc}{(cz+d)^2}$, so $\rho_\theta'(i)=\dfrac{1}{(\cos\theta-i\sin\theta)^2}=\dfrac1{e^{-2i\theta}}=e^{2i\theta}$.
+
+\textbf{(b)} Let $g=(f-1)/2$. Then $g$ is holomorphic, $\Im g=\tfrac12\Im f>0$, so $g:\HH\to\HH$, and $g(i)=\frac{(1+2i)-1}{2}=i$. Let $h=C\circ g\circ C^{-1}$. By the chain-rule fact, $h:\D\to\D$ is holomorphic with $h(0)=0$ and $h'(0)=g'(i)=\tfrac12 f'(i)$. The Schwarz lemma (Lecture 12) gives $|h'(0)|\le1$, so $|f'(i)|\le2$.
+
+\emph{Equality.} If $f=1+2\rho_\theta$, then $f$ is holomorphic on $\HH$, $\Im f=2\Im\rho_\theta>0$ by (a), $f(i)=1+2i$, and $|f'(i)|=2|e^{2i\theta}|=2$. Conversely, let $|f'(i)|=2$. Then $|h'(0)|=1$, and the equality case of the Schwarz lemma gives $h(w)=\lambda w$ with $|\lambda|=1$. Write $\lambda=e^{2i\theta}$ with $\theta$ real. By (a), $\rho_\theta:\HH\to\HH$ is holomorphic with $\rho_\theta(i)=i$, so $h_\theta=C\circ\rho_\theta\circ C^{-1}$ maps $\D$ into $\D$, $h_\theta(0)=0$, and $h_\theta'(0)=\rho_\theta'(i)=e^{2i\theta}$ by $(*)$. Again by the equality case of the Schwarz lemma, $h_\theta(w)=e^{2i\theta}w=h(w)$. Since $C$ is a bijection, $g=C^{-1}\circ h\circ C=C^{-1}\circ h_\theta\circ C=\rho_\theta$, that is, $f=1+2\rho_\theta$.
+
+\textbf{(c)} Let $h=C\circ f\circ C^{-1}$; as above, $h:\D\to\D$ is holomorphic with $h(0)=0$. By the Schwarz lemma, $|h(w)|\le|w|$ on $\D$. Take $w=C(2i)=\frac{2i-i}{2i+i}=\frac13$. Then $C(f(2i))=h(\tfrac13)$, so with $f(2i)=u+iv$ ($v>0$),
+\[ \Bigl|\frac{f(2i)-i}{f(2i)+i}\Bigr|\le\frac13 \iff 9\bigl(u^2+(v-1)^2\bigr)\le u^2+(v+1)^2 \iff u^2+v^2-\tfrac52v+1\le0 \iff u^2+\bigl(v-\tfrac54\bigr)^2\le\tfrac9{16}. \]
+So $|f(2i)-\tfrac54i|\le\tfrac34$, and then $|v-\tfrac54|\le\tfrac34$, i.e.\ $\tfrac12\le\Im f(2i)\le2$. Both bounds are attained: $f(z)=z$ gives $f(2i)=2i$; $f(z)=-1/z=\rho_{\pi/2}(z)$ maps $\HH$ onto $\HH$ by (a), fixes $i$, and gives $f(2i)=-\frac1{2i}=\frac i2$. $\blacksquare$
+
+\why The Schwarz lemma is a statement about $\D$ at the point $0$. On $\HH$ the real affine maps $z\mapsto\alpha z+\beta$ ($\alpha>0$) move any point to any point, and $C$ moves $i$ to $0$; both keep the class ``holomorphic maps into the half-plane or disk''. The chain-rule fact $(*)$ says that conjugation by $C$ does not change the derivative at the fixed point, so the disk bound $|h'(0)|\le1$ becomes $|f'(i)|\le\Im f(i)/\Im i$ on $\HH$. Equality in Schwarz is a rotation of $\D$; pulled back by $C$ it is one of the real Möbius maps $\rho_\theta$. In (c) the Schwarz bound $|h(w)|\le|w|$ becomes ``$f(2i)$ lies in a disk'', and the disk $\{|C(w)|\le\tfrac13\}$ is not centred at $2i$ or at $i$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Applying Schwarz to $C\circ f\circ C^{-1}$ directly in (b): it does not fix $0$, since $C(1+2i)\ne0$. Normalise first.
+\item Forgetting the factor $\tfrac12$ from $g=(f-1)/2$, and so claiming $|f'(i)|\le1$.
+\item In (a), proving only $\psi(\HH)\subseteq\HH$ and not surjectivity (you need the inverse $\chi$ and its determinant).
+\item In (c), reading $|C(f(2i))|\le\tfrac13$ as $|f(2i)-i|\le\tfrac13$ or as a disk centred at $2i$; the correct region is centred at $\tfrac54i$ with radius $\tfrac34$.
+\item Giving an extremal function without checking that it maps $\HH$ into $\HH$ and satisfies $f(i)=i$.
+\end{itemize}
+
+\related PM2 4(b) (the case $f(i)=i$), PF3 P5 (Schwarz--Pick on $\D$), PF1 P5, Qual 2025-01 P3, Qual 2026-05 P5 ($|f(z)|\le|C(z)|$ for $f:\HH\to\D$, $f(i)=0$), Qual 2022-01 P4. Guide: Cayley map and Schwarz lemma (L12), automorphisms of $\HH$ (L15).

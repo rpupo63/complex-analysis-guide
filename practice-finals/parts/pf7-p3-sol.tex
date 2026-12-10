@@ -1,0 +1,47 @@
+% skill: Growth of an infinite product vs Jensen lower bound | closest: HW2 P2(a)(c)(d), Qual 2015-09 P4, Qual 2011-09 P4, Qual 2009-01 P5, Qual 2013-01 P4
+\section*{Problem 3}
+\recog ``A product $\prod(1-z/a_n)$ with $\sum1/|a_n|<\infty$'' is the product lemma (Lecture 10): the corrections $u_n=-z/a_n$ have summable maxima on every disk. ``Bound $\max|f|$ from above'' is done factor by factor, splitting the factors with $|a_n|\le r$ (each of size about $r/|a_n|$) from those with $|a_n|>r$ (each close to $1$). ``Bound $\max|g|$ from below knowing only the zeros'' is Jensen's formula (Lecture 9): every zero inside the circle forces the circle average of $\log|g|$ up.
+
+\plan (a) Product lemma with $u_n(z)=-z/2^n$. (b) $\log M_f(r)\le\sum_n\log(1+r/2^n)$; the first $N$ terms are a sum of an arithmetic progression, the tail is at most $2$; then maximise the quadratic in $N$. (c) Jensen's formula, drop the zeros other than the $2^n$, and minimise the same kind of quadratic; compare with (b).
+
+\sol \textbf{(a)} Put $u_n(z)=-z/2^n$, entire. On a closed disk $D\subset\{|z|\le\rho\}$, $\max_D|u_n|\le\rho/2^n$, and $\sum_n\rho/2^n=\rho<\infty$. By the product lemma (Lecture 10), $F_N=\prod_{n\le N}(1+u_n)$ converges uniformly on every closed disk to an entire function $f$; moreover $f(z)=0$ if and only if some factor $1-z/2^n$ vanishes, i.e.\ $z=2^n$, and the order of the zero is the sum of the orders of the vanishing factors. At $z=2^m$ only the factor $n=m$ vanishes (the $2^n$ are distinct), and it has a simple zero there. So the zeros of $f$ are exactly $2,4,8,\dots$, all simple. Finally $F_N(0)=1$ for all $N$, so $f(0)=1$. $\blacksquare$
+
+\textbf{(b)} Fix $r\ge2$ and $|z|=r$. For each $N'$, $|F_{N'}(z)|\le\prod_{n\le N'}(1+r/2^n)=F_{N'}(-r)$ by the triangle inequality; letting $N'\to\infty$ gives $|f(z)|\le f(-r)$, that is,
+\[ \log|f(z)|\le\sum_{n\ge1}\log\Bigl(1+\frac r{2^n}\Bigr). \]
+(Equality holds at $z=-r$, so this is in fact $\log M_f(r)$.) Let $t=\log r/\log2\ge1$ and $N=\lfloor t\rfloor\ge1$, so $2^N\le r<2^{N+1}$.
+
+\emph{Terms $n\le N$.} Here $r/2^n\ge1$, so $1+r/2^n\le2r/2^n$ and
+\[ \sum_{n=1}^N\log\Bigl(1+\frac r{2^n}\Bigr)\le\sum_{n=1}^N\bigl(\log r-(n-1)\log2\bigr)=\log2\Bigl(Nt-\frac{N(N-1)}2\Bigr). \]
+The quadratic $q(x)=xt-x(x-1)/2$ has $q'(x)=t-x+\tfrac12>0$ for $x\le t$, so $q(N)\le q(t)=\tfrac{t^2}2+\tfrac t2$. Hence these terms total at most $\log2\,(\tfrac{t^2}2+\tfrac t2)=\frac{(\log r)^2}{2\log2}+\frac{\log r}2$.
+
+\emph{Terms $n>N$.} Using $\log(1+x)\le x$ for $x\ge0$,
+\[ \sum_{n>N}\log\Bigl(1+\frac r{2^n}\Bigr)\le\sum_{n>N}\frac r{2^n}=\frac r{2^N}<2. \]
+Adding the two estimates and taking the maximum over $|z|=r$ gives the claimed bound.
+
+\emph{Order.} Fix $\lambda>0$. Since $(\log r)^2/r^\lambda\to0$ and $(\log r)/r^\lambda\to0$, the right side is $\le r^\lambda$ for all large $r$, i.e.\ $M_f(r)\le e^{r^\lambda}$ for large $r$. By the definition of order (Lecture 9), $f$ has finite order $\rho\le\lambda$ for every $\lambda>0$, so $\rho=0$. $\blacksquare$
+
+\textbf{(c)} \emph{Jensen.} First let $R\ge1$ be such that $g\ne0$ on $|z|=R$. Since $g(0)=1\ne0$ and $g\not\equiv0$, Jensen's formula (Lecture 9) gives
+\[ \frac1{2\pi}\int_0^{2\pi}\log|g(Re^{i\theta})|\,d\theta=\log|g(0)|+\sum_{|a_j|<R}\log\frac R{|a_j|}, \]
+the sum over the zeros $a_j$ of $g$ in $|z|<R$ with multiplicity. Every term is $>0$, so we may drop all zeros except the points $2^n<R$ (each a zero of multiplicity $\ge1$). The left side is at most $\log M_g(R)$, and $\log|g(0)|=0$. Hence
+\[ \log M_g(R)\ge S(R):=\sum_{n\ge1,\,2^n<R}\log\frac R{2^n}. \]
+For a general $R\ge1$: $g\not\equiv0$, so its zeros in the compact disk $|z|\le R$ are finitely many (isolated zeros theorem, Lecture 6), and there are radii $R'\uparrow R$ with $g\ne0$ on $|z|=R'$. Then $\log M_g(R)\ge\log M_g(R')\ge S(R')$ by maximum modulus, and $S(R')\to S(R)$ as $R'\uparrow R$ (for $R'$ close to $R$ the index set $\{n:2^n<R'\}$ equals $\{n:2^n<R\}$, and each term is continuous). So $\log M_g(R)\ge S(R)$ for all $R\ge1$.
+
+\emph{Evaluating $S$.} Let $t=\log_2R\ge0$ and $K=\#\{n\ge1:2^n<R\}$, so $K=\lceil t\rceil-1$ if $t>0$ and $K=0$ if $t=0$; in both cases $t-1\le K\le t$. Then
+\[ S(R)=\sum_{n=1}^K(\log R-n\log2)=\log2\Bigl(Kt-\frac{K(K+1)}2\Bigr)=\log2\cdot p(K), \]
+with $p(x)=xt-x(x+1)/2$ concave. On $[t-1,t]$ a concave function is at least its smaller endpoint value, and $p(t-1)=p(t)=\tfrac{t^2-t}2$. So $S(R)\ge\log2\cdot\tfrac{t^2-t}2=\frac{(\log R)^2}{2\log2}-\frac{\log R}2$.
+
+\emph{Conclusion.} $f$ itself is such a $g$ by (a). Dividing (b) and (c) for $g=f$ by $(\log r)^2$,
+\[ \frac1{2\log2}-\frac1{2\log r}\le\frac{\log M_f(r)}{(\log r)^2}\le\frac1{2\log2}+\frac1{2\log r}+\frac2{(\log r)^2}, \]
+and both sides tend to $1/(2\log2)$. For any other $g$, (c) gives $\liminf\log M_g(r)/(\log r)^2\ge1/(2\log2)$: to leading order $f$ is the slowest-growing entire function with $g(0)=1$ vanishing at all $2^n$. $\blacksquare$
+
+\why The product lemma needs only $\sum\max_D|u_n|<\infty$, and $\sum1/2^n<\infty$ gives that with the plain factors $1-z/a_n$; no Weierstrass convergence factors are needed. In (b) a crude bound such as $|1-z/2^n|\le e^{r/2^n}$ for all $n$ gives only $\log M_f(r)\le r$ (order $\le1$); the factors with $2^n\le r$ are large, about $r/2^n$, and must be bounded by their logarithm, which is where $(\log r)^2$ comes from. The counting-zeros corollary (Lecture 9) with $r=R/2$ would charge each zero in $|z|\le R/2$ only $\log2$; with zeros this sparse it gives just $M_g(R)\ge R/4$. Jensen's formula charges the zero $2^n$ the full $\log(R/2^n)$, and the deep zeros pay a lot: that recovers the exact constant $1/(2\log2)$ and matches (b).
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Applying the product lemma without checking $\sum_n\max_D|u_n|<\infty$ on every closed disk (not just pointwise), or forgetting to say the zeros are simple.
+\item In (b), using $\log(1+x)\le x$ for all $n$: it gives a linear, not a $(\log r)^2$, bound. Or bounding $q(N)$ without justifying that $q$ increases up to $t$.
+\item Writing Jensen's formula when $g$ may vanish on $|z|=R$; handle such radii by maximum modulus and a limit.
+\item Dropping zeros in Jensen's formula without noting that each term $\log(R/|a_j|)$ is positive.
+\end{itemize}
+
+\related HW2 P2(a) (Jensen forces growth from zeros at the integers), HW2 P2(c),(d) (Blaschke condition and Blaschke products: the disk analogue), Lecture 9 table of orders and zeros-versus-order theorem, Lecture 10 Euler's sine product. Quals 2015-09 P4 (interpolation at $\log k$ with growth $e^{|z|^\alpha}$), 2011-09 P4 (entire functions with prescribed zeros), 2009-01 P5 (Blaschke product), 2013-01 P4 (counting zeros of an entire function).

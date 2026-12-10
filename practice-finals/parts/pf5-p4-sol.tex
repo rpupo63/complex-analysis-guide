@@ -1,0 +1,48 @@
+% skill: Lens onto disk (Möbius, power, Cayley) + harmonic measure | closest: Qual 2014-09 P1, Qual 2013-01 P2, PM3 4(a), PF4 P4
+\section*{Problem 4}
+\recog A region bounded by two circular arcs that meet at two points (a lens or a crescent): send the two corners to $0$ and $\infty$ with a Möbius map. The arcs become two rays from $0$, so the region becomes a sector; a power opens the sector to a half-plane, and the Cayley map finishes. Boundary data that are piecewise constant on the half-plane are solved with $\Arg$: the harmonic measure of an interval $(a,b)$ is $\frac1\pi\bigl(\Arg(\zeta-b)-\Arg(\zeta-a)\bigr)$. The tools are the Cayley map, power maps on sectors, and ``harmonic composed with holomorphic is harmonic'' (all Lecture 12).
+
+\plan (a) Use the inverse $z=\frac{w-1}{w+1}$ and turn each disk inequality into a linear inequality in $w$. (b) Rotate the sector to $0<\arg<\pi/3$, cube, then apply the Cayley map; follow the boundary through each step. (c) Solve on $\HH$ with $\frac1\pi\Arg\frac{\zeta-1}{\zeta+1}$ and pull back with $F$.
+
+\sol \textbf{(a)} $T$ is a bijection of $\C\setminus\{1\}$ onto $\C\setminus\{-1\}$ with inverse $w\mapsto\frac{w-1}{w+1}$ (solve $w(1-z)=1+z$). Since $|1\mp i\sqrt3|=2$, the point $1$ lies on both circles, so $1\notin\Omega$ and $T$ is holomorphic on $\Omega$. For $w\ne-1$ and $z=\frac{w-1}{w+1}$ (the identities of the hint),
+\[ |z|^2-1=\frac{|w-1|^2-|w+1|^2}{|w+1|^2}=\frac{-4\Re w}{|w+1|^2},\qquad
+z=\frac{(w-1)(\bar w+1)}{|w+1|^2}=\frac{|w|^2-1+(w-\bar w)}{|w+1|^2}, \]
+so $\Im z=\frac{2\Im w}{|w+1|^2}$ and $\Re z=\frac{|w|^2-1}{|w+1|^2}$. Now $|z\pm i\sqrt3|^2-4=|z|^2-1\pm2\sqrt3\,\Im z$, hence
+\[ |z+i\sqrt3|^2-4=\frac{4(-\Re w+\sqrt3\Im w)}{|w+1|^2}=\frac{-8\Re(e^{i\pi/3}w)}{|w+1|^2},\qquad
+|z-i\sqrt3|^2-4=\frac{-8\Re(e^{-i\pi/3}w)}{|w+1|^2}. \]
+So $z\in\Omega$ if and only if $\Re(e^{i\pi/3}w)>0$ and $\Re(e^{-i\pi/3}w)>0$, that is, $\Arg w\in(-\tfrac{5\pi}6,\tfrac\pi6)$ and $\Arg w\in(-\tfrac\pi6,\tfrac{5\pi}6)$, that is, $w\in S$ ($w=0$ fails both strict inequalities, and $w=-1$ is not in $S$). Hence $T(\Omega)=S$, and $T:\Omega\to S$ is a bijection.
+
+\emph{Boundary.} A point of the upper arc, other than $\pm1$, satisfies $|z+i\sqrt3|=2$ and $|z-i\sqrt3|<2$, i.e.\ $\Re(e^{i\pi/3}w)=0$ and $\Re(e^{-i\pi/3}w)>0$: $w=re^{i\pi/6}$ with $r>0$. Conversely each such $w$ gives such a $z$. So the open upper arc goes onto the ray $\{re^{i\pi/6}:r>0\}$, and in the same way the open lower arc goes onto $\{re^{-i\pi/6}:r>0\}$. Finally $\Re z=\frac{|w|^2-1}{|w+1|^2}$, so $\Re z<0\iff|T(z)|<1$. (Check: $T(\pm i(2-\sqrt3))=e^{\pm i\pi/6}$, of modulus $1$.)
+
+\textbf{(b)} Write $F=P\circ R\circ T$ with $R(w)=e^{i\pi/6}w$ and $P(\xi)=\xi^3$; indeed $(e^{i\pi/6}w)^3=e^{i\pi/2}w^3=iw^3$. The rotation $R$ maps $S$ bijectively onto $V=\{\rho e^{i\varphi}:\rho>0,\ 0<\varphi<\pi/3\}$. On $V$, $P(\rho e^{i\varphi})=\rho^3e^{3i\varphi}$ with $3\varphi\in(0,\pi)$; since polar coordinates with angle in $(0,\pi)$ are unique and $\rho\mapsto\rho^3$ is a bijection of $(0,\infty)$, $P:V\to\HH$ is a bijection (the cube opens angles by the factor $3$, as $z^2$ doubles them, Lecture 12). So $F:\Omega\to\HH$ is a holomorphic bijection, i.e.\ a conformal map (Lecture 12).
+
+\emph{Boundary.} By (a), on the upper arc $T(z)=re^{i\pi/6}$, so $F(z)=i\,r^3e^{i\pi/2}=-r^3$; on the lower arc $T(z)=re^{-i\pi/6}$ and $F(z)=i\,r^3e^{-i\pi/2}=r^3$. The part with $\Re z<0$ is exactly $r<1$, and as $r$ runs over $(0,1)$, $\pm r^3$ runs over $(0,1)$ and $(-1,0)$; also $F(-1)=0$. So the boundary part in $\{\Re z<0\}$ (with the corner $-1$) goes onto $(-1,1)$. The part with $\Re z>0$ is $r>1$ and goes onto $(-\infty,-1)\cup(1,\infty)$. The points $\pm i(2-\sqrt3)$ (where $r=1$) go to $\mp1$.
+
+\emph{Onto the disk.} The Cayley map $C(\zeta)=\frac{\zeta-i}{\zeta+i}$ is a conformal map of $\HH$ onto $\D$ (Lecture 12), so $C\circ F$ is a conformal map of $\Omega$ onto $\D$. With $T=\frac{1+z}{1-z}$,
+\[ C(F(z))=\frac{iT^3-i}{iT^3+i}=\frac{T^3-1}{T^3+1}=\frac{(1+z)^3-(1-z)^3}{(1+z)^3+(1-z)^3}=\frac{6z+2z^3}{2+6z^2}=\frac{z(z^2+3)}{1+3z^2}=G(z), \]
+and $G(0)=0$. (As a check, $G(1)=1$, $G(-1)=-1$, $G(\pm i(2-\sqrt3))=C(\mp1)=\pm i$.)
+
+\textbf{(c)} On $\HH$ let $M(\zeta)=\frac{\zeta-1}{\zeta+1}$ and $v(\zeta)=\frac1\pi\Arg M(\zeta)$. As in (a), $\Im M(\zeta)=\frac{2\Im\zeta}{|\zeta+1|^2}>0$, so $M$ maps $\HH$ into $\HH$, where the principal logarithm is holomorphic; hence $\Arg M=\Im\Log M$ is the imaginary part of a holomorphic function and is harmonic (real and imaginary parts of a holomorphic function are harmonic, Lecture 2). Extend $\Arg$ to $\{\Im\xi\ge0\}\setminus\{0\}$ by the angle in $[0,\pi]$: it is continuous there, $0$ on $(0,\infty)$ and $\pi$ on $(-\infty,0)$. If $\zeta\to x\in\R\setminus\{\pm1\}$ within $\HH$, then $M(\zeta)\to\frac{x-1}{x+1}$, which is negative for $-1<x<1$ and positive for $|x|>1$. So $v\to1$ on $(-1,1)$ and $v\to0$ on $\R\setminus[-1,1]$. (Indeed $\pi v=\Arg(\zeta-1)-\Arg(\zeta+1)$ is the angle under which $[-1,1]$ is seen from $\zeta$.)
+
+Put
+\[ u(z)=v(F(z))=\frac1\pi\Arg\frac{iT(z)^3-1}{iT(z)^3+1},\qquad T(z)=\frac{1+z}{1-z}. \]
+$u$ is harmonic on $\Omega$ because $F:\Omega\to\HH$ is holomorphic and $v$ is harmonic on $\HH$ (harmonic composed with holomorphic, Lecture 12). $F$ is continuous on $\overline\Omega\setminus\{1\}$. If $z\to z_0\in\partial\Omega$ with $\Re z_0<0$, $z_0\ne-1,\pm i(2-\sqrt3)$, then $F(z)\to F(z_0)\in(-1,1)$ with $F(z)\in\HH$, so $u(z)\to1$ by (b). If $\Re z_0>0$, $z_0\ne1$, then $F(z_0)\in\R\setminus[-1,1]$ and $u(z)\to0$.
+
+\emph{Values.} $T(0)=1$, $F(0)=i$, $M(i)=\frac{i-1}{i+1}=i$, so $u(0)=\frac1\pi\cdot\frac\pi2=\frac12$. $T(1/3)=2$, $F(1/3)=8i$, and
+\[ M(8i)=\frac{8i-1}{8i+1}=\frac{(8i-1)(1-8i)}{65}=\frac{63+16i}{65},\qquad u(1/3)=\frac1\pi\arctan\frac{16}{63}=\frac2\pi\arctan\frac18\approx0.079. \]
+$\blacksquare$
+
+\emph{Sanity checks.} The data are symmetric under $z\mapsto-\bar z$ with $0$ and $1$ swapped, so $u$ should be $\frac12$ on the imaginary axis. Indeed, for $z=iy\in\Omega$, $|T(iy)|=1$, so $F(iy)=e^{i\theta}$ with $\theta\in(0,\pi)$, and $M(e^{i\theta})=i\tan(\theta/2)$ has argument $\pi/2$. And $1/3$ is close to the right half of the boundary, where the data are $0$, so $u(1/3)$ is small.
+
+\why Two circles through the same two points are hard to handle directly, but a Möbius map that sends those points to $0$ and $\infty$ turns both circles into lines through $0$; the lens becomes a sector whose angle equals the angle of the lens at its corners (here $\pi/3$, since the radii to the corner $1$ meet at $2\pi/3$). A power makes the angle $\pi$, and the Cayley map takes $\HH$ to $\D$. Because the data change at the top and bottom points, not at the corners, the problem is not solved by $\Arg T$ alone: one has to follow the boundary to $\HH$, where the jumps sit at $\pm1$ and the angle subtended by $[-1,1]$ does the job.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Quoting ``Möbius maps send circles to circles'' without saying which side of the line the disk goes to: test one interior point ($T(0)=1$).
+\item Wrong power: the exponent is $\pi/(\text{corner angle})=3$, not $2$; the corner angle of this lens is $\pi/3$, not the $2\pi/3$ between the radii.
+\item Forgetting the rotation: $T(z)^3$ maps $S$ onto the right half-plane, not onto $\HH$; multiply by $i$ before applying the Cayley map.
+\item Using $\frac1\pi\Arg F$: that is the solution for data $1$ on the upper arc and $0$ on the lower arc, not for the left/right split asked here.
+\item Calling $\Arg M$ harmonic without checking that $M$ maps $\HH$ into $\HH$, where $\Log$ is holomorphic.
+\end{itemize}
+
+\related Qual 2014-09 P1 (intersection of two disks onto $\D$), Qual 2013-01 P2 (lens onto $\HH$ and a Dirichlet problem), PM3 4(a) (half-disk to quadrant, square, Cayley), PF4 P4 (Cayley and $\Arg$ on the disk). Guide: the Cayley map, conformal maps and angles, harmonic composed with holomorphic (L12).

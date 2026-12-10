@@ -1,0 +1,53 @@
+% skill: Mean value of log|f| on arcs, moved off-centre by phi_a (two-constants bound) | closest: HW3 P10, PF4 P4, Qual 2023-01 P3, Qual 2026-05 P2
+\section*{Problem 5}
+\recog Bounds for $|f|$ on two arcs of the circle and a question about $f$ at an interior point. At the centre, $f(0)$ is the average of $f$ over the circle, and $\log|f(0)|$ is the average of $\log|f|$ when $f$ has no zeros: an average of $A$'s and $B$'s gives $\frac{A+B}2$, an average of $\log A$'s and $\log B$'s gives $\sqrt{AB}$. At a point $a\neq0$, move $a$ to the centre with the disk automorphism $\varphi_a$ and average again; the only new work is to measure how much of the circle $\varphi_a$ sends to the upper arc. Zeros inside are removed by dividing by $\varphi_{a_k}$'s, which have modulus $1$ on the circle.
+
+\plan (a) Cauchy's integral formula at $0$; then the mean value property for the harmonic function $\log|f|$. (b) $g=f\circ\varphi_a$ has no zeros and $g(0)=f(a)$; the sign of $\Im\varphi_a(e^{i\theta})$ tells which bound holds at $\varphi_a(e^{i\theta})$; the set where $\sin\theta\le\sin2\beta$ has length $\pi+4\beta$. (c) $g=f/(\varphi_{a_1}\cdots\varphi_{a_n})$ has no zeros, the same bounds on the circle, and $|g|\ge|f|$ inside.
+
+\sol Write $C_+=\{|z|=1,\ \Im z\ge0\}$ and $C_-=\{|z|=1,\ \Im z\le0\}$, so $|f|\le A$ on $C_+$ and $|f|\le B$ on $C_-$.
+
+\textbf{(a)} The closed unit disk lies in $D(0,R)$. By Cauchy's integral formula (Lecture 6) with $z=e^{i\theta}$, $dz=ie^{i\theta}d\theta$,
+\[ f(0)=\frac1{2\pi i}\oint_{|z|=1}\frac{f(z)}{z}\,dz=\frac1{2\pi}\int_0^{2\pi}f(e^{i\theta})\,d\theta . \]
+For $\theta\in[0,\pi]$, $e^{i\theta}\in C_+$, and for $\theta\in[\pi,2\pi]$, $e^{i\theta}\in C_-$. Hence
+\[ |f(0)|\le\frac1{2\pi}\Bigl(\int_0^{\pi}A\,d\theta+\int_\pi^{2\pi}B\,d\theta\Bigr)=\frac{A+B}2 . \]
+Now let $f$ have no zeros in $\{|z|\le1\}$. Then $f$ is holomorphic and zero-free near $|z|\le1$, so $\log|f|$ is harmonic near $|z|\le1$ (Lecture 9, Lemma 9.3.1). By the mean value property (Lecture 4),
+\[ \log|f(0)|=\frac1{2\pi}\int_0^{2\pi}\log|f(e^{i\theta})|\,d\theta\le\frac1{2\pi}\bigl(\pi\log A+\pi\log B\bigr)=\log\sqrt{AB}, \]
+because $\log$ is increasing. Exponentiating, $|f(0)|\le\sqrt{AB}$.
+
+\textbf{(b)} \emph{The formula} (given in the hint; a check). Let $z=e^{i\theta}$, so $z\bar z=1$. Multiply numerator and denominator of $\varphi_a(z)$ by $\overline{1+itz}=1-it\bar z$:
+\[ \varphi_a(z)=\frac{(it-z)(1-it\bar z)}{|1+itz|^2}=\frac{it+t^2\bar z-z+it\,z\bar z}{|1+itz|^2}=\frac{2it+t^2\bar z-z}{|1+itz|^2}. \]
+Since $\Im\bar z=-\sin\theta$ and $\Im z=\sin\theta$, we get $\Im\varphi_a(e^{i\theta})=\dfrac{2t-(1+t^2)\sin\theta}{|1+ite^{i\theta}|^2}$. (The denominator is positive: $|itz|=t<1$.)
+
+\emph{The function $g$.} $\varphi_a$ is holomorphic on $|z|<1/t$ (on $\C$ if $t=0$) and maps $\{|z|\le1\}$ into $\{|z|\le1\}\subset D(0,R)$ (Lecture 12, Lemma 12.13.2). The set $U=\{|z|<1/t:\ \varphi_a(z)\in D(0,R)\}$ is open (preimage of an open set under a continuous map) and contains the compact disk $\{|z|\le1\}$, so it contains a disk $D(0,r)$ with $r>1$ (Appendix C.5(a)). On $D(0,r)$, $g:=f\circ\varphi_a$ is holomorphic (a composition of holomorphic maps). For $|z|\le1$, $\varphi_a(z)$ lies in the closed unit disk, where $f\neq0$; so $g$ has no zeros on $\{|z|\le1\}$. Also $g(0)=f(\varphi_a(0))=f(it)$.
+
+\emph{Mean value.} As in (a), $\log|g|$ is harmonic near $|z|\le1$ (Lemma 9.3.1), and the mean value property (Lecture 4) gives
+\[ \log|f(it)|=\log|g(0)|=\frac1{2\pi}\int_0^{2\pi}\log\bigl|f(\varphi_a(e^{i\theta}))\bigr|\,d\theta . \tag{$*$} \]
+
+\emph{Which arc.} $|\varphi_a(e^{i\theta})|=1$. Since $\frac{2t}{1+t^2}=\frac{2\tan\beta}{1+\tan^2\beta}=\sin2\beta$, the formula gives
+\[ \Im\varphi_a(e^{i\theta})\ge0\iff\sin\theta\le\sin2\beta . \]
+Here $0\le2\beta<\pi/2$, so on $[0,2\pi)$ the set $F=\{\theta:\sin\theta>\sin2\beta\}$ is the interval $(2\beta,\pi-2\beta)$, of length $\pi-4\beta$, and its complement $E$ has length $2\pi-(\pi-4\beta)=\pi+4\beta$. For $\theta\in E$, $\varphi_a(e^{i\theta})\in C_+$, so $\log|g(e^{i\theta})|\le\log A$; for $\theta\in F$, $\varphi_a(e^{i\theta})\in C_-$, so $\log|g(e^{i\theta})|\le\log B$. Splitting $(*)$ over $E$ and $F$:
+\[ \log|f(it)|\le\frac{(\pi+4\beta)\log A+(\pi-4\beta)\log B}{2\pi}=p\log A+(1-p)\log B,\qquad p=\frac12+\frac{2\beta}\pi . \]
+Exponentiating, $|f(it)|\le A^pB^{1-p}$.
+
+\emph{The example.} $\tan\frac\pi{12}=\tan(\frac\pi3-\frac\pi4)=\frac{\sqrt3-1}{1+\sqrt3}=\frac{(\sqrt3-1)^2}{2}=2-\sqrt3$. So for $t=2-\sqrt3$, $\beta=\frac\pi{12}$, $p=\frac12+\frac16=\frac23$, and $|f(i(2-\sqrt3))|\le A^{2/3}B^{1/3}$.
+
+\textbf{(c)} \emph{Finitely many zeros.} $f\not\equiv0$ (it has no zeros on $|z|=1$) and $D(0,R)$ is connected, so the zeros of $f$ are isolated (Lecture 6, isolated zeros). Fix $R_1$ with $1<R_1<R$. Only finitely many zeros lie in the compact disk $\{|z|\le R_1\}$ (otherwise they would accumulate at a point of $D(0,R)$), and none lies on $|z|=1$. Let $a_1,\dots,a_n$ be those in $D(0,1)$, repeated by multiplicity. Choose $r$ with $1<r\le R_1$, smaller than the modulus of every zero with $|z|>1$ in $\{|z|\le R_1\}$ and smaller than every $1/|a_k|$ (for $a_k\neq0$). Then $f\neq0$ on $1\le|z|<r$.
+
+\emph{Dividing out.} Let $\Phi=\varphi_{a_1}\cdots\varphi_{a_n}$, holomorphic on $D(0,r)$. Each $\varphi_c(z)=\frac{c-z}{1-\bar cz}=(z-c)\cdot\frac{-1}{1-\bar cz}$ has exactly one zero, at $c$, and it is simple. So if $a$ is a zero of $f$ of order $m$ in $D(0,1)$, then $f(z)=(z-a)^mh(z)$ and $\Phi(z)=(z-a)^mk(z)$ with $h,k$ holomorphic near $a$, $h(a)\ne0$, $k(a)\ne0$ (Lecture 6). Thus $g:=f/\Phi$, defined off the $a_k$, extends holomorphically to $D(0,r)$ with $g(a)=h(a)/k(a)\ne0$ (removable singularities, Lecture 9). Away from the $a_k$, $g\ne0$ where $f\ne0$. So $g$ has no zeros on $\{|z|\le1\}$.
+
+\emph{Same bounds.} On $|z|=1$, $|\varphi_c(z)|=1$ for each $c$, so $|g|=|f|$ there: $|g|\le A$ on $C_+$ and $|g|\le B$ on $C_-$. Part (b), applied to $g$ on $D(0,r)$, gives $|g(it)|\le A^pB^{1-p}$. Since $|\varphi_{a_k}(it)|<1$ for each $k$,
+\[ |f(it)|=|\Phi(it)|\,|g(it)|\le|g(it)|\le A^pB^{1-p}. \qquad\blacksquare \]
+
+\why The mean value property turns pointwise information on the circle into information at the centre, and nothing more: it weighs each arc by its length. That gives the arithmetic mean $\frac{A+B}2$ for $f$ and the geometric mean $\sqrt{AB}$ for $\log|f|$, and $\sqrt{AB}\le\frac{A+B}2$, so the second bound is the stronger one. To use it at $a=it$ you must make $a$ the centre; $\varphi_a$ does this and keeps the circle on the circle, but it stretches arcs. Points near $i$ see more of the upper arc: the upper arc gets weight $p=\frac12+\frac2\pi\arctan t$, which tends to $1$ as $t\to1$. This $p$ is the value at $it$ of the harmonic function equal to $1$ on the upper half circle and $0$ on the lower one (PF4 P4 computes it at $i/2$: $1-\frac1\pi\arctan\frac34=\frac12+\frac2\pi\arctan\frac12$). The exponent cannot be improved (not needed here): $f=e^{h}$ with $\Re h$ equal to $\log A$ on the upper and $\log B$ on the lower arc gives equality, and functions holomorphic near the closed disk come arbitrarily close. In (c), dividing by $\varphi_c$ is free on the circle ($|\varphi_c|=1$) and only helps inside ($|\varphi_c|<1$); this is the same device as in Jensen's formula.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Taking $\log|f|$ when $f$ may vanish: $\log|f|$ is not harmonic (not even finite) at a zero. This is why (b) assumes no zeros and (c) needs the extra step.
+\item Averaging $\log|f|$ on the circle and forgetting that the mean value property needs harmonicity on a neighbourhood of the \emph{closed} disk.
+\item Assuming $\varphi_a$ maps the upper half circle to the upper half circle. It does not: it sends $1$ to $e^{i(\pi-2\beta)}$ and $-1$ to $e^{2i\beta}$; compute $\Im\varphi_a(e^{i\theta})$ instead.
+\item Getting the arc lengths backwards: the set where $\Im\varphi_a\ge0$ is the \emph{larger} one ($\pi+4\beta$), because $a$ is close to the upper arc.
+\item In (c), dividing by $(z-a_k)$ instead of $\varphi_{a_k}$: $|z-a_k|$ is not $1$ on the circle, so the bounds $A,B$ change.
+\item Using the product $f(z)f(-z)$ (as for the centre) at $it$: the arcs $C_\pm$ are not swapped by a rotation fixing $it$, so the trick only works at $0$.
+\end{itemize}
+
+\related HW3 P10 (arcs of length $\frac{2\pi}3$ and $\frac{4\pi}3$, at the centre); PF4 P4 (the harmonic function with these boundary values); Qual 2023-01 P3 and 2026-05 P2 (part (a)). Guide: mean value property (L4), $\log|f|$ harmonic and Jensen's formula (L9), automorphisms $\varphi_a$ (L12).

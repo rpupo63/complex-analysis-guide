@@ -1,0 +1,46 @@
+% skill: Eneström--Kakeya via (1-z)P; zeros of partial sums by uniform limits (Hurwitz) | closest: Qual 2018-01 P4, HW2 P1(b)(d), PF1 P2, PF3 P2
+\section*{Problem 2}
+\recog Two signals. ``Coefficients that increase (or decrease)'' is the Eneström--Kakeya trick: multiply by $1-z$, so that the coefficients become the positive \emph{differences} $a_k-a_{k-1}$, and one term $-a_nz^{n+1}$ is isolated. ``Partial sums of a power series whose limit has no zeros'' is Hurwitz's theorem: uniform convergence to a function that stays away from $0$ on a closed disk keeps the partial sums away from $0$ there. Here the limit is $\sum_{k\ge0}(k+1)z^k=1/(1-z)^2$, which has no zeros in $\D$, so the zeros of $p_n$ are pushed to the unit circle from both sides: (a) keeps them inside, (b) and (c) keep them out of every smaller disk.
+
+\plan (a) For $|z|>1$ the isolated term $a_nz^{n+1}$ is strictly larger than the rest; for $|z|=1$ equality in the triangle inequality forces $z=1$, and $P(1)>0$. (b) Tail estimate for the power series of $1/(1-z)^2$, then a lower bound for $|1/(1-z)^2|$ on the closed disk. (c) The closed form of $(1-z)^2p_n$ makes (b) quantitative with $r=1-\frac{2\ln n}{n}$.
+
+\sol \textbf{(a)} Put $b_0=a_0$ and $b_k=a_k-a_{k-1}$ for $1\le k\le n$. All $b_k>0$, and the sum telescopes: $b_0+b_1+\dots+b_n=a_n$. Multiplying out,
+\[ (1-z)P(z)=\sum_{k=0}^na_kz^k-\sum_{k=0}^na_kz^{k+1}=\sum_{k=0}^nb_kz^k-a_nz^{n+1}. \]
+Let $|z|\ge1$. By the triangle inequality and $|z|^k\le|z|^n$ for $k\le n$,
+\[ \Bigl|\sum_{k=0}^nb_kz^k\Bigr|\le\sum_{k=0}^nb_k|z|^k\le\sum_{k=0}^nb_k|z|^n=a_n|z|^n\le a_n|z|^{n+1}=|a_nz^{n+1}|. \tag{$*$} \]
+\emph{Case $|z|>1$.} The last inequality in $(*)$ is strict ($a_n>0$), so $\bigl|\sum b_kz^k\bigr|<|a_nz^{n+1}|$ and $(1-z)P(z)\ne0$.
+
+\emph{Case $|z|=1$.} Suppose $P(z)=0$. Then $(1-z)P(z)=0$, so $\bigl|\sum_{k=0}^nb_kz^k\bigr|=a_n=\sum_{k=0}^nb_k|z^k|$: equality in the triangle inequality for the nonzero numbers $b_0,b_1z,\dots,b_nz^n$. This forces all of them to be positive multiples of one of them, in particular of $b_0>0$. Since $n\ge1$, $b_1z>0$, so $z>0$, and with $|z|=1$ we get $z=1$. But $P(1)=a_0+\dots+a_n>0$. Contradiction.
+
+So $P$ has no zeros in $\{|z|\ge1\}$: all its zeros lie in $\D$.
+
+\textbf{(b)} \emph{Uniform convergence.} The geometric series $\sum_{k\ge0}z^k=\frac1{1-z}$ has radius of convergence $1$; a power series may be differentiated term by term inside its disk of convergence, with the same radius (power series, Appendix A.19). So
+\[ g(z):=\frac1{(1-z)^2}=\frac{d}{dz}\frac1{1-z}=\sum_{k\ge0}(k+1)z^k\qquad(|z|<1). \]
+Fix $0<r<1$. For $|z|\le r$,
+\[ |g(z)-p_n(z)|=\Bigl|\sum_{k>n}(k+1)z^k\Bigr|\le\sum_{k>n}(k+1)r^k=:\varepsilon_n(r). \]
+The series $\sum_k(k+1)r^k$ converges (absolute convergence inside the radius, or the ratio test: $\frac{(k+2)r^{k+1}}{(k+1)r^k}\to r<1$), so its tails $\varepsilon_n(r)\to0$. The bound does not depend on $z$, so $p_n\to g$ uniformly on $\{|z|\le r\}$ (this is the Weierstrass M-test).
+
+\emph{No zeros in the closed disk.} For $|z|\le r$, $|1-z|\le1+r$, so $|g(z)|\ge\mu:=\frac1{(1+r)^2}>0$. Choose $N$ with $\varepsilon_n(r)<\mu$ for $n\ge N$. Then for $n\ge N$ and $|z|\le r$,
+\[ |p_n(z)|\ge|g(z)|-|g(z)-p_n(z)|\ge\mu-\varepsilon_n(r)>0 . \]
+So $p_n$ has no zeros in $\{|z|\le r\}$. The coefficients of $p_n$ are $1<2<\dots<n+1$, so by (a) all zeros of $p_n$ lie in $\D$. Hence for $n\ge N$ all zeros of $p_n$ lie in $\{r<|z|<1\}$.
+
+(This is Hurwitz's theorem (Lecture 11, exercise after Rouché's theorem) for $p_n\to g$ on $\D$, made explicit. Equivalently: on $|z|=r$ we have $|g-p_n|<|g|$, so by Rouché's theorem (Lecture 11) $p_n$ has as many zeros in $D(0,r)$ as $g$, namely none.)
+
+\textbf{(c)} \emph{The identity.} $(1-z)p_n(z)=\sum_{k=0}^n(k+1)z^k-\sum_{k=1}^{n+1}kz^k=\sum_{k=0}^nz^k-(n+1)z^{n+1}$, and multiplying by $1-z$ once more,
+\[ (1-z)^2p_n(z)=(1-z^{n+1})-(n+1)z^{n+1}+(n+1)z^{n+2}=1-(n+2)z^{n+1}+(n+1)z^{n+2}. \]
+\emph{The estimate.} Let $n\ge3$ and $\delta=\frac{2\ln n}{n}$. The function $x\mapsto\frac{\ln x}{x}$ has maximum $\frac1e$ on $(0,\infty)$, so $0<\delta\le\frac2e<1$, and $r:=1-\delta\in(0,1)$. By $1-x\le e^{-x}$, $r\le e^{-\delta}$, so $r^n\le e^{-\delta n}=e^{-2\ln n}=n^{-2}$, and $r^{n+1}<r^n\le n^{-2}$. For $|z|\le r$,
+\[ \bigl|(n+2)z^{n+1}-(n+1)z^{n+2}\bigr|\le(n+2)r^{n+1}+(n+1)r^{n+2}\le(2n+3)r^{n+1}<\frac{2n+3}{n^2}\le1, \]
+the last step because $n^2-2n-3=(n-3)(n+1)\ge0$ for $n\ge3$. Hence $|(1-z)^2p_n(z)|\ge1-\bigl|(n+2)z^{n+1}-(n+1)z^{n+2}\bigr|>0$, so $p_n(z)\ne0$ for $|z|\le1-\frac{2\ln n}{n}$. Together with (a), every zero satisfies $1-\frac{2\ln n}{n}<|z|<1$. $\blacksquare$
+
+\why Multiplying by $1-z$ turns ``increasing coefficients'' into ``positive coefficients summing to $a_n$'', which the triangle inequality controls exactly; the only place it can be sharp is $z=1$, a fake zero introduced by the factor $1-z$. Part (b) is the Hurwitz mechanism: on a compact set where the limit has $|g|\ge\mu>0$, uniform convergence with error $<\mu$ leaves no room for a zero. Part (c) is the same argument with the error computed exactly, which turns ``for $n$ large'' into the explicit rate $1-|z|<\frac{2\ln n}n$.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item In (a), dividing by $1-z$ without care: $z=1$ is a zero of $(1-z)P$ but not of $P$, and on $|z|=1$ it is the only point where the estimate is not strict. You must say why equality in the triangle inequality forces $z=1$.
+\item In (a), forgetting the boundary case $|z|=1$ (the statement asks for the \emph{open} disk).
+\item In (b), proving pointwise convergence only: the bound must be uniform in $|z|\le r$, and the lower bound on $|g|$ must hold on the whole closed disk, not just at one point.
+\item Quoting ``Hurwitz'' without checking its hypotheses: the limit $1/(1-z)^2$ is zero-free on $\D$, but the convergence is only uniform on disks $|z|\le r<1$, so the conclusion is only about such disks.
+\item In (c), bounding $|(n+2)z^{n+1}-(n+1)z^{n+2}|$ by a difference instead of a sum.
+\end{itemize}
+
+\related Qual 2018-01 P4 (Eneström--Kakeya and zeros of $\sum z^k/(k+1)$ near the circle), Qual 2017-01 P4 and 2013-01 P1 (uniform convergence of function series), HW2 P1(b),(d) (Hurwitz; partial sums of $e^z$), PF1 P2, PF3 P2 (Rouché). Guide: Uniform limits (L10), Rouché (L11) and the Hurwitz exercises after it.

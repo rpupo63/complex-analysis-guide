@@ -1,0 +1,47 @@
+% skill: Schwarz reflection in a circle + Liouville; gluing by reflection | closest: HW3 P6, PF3 P4, Qual 2022-01 P3, Qual 2012-01 P3
+\section*{Problem 4}
+\recog A function on the half-plane, continuous up to $\R$, with \emph{prescribed modulus} $|f|=1$ on $\R$: the boundary values lie on a circle, so the Schwarz reflection principle in a circle (Lecture 15) applies, with the mirror formula $F(\bar z)=1/\overline{F(z)}$. Once the function is entire, ``determine $f$'' means Liouville (Lecture 12), and the control on the lower half-plane comes for free from the mirror formula. ``Two holomorphic pieces that agree on $\R$'' (gluing) is the uniqueness half of reflection: their difference vanishes on $\R$, and a function vanishing on a boundary segment is $0$ (Lecture 15).
+
+\plan (a) Reflection in the unit circle; the poles of the extension sit at the mirror images of the zeros of $f$, and there are none. (b) Divide out the zeros with the half-plane Blaschke product $B$ ($|B|=1$ on $\R$); apply (a) to $g=f/B$; show $g$ is bounded above and below on $\HH\cup\R$; the mirror formula makes $G$ bounded on $L$; Liouville. (c) Reflect $h-F$ back to $\HH$; it vanishes on $\R$, so it is $0$.
+
+\sol \textbf{(a)} Apply the reflection principle in a circle (Lecture 15) with $\Omega=\C$, $\Omega^+=\HH$, $I=\R$ and the circle $|w|=1$ (centre $a=0$, radius $r=1$): $f$ is holomorphic on $\HH$, continuous on $\HH\cup\R$, and $f(\R)\subseteq\{|w|=1\}$. Hence $f$ extends to $F$ on $\C$, holomorphic except for poles in $L$, with
+\[ F(\bar z)=\frac{1}{\overline{F(z)}}\qquad(z\in\HH), \]
+and the poles are exactly the points $\bar z$ with $z\in\HH$, $f(z)=0$. Since $f$ has no zeros in $\HH$, $F$ has no poles: $F$ is entire.
+
+\emph{The identity on all of $\C$.} For $z\in\HH$ the display gives $F(\bar z)\overline{F(z)}=1$. For $z\in L$ apply it to $\bar z\in\HH$: $F(z)\overline{F(\bar z)}=1$, and taking conjugates, $F(\bar z)\overline{F(z)}=1$. For $z=x\in\R$, $F(x)\overline{F(x)}=|f(x)|^2=1$.
+
+\emph{No zeros.} If $F(z_0)=0$ then $F(\bar z_0)\overline{F(z_0)}=0\ne1$. $\blacksquare$
+
+\textbf{(b)} \emph{Step 1: the product.} Let $B(z)=\prod_{k=1}^n\dfrac{z-a_k}{z-\bar a_k}$ ($B\equiv1$ if $n=0$). Each $\bar a_k\in L$, so $B$ is holomorphic on $\C\setminus\{\bar a_1,\dots,\bar a_n\}\supseteq\HH\cup\R$. For real $x$, $x-\bar a_k=\overline{x-a_k}$, so $|B(x)|=1$. Each factor tends to $1$ as $|z|\to\infty$, so $|B(z)|\to1$. The zeros of $B$ in $\HH\cup\R$ are $a_1,\dots,a_n$, with the same multiplicities as for $f$.
+
+\emph{Step 2: $g=f/B$.} Let $g=f/B$ on $(\HH\cup\R)\setminus\{a_k\}$. At a point $a=a_k$ where both $f$ and $B$ vanish to order $m$, the power series expansion (Lecture 6) gives $f(z)=(z-a)^mf_1(z)$ and $B(z)=(z-a)^mB_1(z)$ near $a$, with $f_1,B_1$ holomorphic and $f_1(a)\ne0\ne B_1(a)$. So $g=f_1/B_1$ near $a$: the singularity is removable (Lecture 9) and $g(a)\ne0$. Therefore $g$ is holomorphic on $\HH$, continuous on $\HH\cup\R$ (quotient of continuous functions, $B\ne0$ on $\R$), has no zeros in $\HH$, and $|g(x)|=|f(x)|/|B(x)|=1$ for real $x$. By (a), $g$ extends to an entire $G$ with no zeros and $G(\bar z)\overline{G(z)}=1$.
+
+\emph{Step 3: $G$ is bounded.} Since $|f(z)|\to1$ and $|B(z)|\to1$ as $|z|\to\infty$ in $\HH$, and $|g|=1$ on $\R$, there is $R>0$ with $\tfrac12\le|g(z)|\le2$ for $z\in\HH\cup\R$, $|z|\ge R$. The set $K=\{z:\Im z\ge0,\ |z|\le R\}$ is compact, and $g$ is continuous and zero-free on $K$ (no zeros in $\HH$, $|g|=1$ on $\R$). By the extreme value theorem $|g|$ has a positive minimum $m$ and a finite maximum $M$ on $K$. With $m'=\min(m,\tfrac12)>0$ and $M'=\max(M,2)$,
+\[ m'\le|G(z)|\le M'\qquad(z\in\HH\cup\R). \]
+For $z\in L$, $\bar z\in\HH$, and the identity from (a) gives $|G(z)|=1/|G(\bar z)|\le1/m'$. So $|G|\le\max(M',1/m')$ on $\C$.
+
+\emph{Step 4: Liouville.} $G$ is a bounded entire function, hence constant by Liouville's theorem (Lecture 12): $G\equiv c$, and $|c|=|g(0)|=1$. Thus $f=cB$ on $(\HH\cup\R)\setminus\{a_k\}$, and also at the $a_k$, where both sides are $0$:
+\[ f(z)=c\prod_{k=1}^n\frac{z-a_k}{z-\bar a_k},\qquad|c|=1. \]
+
+\emph{The example.} $n=1$, $a_1=2i$: $f(z)=c\,\dfrac{z-2i}{z+2i}$, and $f(0)=c\cdot\dfrac{-2i}{2i}=-c=1$, so $c=-1$ and
+\[ f(z)=\frac{2i-z}{2i+z},\qquad f(i)=\frac{i}{3i}=\frac13. \]
+It does satisfy the hypotheses: $|2i-x|=|2i+x|$ for real $x$, and $f(z)\to-1$ as $|z|\to\infty$. $\blacksquare$
+
+\textbf{(c)} Let $F$ be the entire extension of $f$ from (a). For $z\in\HH\cup\R$ put
+\[ k(z)=\overline{h(\bar z)-F(\bar z)}. \]
+$h-F$ is holomorphic on $L$, and $\bar z\in L$ for $z\in\HH$; the difference quotients of $k$ at $z$ are the conjugates of those of $h-F$ at $\bar z$ (as in step~1 of the proof of the Schwarz reflection principle, Lecture 15), so $k$ is holomorphic on $\HH$. $k$ is continuous on $\HH\cup\R$ because $h$ and $F$ are continuous on $L\cup\R$. For real $x$, $k(x)=\overline{h(x)-f(x)}=0$. A function holomorphic on $\HH$, continuous on $\HH\cup\R$ and $0$ on $\R$ is identically $0$ (consequences of reflection, Lecture 15: reflect it to the plane and use the identity theorem). So $k\equiv0$, i.e.\ $h=F$ on $L$, and by (a)
+\[ h(z)=F(z)=\frac{1}{\overline{F(\bar z)}}=\frac{1}{\overline{f(\bar z)}}\qquad(z\in L). \]
+Hence the glued function equals $F$ on $\HH\cup\R$ and on $L$, i.e.\ on all of $\C$, and $F$ is entire. $\blacksquare$
+
+\why The reflection principle is the only tool in the course that produces holomorphy \emph{across} a curve; everything else (Liouville, identity theorem) needs a function already holomorphic on an open set. In (b) the extension is used twice: it makes $G$ entire, and the mirror formula $|G(z)|=1/|G(\bar z)|$ turns the lower bound of $|g|$ on $\HH$ into an upper bound of $|G|$ on $L$. That is why the lower bound (no zeros, $|g|\to1$) matters, and it is why the zeros must be divided out first: a zero of $f$ at $a$ becomes a pole of $F$ at $\bar a$. The hypothesis at $\infty$ cannot be dropped: $f(z)=e^{iz}$ has $|f|=1$ on $\R$, no zeros, $|f|\le1$ on $\HH$, but $|f(iy)|=e^{-y}\to0$, and it is not constant. In (c) the general gluing statement (Qual 2012-01 P3) needs Morera's theorem; here the boundary values are those of a function we already know is entire, so the difference vanishes on $\R$ and reflection gives uniqueness.
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Writing the extension as $\overline{f(\bar z)}$: that is the formula for $f$ \emph{real} on $\R$. For $|f|=1$ on $\R$ the mirror image in the unit circle is $1/\overline{f(\bar z)}$.
+\item Forgetting the poles: if $f(a)=0$ then the extension has a pole at $\bar a$; (a) needs ``no zeros'' to get an entire function.
+\item Bounding $G$ only on $\HH$. Liouville needs a bound on all of $\C$; on $L$ it comes from $|G(z)|=1/|g(\bar z)|$, so you need a \emph{lower} bound for $|g|$ on $\HH\cup\R$, including near $\R$ and near $\infty$.
+\item Claiming $|f|\le1$ on $\HH$ ``by the maximum principle'': $\HH$ is unbounded, and $e^{-iz}$ ($|{\cdot}|=e^{y}$) shows this fails without control at $\infty$.
+\item In (c), using the identity theorem on $L$ directly: the zeros of $h-F$ lie on $\R$, the boundary of $L$, not inside it. One has to reflect first.
+\end{itemize}
+
+\related HW3 P6 and PF3 P4 (the disk version: $|f|=1$ on $|z|=1$ gives a Blaschke product, there by the maximum principle), Qual 2022-01 P3 (functions real on $\R$; harmonic functions vanishing on $\R$), Qual 2012-01 P3 (gluing across a curve). Guide: Lecture 15 (reflection principle, reflection in a circle, consequences of reflection), Lecture 12 (Liouville).

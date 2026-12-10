@@ -1,0 +1,11 @@
+pf7-p1: OK
+- Solved cold (scratch chk-pf7-p1/num.py). (a): residue theorem on |z|=R plus ML on f-L/z gives |S-L| <= max_{|z|=R}|zf-L| -> 0. The hypothesis (finitely many poles, zf(z)->L as |z|->inf, a uniform limit) is enough for the ML step; f is continuous on |z|=R once R > max|z_j|. Numerical test on (z^2+1)/((z-1)(z+2)(z-i/2)): sum of residues = 1 = L.
+- (b)(i): mpmath.quad on |z|=2 gives -2*pi*i/59051 (agrees to 30 digits). Roots of z^10=-2 have modulus 2^(1/10) < 2; 3 is outside.
+- (b)(ii): mpmath.quad for n=1..6, k=0..19 (this includes k >= n and n=1): 0 errors against "2*pi*i if k = n-1 mod n, else 0".
+- (c): mpmath.quadosc gives 0.33955304025026961375..., which equals pi/8*(1-e^-2) to 30 digits. Residue at 2i is -e^-2/8; the small arc gives -pi*i/4; the big arc is at most pi/(R^2-4).
+- Points 6+8+6 = 20. The hints are correct and enough.
+- Written solution: every step is correct and the answers agree with mine. Lecture tags are right (residue theorem, simple-pole formula and Cauchy's theorem are L6; other contours is L8 = prop 8.1.1; ML is A.25). The skill/closest comment line is present.
+- Guide .md: the statement has the same meaning (the .md leaves out the phrase "with as little work as possible", which does not change the math). Every @label exists in items.json (the new exercise label is not built yet, and it is unique in exercises/). apx:A25 exists. placement h16 = L08 §16 exercises, which supplies the last tool used (other contours, L8). order 57 does not collide. No **, and no raw < or > in math.
+- Compile (statement + solution): no errors. Largest overfull hbox is 9.15pt (< 10pt).
+- Length: longer than PF1 P1 (one half-disk integral). Estimate: (a) 5 min, (b)(i) 3, (b)(ii) 5, (c) 10-12 (the hint gives the indentation fact). This is near the top of 24 minutes but a well-prepared student can do it. I made no change.
+- Fixes: none.

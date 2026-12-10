@@ -1,0 +1,22 @@
+---
+label: ex:pf5-zeros-in-a-quadrant
+source: Practice final 5, Problem 2
+title: zeros in a quadrant and their sum
+placement: g3
+order: 55
+---
+Let $p(z)=z^4+z^3+2z+3$; zeros are counted with multiplicity. (a) Show that $p$ has exactly one zero in the open first quadrant. (b) Show that $p$ has no zeros on the imaginary axis and none in $\{|z|\ge2\}$, and exactly four in $\{|z|\lt2\}$; deduce how many lie in $\{\operatorname{Re}z\gt0\}$ and in $\{\operatorname{Re}z\lt0\}$. (c) Compute $I=\frac1{2\pi i}\oint_{|z|=2}\frac{zp'(z)}{p(z)}\,dz$, and show that the two zeros $w_1,w_2$ in the left half-plane satisfy $w_1+w_2\in\mathbb R$ and $w_1+w_2\lt-1$.
+<details class="sol"><summary>Hint</summary>
+(a) The argument principle also holds for the boundary $\Gamma_R$ of the quarter-disk $\{|z|\lt R,\ 0\lt\arg z\lt\pi/2\}$: if $p\ne0$ on $\Gamma_R$, the number of zeros inside is $\frac1{2\pi}$ times the change of a continuous argument of $p$ once around $\Gamma_R$ counterclockwise (see [winding numbers](apx:E17)). On the arc write $p=z^4(1+\varepsilon)$ with $|\varepsilon|\lt1$ for $R\ge2$; on the imaginary axis look at $\operatorname{Re}p(iy)$. (c) $zp'/p=4-\frac{z^3+6z+12}{p}$; compare the fraction with $\frac1z$ on a large circle.
+</details>
+<details class="sol"><summary>Solution</summary>
+<p><b>How to recognise it.</b> A quadrant count cannot come from Rouché on a circle: track $\arg p$ along the boundary of a quarter-disk. A contour integral of $zf'/f$ adds up the zeros inside.</p>
+<p><b>Setup.</b> For $z\ne0$, $p=z^4(1+\varepsilon)$ with $\varepsilon=(z^3+2z+3)/z^4$. On $|z|=R\ge2$, $|\varepsilon|\le(R^3+2R+3)/R^4\lt1$, since $g(R)=R^4-R^3-2R-3$ has $g(2)=1$ and $g'\gt0$ for $R\ge2$. So $1+\varepsilon$ lies in the right half-plane, where $\operatorname{Arg}$ and the [principal logarithm](apx:C8) are continuous, and $p\ne0$ for $|z|\ge2$.</p>
+<p><b>(a)</b> Let $R\ge2$. On $[0,R]$, $p\ge3$: the argument stays $0$. On the arc $z=Re^{i\theta}$, $0\le\theta\le\frac\pi2$, $\arg z^4=4\theta$ gains $2\pi$, and $\operatorname{Arg}(1+\varepsilon)$ goes from $0$ (as $p(R)\gt0$) to $\varphi:=\operatorname{Arg}p(iR)$ (as $(iR)^4=R^4\gt0$): change $2\pi+\varphi$. On the imaginary axis $p(iy)=(y^4+3)+i(2y-y^3)$ has real part $\ge3$, so the argument is $\operatorname{Arg}p(iy)$, going from $\varphi$ to $\operatorname{Arg}3=0$: change $-\varphi$. The total is $2\pi$, and $p\ne0$ on $\Gamma_R$. By the argument principle for $\Gamma_R$ (the hint; compare @thm:argument-principle and [E.17](apx:E17)) there is exactly one zero in the quarter-disk, for every $R\ge2$, hence exactly one (simple) zero $\alpha$ in the open first quadrant.</p>
+<p><b>(b)</b> $\operatorname{Re}p(iy)\ge3$ and the setup give the first two claims. Near $|z|=2$, $\frac{p'}{p}=\frac4z+\frac{d}{dz}\operatorname{Log}(1+\varepsilon)$; the second term has a primitive, so @thm:argument-principle gives $\frac1{2\pi i}\oint_{|z|=2}\frac{p'}p\,dz=4$ zeros in $|z|\lt2$. Since $p(\bar z)=\overline{p(z)}$, conjugation maps the first-quadrant zero to a fourth-quadrant one, so there is exactly one there; $p\ge3$ on $(0,\infty)$. So $2$ zeros lie in $\{\operatorname{Re}z\gt0\}$ and $4-2=2$ in $\{\operatorname{Re}z\lt0\}$.</p>
+<p><b>(c)</b> At a zero $a$ of order $m$ (@def:zero-of-order-m), $p=(z-a)^mh$ with $h(a)\ne0$, so $\frac{zp'}p=\frac{ma}{z-a}+\bigl(m+\frac{zh'}h\bigr)$: residue $ma$ (@def:residue). All zeros lie in $|z|\lt2$, so by @thm:residue-theorem, for every $R\ge2$, $\frac1{2\pi i}\oint_{|z|=R}\frac{zp'}p\,dz=\sum m_aa=I$. Now
+\[ \frac{zp'}{p}=4-\frac1z-r(z),\qquad r(z)=\frac{-z^3+6z^2+10z-3}{z\,p(z)}, \]
+and on $|z|=R$, $|p|\ge R^4-R^3-2R-3$, so by the [ML-estimate](apx:A25) $\bigl|\oint r\,dz\bigr|\le2\pi\frac{R^3+6R^2+10R+3}{R^4-R^3-2R-3}\to0$. Hence $I=\frac1{2\pi i}(0-2\pi i)=-1$. The zeros are $\alpha,\bar\alpha,w_1,w_2$; conjugation maps $\{w_1,w_2\}$ to itself, so $w_1+w_2$ is real, and $w_1+w_2=-1-2\operatorname{Re}\alpha\lt-1$. (Numerically $w_{1,2}\approx-1.214\pm0.437i$.)</p>
+<p><b>Common mistakes.</b> Saying the arc contributes exactly $2\pi$ without tracking $\operatorname{Arg}(1+\varepsilon)$: here its change $\varphi$ is cancelled on the imaginary axis. Not checking $p\ne0$ on the imaginary axis. Using the fourth quadrant without noting the coefficients are real. Taking the residue of $zp'/p$ to be $m$ instead of $ma$.</p>
+<p><b>Same skill.</b> @ex:a-formula-for-the-inverse; @ex:pf3-rouche-on-an-annulus; Qual 2012-09 P1, Qual 2011-09 P5.</p>
+</details>

@@ -1,0 +1,11 @@
+pf6-p4: OK
+- Solved cold (scratch chk-pf6-p4/my-solution.txt): u = (2/pi)Arg(cosh z - 1) - (1/pi)Arg(cosh z + 1); same as the written solution.
+- Point values exact: cosh(x+i pi/2) = i sinh x; sinh(ln3/2) = 1/sqrt3 gives Args 5pi/6, pi/6, u = 5/3 - 1/6 = 3/2; sinh(ln(2+sqrt3)) = sqrt3 gives Args 2pi/3, pi/3, u = 4/3 - 1/3 = 1. mpmath: 1.5 and 1.0.
+- mpmath: boundary limits 0 / 2 / 1 at sample edge points; numeric Laplacian 0; far field u(30+iy) = y/pi to 1e-13; real arctan form equals u to 1e-31; inverse via root |zeta|>1 recovers z; sup|u| < 2 (sol's bound 3 is valid, crude); midline decreases 2 -> 1/2.
+- (b) asks for a BOUNDED u, so (c)'s second solution u + sinh x sin y (unbounded) is consistent; uniqueness under boundedness is assumed in rem:correction-capacitor-uniqueness (L15), as the solution says.
+- Points 6+9+5 = 20. Hint (a) is correct and enough; hint (b) correct.
+- Lecture citations checked against items.json: L2 (prop:if-satisfy-the-cauchy-riemann), L12 (harmonic composed with holomorphic, inverse, conformal map, strip example), L15 (half-strip sin, capacitor remark), L4 (maximum principle, bounded regions). All @labels exist; apx:C8 exists; placement n11 = L12 strip example (last tool used in (a)); label unique; order 56 unique in n11; no Markdown, \lt/\gt used.
+- md statement matches tex in meaning.
+- Skill/closest comment line present.
+- Compiled statement + solution alone: no errors, no overfull hbox.
+- Length: longer than the PF1 problems (bijectivity in (a) is the main work), but the hint makes (a) routine; about 24 minutes for a well-prepared student. No change.

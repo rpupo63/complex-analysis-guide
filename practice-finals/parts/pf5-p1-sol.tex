@@ -1,0 +1,50 @@
+% skill: Keyhole contour with a branch of z^a, double pole | closest: PF2 P1, PF3 P1, HW3 P1, Qual 2009-01 P1(b), Qual 2009-09 P1, Qual 2013-01 P3
+\section*{Problem 1}
+\recog A real integral over $(0,\infty)$ with a non-integer power $x^a$ and a rational factor. A half-disk does not work: $x^a$ is not even defined on $(-\infty,0)$. The signal is ``put the branch cut of $z^a$ along $[0,\infty)$ and go around it with a keyhole''. On the two edges of the cut $z^a$ differs by the factor $e^{2\pi ia}$, so the two edge integrals do not cancel: they give $(1-e^{2\pi ia})I(a)$. The pole $z=-1$ of $1/(1+z)^2$ is a \emph{double} pole, so the residue needs the derivative of $z^a$.
+
+\plan (a) Compare with $x^a$ near $0$ and with $x^{a-2}$ near $\infty$. (b) Residue of $f$ at $-1$; bound the two circles; let $r\to0$, $R\to\infty$; solve for $I(a)$. (c) Substitute $x=t^2$ and put $b=2a+1$.
+
+\sol \textbf{(a)} The integrand is positive and continuous on $(0,\infty)$. On $(0,1]$, $0<\frac{x^a}{(1+x)^2}\le x^a$, and $\int_0^1x^a\,dx=\frac1{a+1}<\infty$ because $a>-1$. On $[1,\infty)$, $(1+x)^2\ge x^2$, so $0<\frac{x^a}{(1+x)^2}\le x^{a-2}$, and $\int_1^\infty x^{a-2}\,dx=\frac1{1-a}<\infty$ because $a<1$. By comparison, $I(a)$ converges, and absolutely since the integrand is positive. (For $a\ge1$ the integrand is $\ge\frac14x^{a-2}$ on $[1,\infty)$, and for $a\le-1$ it is $\ge\frac14x^a$ on $(0,1]$, so the range $-1<a<1$ is exactly the range of convergence.)
+
+\textbf{(b)} Let $f(z)=z^a/(1+z)^2$ with the branch of the hint, holomorphic on $\C\setminus[0,\infty)$ except at $z=-1$. Write $\Gamma$ for the keyhole contour with $0<r<1<R$, $C_R$ and $C_r$ for its two circles. The only singularity of $f$ inside is $z=-1$.
+
+\emph{Residue.} $z^a$ is holomorphic and nonzero near $-1$, so $f=g/(z+1)^2$ with $g(z)=z^a$ and $g(-1)\ne0$: a pole of order $2$ (Lecture 6). Hence
+\[ \Res_{z=-1}f=g'(-1)=a\,\frac{(-1)^a}{-1}. \]
+Here $-1=e^{i\pi}$ has $\theta=\pi$, so $(-1)^a=e^{i\pi a}$ (equivalently $e^{i\pi a}\cdot1^a$ from the definition), and $\Res_{z=-1}f=-a\,e^{i\pi a}$.
+
+\emph{Residue theorem.} By the residue theorem (Lecture 6), with the edge values from the hint,
+\[ \int_r^R\frac{x^a\,dx}{(1+x)^2}+\int_{C_R}f\,dz-e^{2\pi ia}\int_r^R\frac{x^a\,dx}{(1+x)^2}-\int_{C_r}f\,dz=2\pi i\,(-a\,e^{i\pi a}), \]
+where $C_R$ and $C_r$ are both taken counterclockwise (the minus sign accounts for the clockwise small circle, and the lower edge runs from $R$ to $r$).
+
+\emph{Big circle.} For $|z|=R>1$: $|z^a|=R^a$ and $|1+z|\ge R-1$ (reverse triangle inequality). By the $ML$-estimate
+\[ \Bigl|\int_{C_R}f\Bigr|\le2\pi R\cdot\frac{R^a}{(R-1)^2}=\frac{2\pi R^{a+1}}{(R-1)^2}\xrightarrow[R\to\infty]{}0,\quad\text{since }a+1<2. \]
+
+\emph{Small circle.} For $|z|=r<1$: $|z^a|=r^a$ and $|1+z|\ge1-r$. So
+\[ \Bigl|\int_{C_r}f\Bigr|\le2\pi r\cdot\frac{r^a}{(1-r)^2}=\frac{2\pi r^{a+1}}{(1-r)^2}\xrightarrow[r\to0]{}0,\quad\text{since }a+1>0. \]
+
+\emph{Conclusion.} By (a) the edge integrals tend to $I(a)$. Letting $r\to0$ and $R\to\infty$,
+\[ (1-e^{2\pi ia})\,I(a)=-2\pi i\,a\,e^{i\pi a}. \]
+For $a\ne0$, $-1<a<1$, we have $e^{2\pi ia}\ne1$, so we may divide. Multiplying numerator and denominator by $e^{-i\pi a}$,
+\[ I(a)=\frac{-2\pi i\,a}{e^{-i\pi a}-e^{i\pi a}}=\frac{-2\pi i\,a}{-2i\sin(\pi a)}=\frac{\pi a}{\sin(\pi a)}.\qquad\blacksquare \]
+(Check: as $a\to0$ the right side tends to $1=\int_0^\infty(1+x)^{-2}dx=I(0)$.)
+
+\textbf{(c)} Let $-1<b<3$, $b\ne1$, and put $a=\frac{b-1}2\in(-1,1)$, $a\ne0$. The map $t\mapsto x=t^2$ is a $C^1$ increasing bijection of $(0,\infty)$ onto itself with $dx=2t\,dt$, and the integrands are positive, so
+\[ I(a)=\int_0^\infty\frac{t^{2a}\cdot2t}{(1+t^2)^2}\,dt=2\int_0^\infty\frac{t^{b}}{(1+t^2)^2}\,dt. \]
+By (b), and $\sin\bigl(\frac{\pi b}2-\frac\pi2\bigr)=-\cos\frac{\pi b}2$,
+\[ \int_0^\infty\frac{t^{b}}{(1+t^2)^2}\,dt=\frac12\cdot\frac{\pi(b-1)/2}{\sin(\pi(b-1)/2)}=\frac{\pi(b-1)}{-4\cos(\pi b/2)}=\frac{\pi(1-b)}{4\cos(\pi b/2)}. \]
+For $b=\frac12$: $\cos\frac\pi4=\frac{\sqrt2}2$, so
+\[ \int_0^\infty\frac{\sqrt t}{(1+t^2)^2}\,dt=\frac{\pi/2}{4\cdot\sqrt2/2}=\frac{\pi}{4\sqrt2}=\frac{\pi\sqrt2}{8}.\qquad\blacksquare \]
+(Check: $b=0$ gives $\pi/4=\int_0^\infty(1+t^2)^{-2}dt$, and $b=2$ gives $\pi/4$ as well.)
+
+\why A keyhole works because $z^a$ is \emph{not} single-valued: going once around $0$ multiplies it by $e^{2\pi ia}$. That is what keeps the two edge integrals from cancelling, and it is why the answer has a $\sin(\pi a)$ in the denominator. The two circles are the price of the cut, and each uses one end of the convergence range: $a<1$ for the big circle, $a>-1$ for the small one. So (a) is not a formality: the same two inequalities reappear in (b). The derivative of the branch is $a z^a/z$ \emph{with the same branch}, so at $-1$ you must use $(-1)^a=e^{i\pi a}$, not $e^{-i\pi a}$ (that would be the principal value).
+
+\pitfalls
+\begin{itemize}[nosep]
+\item Evaluating $(-1)^a$ with the principal argument ($\Arg(-1)=\pi$ happens to agree here, but for the residue of $z^a/(1+z^2)$ at $-i$ the principal value $e^{-i\pi a/2}$ is wrong; the branch of the contour gives $e^{3\pi ia/2}$).
+\item Treating $-1$ as a simple pole and writing $\Res=(-1)^a$.
+\item Forgetting the factor $e^{2\pi ia}$ on the lower edge, which gives $0=2\pi i\Res$, or getting its sign wrong (the lower edge runs from $R$ to $r$).
+\item Not bounding the small circle, or bounding it without using $a>-1$.
+\item In (c), forgetting the factor $2t$ from $dx=2t\,dt$.
+\end{itemize}
+
+\related PF2 P1 (same $\sin(\pi a)$, by a rectangle; in fact for $0<a<1$ an integration by parts gives $I(a)=a\int_0^\infty\frac{x^{a-1}}{1+x}dx$ and $x=e^s$ turns this into PF2 P1), PF3 P1 (double pole), HW3 P1 (sector). Quals 2009-01 P1(b) ($x^a/(x^2+b^2)$), 2009-09 P1 ($\log^2x$ on a half-annulus), 2013-01 P3 (a ``dogbone'' around $[0,1]$). Guide: residue theorem (L6), Lecture 8 (integrals by closing the contour), Appendix C.8 (principal logarithm and powers).
