@@ -1,0 +1,7 @@
+pf4-p4: FIXED
+- Solved cold from the statement: u = 1 - Arg/pi is Im of Log (harmonic), limits 1 (x>0) and 0 (x<0); G is a Cayley map D -> H with Im G = (1-|w|^2)/|1+w|^2, inverse (i-z)/(i+z), G(e^{i theta}) = tan(theta/2); U = u o G, U(0) = 1/2, U(i/2) = 1 - arctan(3/4)/pi ~ 0.79517. Same as the written solutions.
+- Numerics (python3, scratch chk14-pf4-p4/num.py): G(D) in H and inverse at 1000 random points; boundary formula at 30 angles; finite-difference Laplacian of U ~ 0; radial limits 1 / 0 on the two arcs; U(0), U(i/2), U(0.3-0.4i) agree with the Poisson integral of the boundary data (mpmath.quad) to 1e-15.
+- Problem: claims true, hypotheses sufficient, hint enough, points 6+7+7 = 20, length fits about 24 minutes. Pitfall about i(1+w)/(1-w) (gives 1-U) checked: it sends e^{i theta} to -cot(theta/2).
+- .md: labels thm:harmonic-composed-with-holomorphic, prop:if-satisfy-the-cauchy-riemann, thm:mean-value-property, cor:transporting-harmonic-functions exist; apx:C8 exists; placement n3 (L12 section with harmonic-composed-with-holomorphic) exists; label unique; HTML, \lt/\gt used; statement matches. No change.
+- Fix in practice-final-4-solutions.tex, Problem 4(a): "(Cauchy--Riemann, Lecture 12)" -> "(Cauchy--Riemann, Lecture 2)", because prop:if-satisfy-the-cauchy-riemann is 2.8.1 (content/L02) in items.json.
+- Compiled the \prob{4} block and the Problem 4 solution block alone with pdflatex: no errors, no overfull boxes.

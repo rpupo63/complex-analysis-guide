@@ -17,7 +17,7 @@ Let $0\lt a\lt1$. Show that
 \[ \operatorname{Res}_{z=\pi i}f=\frac{e^{a\pi i}}{(e^z)'|_{z=\pi i}}=\frac{e^{\pi ia}}{e^{\pi i}}=-e^{\pi ia}. \]
 <em>Top side.</em> $f(x+2\pi i)=e^{2\pi ia}f(x)$, and the top is traversed from right to left, so it contributes $-e^{2\pi ia}\int_{-R}^Rf(x)\,dx$.<br>
 <em>Vertical sides.</em> At $z=R+iy$: $|e^{az}|=e^{aR}$ and $|1+e^z|\ge e^R-1$, so $|f|\le\frac{e^{aR}}{e^R-1}\to0$ (as $a\lt1$). At $z=-R+iy$: $|e^{az}|=e^{-aR}$ and $|1+e^z|\ge1-e^{-R}$, so $|f|\le\frac{e^{-aR}}{1-e^{-R}}\to0$ (as $a\gt0$). Each side has length $2\pi$, so both integrals tend to $0$ by the [ML-estimate](apx:A25).<br>
-<em>Conclusion.</em> By @thm:residue-theorem, letting $R\to\infty$,
+<em>Conclusion.</em> By @thm:residue-theorem on the rectangle (@prop:other-contours), letting $R\to\infty$,
 \[ (1-e^{2\pi ia})I=-2\pi ie^{\pi ia},\qquad I=\frac{-2\pi i}{e^{-\pi ia}-e^{\pi ia}}=\frac{-2\pi i}{-2i\sin\pi a}=\frac{\pi}{\sin\pi a}. \]</p>
 <p><b>Common mistakes.</b> Forgetting the minus sign for the top side. Bounding the vertical sides without using both $a\lt1$ (right side) and $a\gt0$ (left side). Picking up the pole at $3\pi i$, which is outside.</p>
 <p><b>Same skill.</b> @ex:pf4-fresnel-integrals (a second edge that is known); @sec:h3 (shifting the line for the Gaussian).</p>

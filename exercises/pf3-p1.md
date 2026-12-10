@@ -12,9 +12,9 @@ Integrate $e^{2iz}/(1+z^2)^2$ over the boundary of the half-disk $\{|z|\lt R,\ \
 </details>
 <details class="sol"><summary>Solution</summary>
 <p><b>How to recognise it.</b> A trigonometric function over a polynomial whose degree is at least $2$ more: close the segment $[-R,R]$ with a large semicircle and use the residue theorem. Replace $\cos 2x$ by $e^{2iz}$, which is small in the upper half-plane; $\cos 2z$ is not.</p>
-<p><b>Solution.</b> Let $f(z)=e^{2iz}/\bigl((z-i)^2(z+i)^2\bigr)$, with poles of order $2$ at $\pm i$ (@def:pole-of-order-m). For $R\gt1$ let $\Gamma_R$ be $[-R,R]$ followed by the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. Only $i$ lies inside, so by @thm:residue-theorem
+<p><b>Solution.</b> Let $f(z)=e^{2iz}/\bigl((z-i)^2(z+i)^2\bigr)$, with poles of order $2$ at $\pm i$ (@def:pole-of-order-m). For $R\gt1$ let $\Gamma_R$ be $[-R,R]$ followed by the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. Only $i$ lies inside, so by @thm:residue-theorem in its half-disk form @prop:other-contours,
 \[ \int_{-R}^{R}f(x)\,dx+\int_{C_R}f=2\pi i\operatorname{Res}_{z=i}f. \]
-<em>Residue.</em> At a pole of order $2$, $\operatorname{Res}_{z=i}f=\frac{d}{dz}\bigl[(z-i)^2f(z)\bigr]_{z=i}$, and
+<em>Residue.</em> At a pole of order $2$, $\operatorname{Res}_{z=i}f=\frac{d}{dz}\bigl[(z-i)^2f(z)\bigr]_{z=i}$ (@def:residue with $m=2$), and
 \[ \frac{d}{dz}\Bigl[\frac{e^{2iz}}{(z+i)^2}\Bigr]=e^{2iz}\Bigl(\frac{2i}{(z+i)^2}-\frac{2}{(z+i)^3}\Bigr). \]
 At $z=i$, with $(2i)^2=-4$ and $(2i)^3=-8i$:
 \[ \operatorname{Res}_{z=i}f=e^{-2}\Bigl(-\frac i2+\frac1{4i}\Bigr)=-\frac{3i}{4e^2},\qquad 2\pi i\operatorname{Res}_{z=i}f=\frac{3\pi}{2e^2}. \]

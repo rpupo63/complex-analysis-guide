@@ -1,0 +1,6 @@
+pf1-p4: FIXED
+- Solved cold (scratch chk14-pf1-p4/sol.md): q(w)=w^n p(1/w) is a polynomial since deg p ≤ n; |q| ≤ 1 on |w|=1; maximum modulus gives |q| ≤ 1 on |w| ≤ 1; w=1/z gives |p(z)| ≤ |z|^n. Same as the guide solution.
+- Numerics (num.py): 3000 random polynomials with deg ≤ n ≤ 7, normalised to max 1 on the circle, 500 random points with |z| ≥ 1 each: max |p(z)|/|z|^n = 1.0000000000000002 (rounding). Equality for p=z^n; deg p > n fails (z^5 vs |z|^4 at z=3 gives ratio 3), so the hypothesis deg p ≤ n is needed.
+- Teacher statement (PDF page 1) and hint: correct and enough. The .md statement and hint match the PDF in meaning.
+- Labels: @lem:maximum-modulus (9.6.1, section j6, L09) exists and is applied as stated (q entire, so holomorphic near |w| ≤ 1); @ex:pf3-modulus-one-on-the-circle exists (12.7.4, L12). Exercise label unique. Placement j6 exists and supplies the maximum modulus lemma. Front matter complete. HTML only, \lt used in math. "Homework 4, Problem 4" uses the same q(z)=z^n p(1/z): correct.
+- Fix: "Same skill" line: `@ex:pf3-modulus-one-on-the-circle.` → `@ex:pf3-modulus-one-on-the-circle (Lecture 12).` Why: forward reference from Lecture 9 to Lecture 12 was not marked.

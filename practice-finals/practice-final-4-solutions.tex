@@ -25,7 +25,7 @@ Problem & Skill & Closest earlier problems\\\hline
 
 \plan (1) Cauchy's theorem on the sector boundary. (2) Parametrise the slanted edge: Gaussian. (3) Bound the arc with $\sin\varphi\ge2\varphi/\pi$. (4) Let $R\to\infty$, split into real and imaginary parts.
 
-\sol Let $f(z)=e^{iz^2}$, entire. For $R>0$ the boundary of the sector consists of $I_1=[0,R]$, the arc $C_R=\{Re^{i\theta}:0\le\theta\le\pi/4\}$, and the segment $I_2$ from $Re^{i\pi/4}$ back to $0$. By Cauchy's theorem (Lecture 6; no poles inside),
+\sol Let $f(z)=e^{iz^2}$, entire. For $R>0$ the boundary of the sector consists of $I_1=[0,R]$, the arc $C_R=\{Re^{i\theta}:0\le\theta\le\pi/4\}$, and the segment $I_2$ from $Re^{i\pi/4}$ back to $0$. By Cauchy's theorem (Lecture 6), in its form for regions with piecewise $C^1$ boundary such as a sector (Lecture 8), with no poles inside,
 \[ \int_0^Re^{ix^2}dx+\int_{C_R}f(z)\,dz+\int_{I_2}f(z)\,dz=0. \]
 
 \emph{Slanted edge.} Parametrise $z=te^{i\pi/4}$, $0\le t\le R$, traversed from $t=R$ to $t=0$: $dz=e^{i\pi/4}dt$ and $iz^2=i\,t^2e^{i\pi/2}=i\cdot it^2=-t^2$. So
@@ -107,7 +107,7 @@ because $3/2-n\le-1/2<0$. So $a_n=0$ for $n\ge2$ and $f(z)=a_0+a_1z$.
 
 \plan (a) $\Arg=\Im\Log$. (b) Show $\Re\frac{1-w}{1+w}>0$ on $\D$; compute the inverse; boundary values with half-angles. (c) $U=u\circ G$.
 
-\sol \textbf{(a)} On $\HH\subset\C\setminus(-\infty,0]$ the principal logarithm $\Log z=\ln|z|+i\Arg z$ is holomorphic, and $\Arg z=\Im\Log z\in(0,\pi)$. The real and imaginary parts of a holomorphic function are harmonic (Cauchy--Riemann, Lecture 12), so $\Arg$ is harmonic on $\HH$, hence so is $u=1-\frac1\pi\Arg$. Extend $\Arg$ to $\{\Im z\ge0\}\setminus\{0\}$ by the angle in $[0,\pi]$; it is continuous there, equal to $0$ on $(0,\infty)$ and to $\pi$ on $(-\infty,0)$. So as $z\to x$ from $\HH$: if $x>0$ then $\Arg z\to0$ and $u(z)\to1$; if $x<0$ then $\Arg z\to\pi$ and $u(z)\to0$.
+\sol \textbf{(a)} On $\HH\subset\C\setminus(-\infty,0]$ the principal logarithm $\Log z=\ln|z|+i\Arg z$ is holomorphic, and $\Arg z=\Im\Log z\in(0,\pi)$. The real and imaginary parts of a holomorphic function are harmonic (Cauchy--Riemann, Lecture 2), so $\Arg$ is harmonic on $\HH$, hence so is $u=1-\frac1\pi\Arg$. Extend $\Arg$ to $\{\Im z\ge0\}\setminus\{0\}$ by the angle in $[0,\pi]$; it is continuous there, equal to $0$ on $(0,\infty)$ and to $\pi$ on $(-\infty,0)$. So as $z\to x$ from $\HH$: if $x>0$ then $\Arg z\to0$ and $u(z)\to1$; if $x<0$ then $\Arg z\to\pi$ and $u(z)\to0$.
 
 \textbf{(b)} For $w\ne-1$,
 \[ \frac{1-w}{1+w}=\frac{(1-w)(1+\bar w)}{|1+w|^2}=\frac{1-|w|^2+(\bar w-w)}{|1+w|^2}, \]

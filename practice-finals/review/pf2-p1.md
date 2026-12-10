@@ -1,0 +1,6 @@
+pf2-p1: FIXED
+- Solved cold (scratch chk14-pf2-p1/solution.md): residue at πi is -e^{iπa}, top side = -e^{2πia}·bottom, vertical sides → 0 using a<1 and a>0, I = π/sin(πa). Matches the guide solution in every step and sign.
+- Numerics (mpmath, a = 0.1, 0.3, 0.5, 0.77, 0.95): I - π/sin(πa) ≤ 3e-29; residue by small-circle integral equals -e^{iπa}; top-side relation and full rectangle identity (R = 30) hold to 1e-30.
+- Statement in exercises/pf2-p1.md matches page 1 of practice-final-2.pdf (0<a<1, the integral, the official hint). Single part, 20 points; short standard problem, fits 24 minutes. No problem with the teacher's statement.
+- Format: front matter OK (label ex:pf2-a-rectangle-contour unique, source, placement h16 exists and is after prop:other-contours 8.1.1, order 41 not duplicated in h16); HTML only, \lt/\gt used; @thm:residue-theorem, @ex:pf4-fresnel-integrals, @sec:h3, apx:A25, fig:pf2-rect all exist.
+- Fix: @thm:residue-theorem (6.9.1) is stated only for a circle |z|=R, but the solution applies it to a rectangle. "By @thm:residue-theorem, letting" → "By @thm:residue-theorem on the rectangle (@prop:other-contours), letting". Why: prop:other-contours (8.1.1) is the guide item that extends the residue theorem to rectangles.

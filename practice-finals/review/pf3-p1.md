@@ -1,0 +1,9 @@
+pf3-p1: FIXED
+- Solved cold (half-disk contour, double pole at i, g = e^{2iz}/(z+i)^2, Res_i f = g'(i) = -3i/(4e^2), arc bound pi R/(R^2-1)^2). The answer 3pi/(2e^2) matches the statement, the -solutions.tex and the .md.
+- Numerics (mpmath, dps 30): 2*quadosc of int_0^inf cos2x/(1+x^2)^2 = 0.6377524973814544926... = 3pi/(2e^2) (difference 1e-31). Numeric derivative of g at i = -0.10150146 i = -3i/(4e^2). Segment + arc = 3pi/(2e^2) for R = 2, 5, 20. |arc| is below pi R/(R^2-1)^2 for R = 2, 5, 20. The sine integral is 0.
+- Problem: all claims are true; the hint is correct and sufficient; one part worth 20 points (exam header: each problem 20); length about the same as PF1 P1 plus one derivative, so it fits in 24 minutes.
+- .md format: front matter OK (label unique, item 8.16.12; placement h16 = L08 Exercises, after the half-disk method of L08); HTML only, no **; \lt/\gt in math; statement and hint match the .tex. Labels def:pole-of-order-m, thm:residue-theorem, ex:integral-of-one-plus-x-to-the-n exist; apx:A25 (ML estimate) exists and is used for the arc bound.
+- Fix 1 (.md): "so by @thm:residue-theorem" -> "so by @thm:residue-theorem in its half-disk form @prop:other-contours,". Why: thm:residue-theorem (6.9.1) is stated only for circles |z|=R; prop:other-contours (8.1.1) gives the half-disk. Same fix as in pf1-p1.
+- Fix 2 (.md): the order-2 residue formula had no citation; added "(@def:residue with $m=2$)" (6.8.3 gives Res = g^{(m-1)}(zeta)/(m-1)!).
+- Fix 3 (-solutions.tex): "by the residue theorem (Lecture 6)" -> "by the residue theorem (Lecture 6; Lecture 8 extends it to the half-disk)". Same reason as Fix 1; lecture numbers match items.json (content/L06, content/L08).
+- Compiled the \prob{1} block and the Problem 1 section alone with pdflatex -halt-on-error: no errors, no overfull hbox.

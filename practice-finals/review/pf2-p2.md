@@ -1,0 +1,7 @@
+pf2-p2: OK
+- Solved cold from page 1 of Complex/practice-final-2.pdf: Cauchy's estimate gives |f'(0)| <= M(r)/r <= 1/(r(1-r)) for 0 < r < 1; the minimum is 4 at r = 1/2. For (b), 4|z|(1-|z|) <= 1 is the same as (2|z|-1)^2 >= 0, and f'(0) = 4. The guide's answers are the same.
+- Numerics (scratch chk14-pf2-p2/check.py): grid minimum of 1/(r(1-r)) is 4.0 at r = 0.5. On 10^6 random points of D, the maximum of 4|z|(1-|z|) is 0.99999..., with 0 violations; equality holds at |z| = 1/2. The mpmath Cauchy integral gives f'(0) = 4 for f = 4z on |z| = 1/2.
+- Statement: the guide's statement has the same meaning as the PDF. The guide writes D(0,1) for D, and "for all z in D" is implicit. There is no problem with the teacher's statement. The PDF gives no points for the sub-parts, so there is no points sum to check.
+- Citations: @cor:cauchys-estimate (6.5.2, section f5), @ex:pf4-growth-and-double-periodicity and @ex:entire-functions-of-square-root-growth all exist in build/items.json. The standing hypothesis of f5 (f holomorphic near |z-z0| <= r) holds for every r < 1. The solution uses the estimate with n = 1, which is what the corollary says. There are no forward references and no apx: links.
+- Format: label is unique (1 file); source "Practice final 2, Problem 2"; placement f5 exists and supplies Cauchy's estimate, which is the last tool used; order 40; the body is HTML (no **); \lt is used inside math. The front-matter techniques row "Choose the radius to balance growth against decay" exists in content/front.md:55.
+- Fixes: none.

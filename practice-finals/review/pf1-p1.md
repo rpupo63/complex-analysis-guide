@@ -1,0 +1,6 @@
+pf1-p1: FIXED
+- Solved cold (half-disk contour, residue at i = 1/(2ie), ML bound pi R/(R^2-1)); answer pi/e matches the guide solution.
+- Numerics (mpmath): quadosc of 2*int_0^inf cos x/(1+x^2) = 1.1557273497909217... = pi/e (difference 2e-31); segment+arc integral = pi/e for R = 2, 10; |arc| is below pi R/(R^2-1) for R = 2, 10, 50; residue e^{-1}/(2i) times 2 pi i = pi/e.
+- Statement in exercises/pf1-p1.md matches page 1 of practice-final-1.pdf; official hint reproduced faithfully. Teacher's statement: no problem found.
+- Format: front matter OK (label unique, item 8.16.10; placement h16 = L08 Exercises, which follows the half-disk residue method of L08 h1); HTML only, no **; \lt/\gt used in math. Labels thm:residue-theorem, ex:pf3-fourier-integral-double-pole, ex:integral-of-one-plus-x-to-the-n exist in items.json; apx:A25 (ML estimate) exists and is used for its stated purpose.
+- Fix: "... = \frac{1}{2ie}$. By @thm:residue-theorem" -> "... = \frac{1}{2ie}$ (@prop:simple-poles-of-a-quotient). By @thm:residue-theorem in its half-disk form @prop:other-contours,". Why: thm:residue-theorem (6.9.1) is stated only for circles |z|=R; the half-disk version is prop:other-contours (8.1.1); and the residue step had no citation. Both labels exist in items.json (8.1.1, 6.8.4), both earlier than h16.

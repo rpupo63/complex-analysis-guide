@@ -13,7 +13,7 @@ Integrate $e^{iz^2}$ over the boundary of the sector $\{|z|\lt R,\ 0\lt\arg z\lt
 </details>
 <details class="sol"><summary>Solution</summary>
 <p><b>How to recognise it.</b> $e^{iz^2}$ is entire, so the closed integral is $0$; the information must come from a second edge where the integrand is known. On the ray $z=te^{i\pi/4}$, $iz^2=-t^2$: a Gaussian. That is why the angle is $\pi/4$.</p>
-<p><b>Solution.</b> Let $f(z)=e^{iz^2}$. The sector boundary is $[0,R]$, the arc $C_R=\{Re^{i\theta}:0\le\theta\le\pi/4\}$, and the segment $I_2$ from $Re^{i\pi/4}$ back to $0$. By @thm:cauchys-theorem
+<p><b>Solution.</b> Let $f(z)=e^{iz^2}$. The sector boundary is $[0,R]$, the arc $C_R=\{Re^{i\theta}:0\le\theta\le\pi/4\}$, and the segment $I_2$ from $Re^{i\pi/4}$ back to $0$. By @thm:cauchys-theorem on the sector (@prop:other-contours),
 \[ \int_0^Re^{ix^2}dx+\int_{C_R}f+\int_{I_2}f=0. \]
 <em>Slanted edge.</em> With $z=te^{i\pi/4}$, $dz=e^{i\pi/4}dt$ and $iz^2=i\cdot it^2=-t^2$, so $\int_{I_2}f=-e^{i\pi/4}\int_0^Re^{-t^2}dt\to-e^{i\pi/4}\sqrt\pi/2$.<br>
 <em>Arc.</em> $|e^{iz^2}|=e^{-R^2\sin2\theta}$ on $z=Re^{i\theta}$. For $0\le\theta\le\pi/4$, $\sin2\theta\ge4\theta/\pi$, so

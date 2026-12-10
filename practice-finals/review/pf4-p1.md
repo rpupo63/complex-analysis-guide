@@ -1,0 +1,8 @@
+pf4-p1: FIXED
+- Solved cold (scratch chk14-pf4-p1/mysol.md): Cauchy on the sector, inward ray gives -e^{iπ/4}∫e^{-t²}, arc ≤ π/(4R), so ∫_0^∞ e^{ix²}dx = e^{iπ/4}√π/2 = (1+i)√(2π)/4. Same steps, signs and answer as both written solutions.
+- Numerics (mpmath): quadosc gives ∫cos(x²) = ∫sin(x²) = 0.62665706865775 = √(2π)/4 to 20 digits. For R = 2, 5, 10, 20: closed sector integral = 0 to 1e-21; |arc| ≤ ∫e^{-R² sin2θ}R dθ ≤ π/(4R) holds. sin φ ≥ 2φ/π checked at 10^4 random points of [0, π/2].
+- Problem: all claims true; hint correct and sufficient (sector, Jordan-type bound, Gaussian integral given). One part, 20 points. Standard, about as long as PF1 P1: fits 24 minutes.
+- Format: front matter OK (label ex:pf4-fresnel-integrals unique, source, placement h16 exists in L8 after prop:other-contours 8.1.1, order 51 unique in h16); HTML only, \lt used; statement + hint match the \prob{1} block. @thm:cauchys-theorem, @prop:other-contours, @ex:integral-of-one-plus-x-to-the-n, apx:A25 all exist. Solutions .tex lecture numbers match items.json (Cauchy L06, other contours L08).
+- Fix (.md): "By @thm:cauchys-theorem" → "By @thm:cauchys-theorem on the sector (@prop:other-contours),". Why: Theorem 6.1.2 is stated only for regions bounded by circles; prop:other-contours (8.1.1) extends it to a circular sector. Same fix as pf2-p1.
+- Fix (-solutions.tex): "By Cauchy's theorem (Lecture 6; no poles inside)," → "By Cauchy's theorem (Lecture 6), in its form for regions with piecewise $C^1$ boundary such as a sector (Lecture 8), with no poles inside,". Same reason.
+- Compile of \prob{1} + Problem 1 solution alone with preamble.tex: no errors, no overfull hbox.

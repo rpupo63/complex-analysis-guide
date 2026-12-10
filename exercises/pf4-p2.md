@@ -5,7 +5,7 @@ title: Rouché with an exponential
 placement: m10
 order: 51
 ---
-Let $\lambda\gt1$ and $h(z)=\lambda-z-e^{-z}$. (a) Show that every zero $z$ of $h$ with $\operatorname{Re}z\ge0$ lies in $D(\lambda,1)$. (b) Show that $h$ has exactly one zero in $D(\lambda,1)$. (c) Deduce that $h$ has exactly one zero in $\{\operatorname{Re}z\gt0\}$, and that it is real and lies in $(\lambda-1,\lambda)$.
+Let $\lambda\gt1$ and $h(z)=\lambda-z-e^{-z}$. (a) Show that every zero $z$ of $h$ with $\operatorname{Re}z\ge0$ lies in $D(\lambda,1)$. (b) Show that $h$ has exactly one zero in $D(\lambda,1)$, counted with multiplicity. (c) Deduce that $h$ has exactly one zero in $\{\operatorname{Re}z\gt0\}$, and that it is real and lies in $(\lambda-1,\lambda)$.
 <details class="sol"><summary>Hint</summary>
 (a) At a zero, $|\lambda-z|=|e^{-z}|=e^{-\operatorname{Re}z}$. (b) Rouché with $\lambda-z$.
 </details>

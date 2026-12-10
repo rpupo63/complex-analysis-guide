@@ -1,0 +1,7 @@
+pf3-p4: FIXED
+- Cold solution (scratch chk14-pf3-p4/sol.md): (a) no zero => 1/f holomorphic near closed disk => max modulus on f and 1/f gives |f|=1 on D => open mapping contradiction; (b) max modulus + open mapping give f(D) in D; Rouche with |w|<1=|f| plus (a) gives onto. Agrees with both written solutions.
+- Numerics (num.py): Blaschke product of degree 3 with rotation: |f|=1 on circle (err 1e-15), |f|<1 inside on 20000 random points, argument-principle count of zeros of f-w = 3 for w = 0, 0.5, 0.3i, -0.9+0.1i.
+- Problem: claims true, hypotheses enough (holomorphic near closed disk gives Rouche and 1/f), hints correct and enough, points 10+10=20, length well under 24 min (comparable to PF1 P4).
+- Labels: lem:maximum-modulus (9.6.1), thm:open-mapping (12.7.1), thm:rouche (11.10.1) exist and are used for what they say. Tex lecture numbers L9, L11, L12, L13 (eg:blaschke-products 13.6.2) match items.json. Front matter OK: label unique, placement n7 = open mapping section (last tool used), HTML only, \lt used.
+- Fix (pf3-p4.md, Why paragraph): "(@ex:blaschke-products)" -> "(@ex:modulus-one-on-the-circle)". Why: ex:blaschke-products is HW2 P2(d), infinite Blaschke products; it does not show that such f are finite Blaschke products. HW3 P6 (ex:modulus-one-on-the-circle, 9.6.5) proves exactly this, and the tex already cites HW3 P6.
+- Standalone pdflatex of \prob{4} + Problem 4 solution: no errors, no overfull hbox.

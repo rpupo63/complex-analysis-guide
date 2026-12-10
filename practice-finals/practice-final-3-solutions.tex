@@ -25,7 +25,7 @@ Problem & Skill & Closest earlier problems\\\hline
 
 \plan (1) Choose $f(z)=e^{2iz}/(1+z^2)^2$. (2) Residue at the only pole inside, $z=i$ (a double pole). (3) Show the arc integral tends to $0$. (4) Let $R\to\infty$ and take real parts.
 
-\sol Let $f(z)=\dfrac{e^{2iz}}{(1+z^2)^2}=\dfrac{e^{2iz}}{(z-i)^2(z+i)^2}$. Its poles are $z=\pm i$, each of order $2$. For $R>1$ let $\Gamma_R$ be the segment $[-R,R]$ followed by the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. Only $z=i$ lies inside $\Gamma_R$, so by the residue theorem (Lecture 6)
+\sol Let $f(z)=\dfrac{e^{2iz}}{(1+z^2)^2}=\dfrac{e^{2iz}}{(z-i)^2(z+i)^2}$. Its poles are $z=\pm i$, each of order $2$. For $R>1$ let $\Gamma_R$ be the segment $[-R,R]$ followed by the arc $C_R=\{Re^{it}:0\le t\le\pi\}$. Only $z=i$ lies inside $\Gamma_R$, so by the residue theorem (Lecture 6; Lecture 8 extends it to the half-disk)
 \[ \int_{-R}^{R}f(x)\,dx+\int_{C_R}f(z)\,dz=2\pi i\,\Res_{z=i}f. \]
 
 \emph{Residue.} For a pole of order 2 at $i$, $\Res_{z=i}f=\dfrac{d}{dz}\Bigl[(z-i)^2f(z)\Bigr]_{z=i}$. Here $(z-i)^2f(z)=e^{2iz}(z+i)^{-2}$, so

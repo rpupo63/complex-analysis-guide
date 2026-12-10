@@ -16,5 +16,5 @@ order: 52
 <p><b>(c)</b> By @thm:mean-value-property, $0=u(0)=\frac1{2\pi}\int_0^{2\pi}u(re^{i\theta})\,d\theta$. The integrand is continuous; if it were positive everywhere, its minimum would be positive and so would the average; likewise it is not negative everywhere. So it takes a value $\ge0$ and a value $\le0$, and by the [intermediate value theorem](apx:A24) it vanishes somewhere.</p>
 <p><b>Why.</b> In (a), the only freedom is an imaginary constant, fixed by $f(0)$. A quick guess: $f'(z)=u_x-iu_y$ with $y=0$, $x=z$ gives $f'=e^z+2z$. In (b), the gluing is needed because the course proves harmonic conjugates on disks.</p>
 <p><b>Common mistakes.</b> Forgetting $\psi(x)$ in (a). Applying Liouville to $u$ in (b): it is about holomorphic functions, and $u$ is bounded on one side only. In (c), saying "average $0$, so a zero" without continuity and the intermediate value theorem.</p>
-<p><b>Same skill.</b> @ex:harmonic-functions-of-logarithmic-growth; Practice final 2, Problem 5.</p>
+<p><b>Same skill.</b> @ex:harmonic-functions-of-logarithmic-growth (Lecture 15); Practice final 2, Problem 5.</p>
 </details>
