@@ -1,11 +1,11 @@
 # AGENTS.md: Complex Analysis Companion
 
-This repo (`Complex Analysis/guide/`) is the source for a one-page HTML textbook of a complex analysis course (Lectures 1–18; Lecture 14 is reconstructed, not from slides). `python build.py` turns the source into `build/guide.html` (TeX still in it; MathJax 3.2.2 typesets it in the browser). `node tools/prerender.mjs` then typesets every formula at build time into `build/index.html`, the published page: self-contained, with no MathJax script (only the fonts load from a CDN). `just build` runs both.
+This repo (`graduate/complex-analysis/guide/`) is the source for an HTML textbook of a complex analysis course (Lectures 1–18; Lecture 14 is reconstructed, not from slides). `python build.py` writes `build/guide.html` (one-page TeX build for checks/roundtrip) and the multi-page TeX tree `build/site/` (hub + one page per lecture + back matter). `node tools/prerender.mjs` typesets every formula in `build/site/*.html` in place. GitHub Pages deploys `build/site/`. `just build` runs both. Self-hosted fonts live under `theme/assets/fonts/`; a service worker (`theme/sw.js`) caches pages for offline reading.
 
 ## Rules
 
 - **Do not edit `build/`.** It is generated. Change the source and rebuild.
-- **Keep the published page fast.** Do not add a script that typesets math in the browser, and keep `content-visibility` on `section,.apx` in `theme/style.css`. Loading the page with 10,000 formulas typeset in the browser took 12 s on a desktop and about 50 s on a phone-class CPU; prerendered with containment, it takes 1.3 s and 4.6 s. Jumps go through `go()` in `theme/guide.js`, which handles sections that are not laid out yet.
+- **Keep the published site fast on phones.** Do not add a script that typesets math in the browser. Publish **multi-page** HTML (not one 16 MB document): a phone cannot hold the whole book in one DOM. Keep `content-visibility` on `section,.apx` in `theme/style.css`. Jumps go through `go()` in `theme/guide.js` (same-page) or ordinary navigation (cross-page), with the back stack in `sessionStorage`.
 - **Do not edit `reference/guide.v17.html`.** It is the frozen v17 page that the migration was checked against.
 - **Do not run `tools/extract.py` again.** It was a one-time migration. It overwrites `content/`, `exercises/`, `appendix/`, `notation.yaml`, `figures/` and `theme/`, so it would discard every edit made since. It refuses to run without `--force`.
 - **Do not write item numbers by hand** (for example "Theorem 6.3.1") anywhere in `content/`, `exercises/`, `appendix/` or the YAML files. Write a label instead (see "References"). Numbers inside TeX are not checked, but avoid them too.
@@ -25,12 +25,12 @@ This repo (`Complex Analysis/guide/`) is the source for a one-page HTML textbook
 | `appendix/*.md`, `appendix/parts.yaml` | Appendix entries A1–E21 (front matter `id`, `title`, `status` list) and the intros of parts A–E. |
 | `notation.yaml` | Notation entries, in order of first definition. |
 | `figures/*.svg` | Inline SVG figures, included with `{{fig:NAME}}`. |
-| `theme/` | `page.html` skeleton, `style.css`, `mathjax-config.js`, `guide.js` (`__NOTE__` is replaced by the notation JSON). |
-| `tools/` | `prerender.mjs` (build-time MathJax, `build/guide.html` → `build/index.html`; reads `theme/mathjax-config.js`), `extract.py` (the one-time migration) and `roundtrip.py` (compares the build with the reference). |
+| `theme/` | `page.html` (monolith), `page-site.html` (multi-page), `style.css`, `fonts.css`, `assets/fonts/`, `mathjax-config.js`, `guide.js` (`__NOTE__` is replaced by the notation JSON), `sw.js`. |
+| `tools/` | `prerender.mjs` (build-time MathJax over `build/site/*.html`; reads `theme/mathjax-config.js`), `extract.py` (the one-time migration) and `roundtrip.py` (compares the monolith with the reference). |
 
 ## Course material (source of truth for content)
 
-This repo lives at `Complex Analysis/guide/`. Next to it, `Complex Analysis/Complex/` is the teacher's repo (`maksym-radziwill/Complex`): a read-only clone that must stay identical to his remote. Never edit, add, commit or push anything there; only `git pull` to get new material. The guide must agree with this material:
+This repo lives at `graduate/complex-analysis/guide/`. Next to it, `graduate/complex-analysis/Complex/` is the teacher's repo (`maksym-radziwill/Complex`): a read-only clone that must stay identical to his remote. Never edit, add, commit or push anything there; only `git pull` to get new material. The guide must agree with this material:
 
 | Material | Path (from this repo) | Covered in the guide by |
 |---|---|---|
@@ -44,7 +44,7 @@ This repo lives at `Complex Analysis/guide/`. Next to it, `Complex Analysis/Comp
 | Lecture 15 slides, "Reflection and bounds" (official) | `../Complex/lecture15.pdf` | `content/L15/01`–`10` |
 | Unofficial Lecture 15 handout, "Reflection and polygons" (**unverified, may be wrong in places**) | `../handouts/lecture15.pdf` | Its reflection slides match the official ones (`content/L15/02`–`04`). Its other material is kept as a supplement, `content/L15/11`–`21`, with `slide:` fields "Handout slide N". Where the handout is wrong, the guide corrects it in a remark named "correction to the slide" (`grep -l 'correction to the slide' content/L15/*.md`). |
 | Lecture 14 (no slides exist) | none | `content/L14/`, reconstructed: the general Riemann mapping theorem, which Lecture 16's slide 2 assumes. Section `slide:` fields say "Reconstructed". If real Lecture 14 slides appear, replace this lecture with them. |
-| Beto's own FreeFEM work | `../freefem-work/` | not part of the guide |
+| Beto's own FreeFEM work | `../freefem/` | not part of the guide |
 
 Read PDFs with `pdftotext -layout FILE -`; look at the page image when formulas come out garbled. The build never reads them.
 

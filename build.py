@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
 """Build the Complex Analysis Companion from source.
 
-    python build.py            # writes build/guide.html and build/items.json
+    python build.py            # writes build/guide.html, build/site/*.html (TeX),
+                               # build/items.json and build/site-manifest.json
 
 Reads content/, exercises/, appendix/, notation.yaml, figures/ and theme/.
 Never reads build/. See AGENTS.md for the source format.
+
+The published site is multi-page (hub + one page per lecture + back matter) so a
+phone does not have to hold the whole book in one DOM. tools/prerender.mjs typesets
+each site page; GitHub Pages deploys build/site/.
 """
+import hashlib
 import html
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -245,7 +252,32 @@ class Guide:
         self.add_label(label, it)
         return it
 
-    # ---- references
+    # ---- pages and references
+    def lecture_page(self, n):
+        return 'L%d.html' % n
+
+    def page_of_obj(self, obj):
+        kind = obj.get('kind')
+        if kind == 'appendix':
+            return 'back.html'
+        if kind == 'section':
+            for s in self.sections:
+                if s['id'] == obj['id']:
+                    return self.lecture_page(s['lecture'])
+            return 'index.html'
+        # numbered item
+        for s in self.sections:
+            if s['id'] == obj.get('section'):
+                return self.lecture_page(s['lecture'])
+        return 'index.html'
+
+    def href_for_id(self, tid):
+        """Return page#id using id_page when built, else a bare hash (monolith)."""
+        page = getattr(self, 'id_page', {}).get(tid)
+        if not page:
+            return '#' + tid
+        return '%s#%s' % (page, tid)
+
     def resolve(self, text, where):
         def lookup(label):
             obj = self.labels.get(label)
@@ -471,7 +503,10 @@ class Guide:
                 % (self.content(self.notation['intro'], 'notation.yaml'), ''.join(rows)))
 
     def note_json(self):
-        d = {k: {'h': e['h'], 'd': e['d'], 't': tid, 'tl': tl} for k, e, tid, tl in self.note_entries()}
+        d = {}
+        for k, e, tid, tl in self.note_entries():
+            page = self.page_of_obj(self.labels[e['target']])
+            d[k] = {'h': e['h'], 'd': e['d'], 't': tid, 'tp': page, 'tl': tl}
         return json.dumps(d, ensure_ascii=False)
 
     def render_appendix(self):
@@ -617,37 +652,146 @@ class Guide:
                 return
         self.err('main result %s is not an item in the guide' % label)
 
-    # ---- whole page
-    def render(self):
-        self.load()
-        self.number()
-        self.check_story()
+    # ---- whole page / multi-page site
+    def assemble_blocks(self):
+        """Return ordered (page, block_html) pieces with bare #hrefs (pre–cite_pass)."""
         front = self.front
         front = front.replace('{{roadmap-rows}}', self.roadmap_rows())
         front = front.replace('{{problems-table}}', self.problems_table())
         front = front.replace('{{toc}}', self.toc())
-        blocks = ['<!--CTX:How to read-->' + self.content(front, 'content/front.md').rstrip('\n')]
+        pieces = [('index.html', '<!--CTX:How to read-->' + self.content(front, 'content/front.md').rstrip('\n'))]
         for p in self.parts:
-            blocks.append(self.render_unit(p))
+            pieces.append(('index.html', self.render_unit(p)))
             for lec in self.lectures:
-                if lec['part'] is p:
-                    blocks.append('<!--CTX:L%d · Overview-->' % lec['number'] + self.render_lecture(lec))
-                    for s in lec['sections']:
-                        blocks.append('<!--CTX:L%d · %s-->' % (s['lecture'], s['slide']) + self.render_section(s))
-        blocks.append('<!--CTX:Index-->' + self.render_index())
-        blocks.append(self.render_notation())
+                if lec['part'] is not p:
+                    continue
+                page = self.lecture_page(lec['number'])
+                pieces.append((page, '<!--CTX:L%d · Overview-->' % lec['number'] + self.render_lecture(lec)))
+                for s in lec['sections']:
+                    pieces.append((page, '<!--CTX:L%d · %s-->' % (s['lecture'], s['slide']) + self.render_section(s)))
+        pieces.append(('back.html', '<!--CTX:Index-->' + self.render_index()))
+        pieces.append(('back.html', self.render_notation()))
         apx = self.render_appendix()
         apx = re.sub(r'(<div class="apx" id="(\w)(\d+)">)', r'<!--CTX:Appendix \2.\3-->\1', apx)
-        blocks.append(apx)
-        body = self.cite_pass('\n\n'.join(blocks))
+        pieces.append(('back.html', apx))
+        return pieces
+
+    def base_id_page(self):
+        """Known targets before cite_pass invents r-* citation anchors."""
+        m = {'roadmap': 'index.html'}
+        for p in self.parts:
+            m[p['id']] = 'index.html'
+        for lec in self.lectures:
+            page = self.lecture_page(lec['number'])
+            m['L%d' % lec['number']] = page
+            for s in lec['sections']:
+                m[s['id']] = page
+        for it in self.items:
+            m[it['id']] = self.page_of_obj(it)
+        for a in self.apx:
+            m[a['id']] = 'back.html'
+        m['index'] = 'back.html'
+        m['notation'] = 'back.html'
+        for letter in self.apx_parts:
+            m['apx%s' % letter] = 'back.html'
+        return m
+
+    def assign_citation_pages(self, body_by_page):
+        """Map r-* ids (and any other ids) to the page that contains them."""
+        skip = {'tip', 'backbtn'}
+        for page, html_body in body_by_page.items():
+            for tid in re.findall(r'\bid="([^"]+)"', html_body):
+                if tid in skip or tid.startswith('MJX-'):
+                    continue
+                self.id_page[tid] = page
+
+    def rewrite_hrefs(self, html_body, current_page):
+        def repl(m):
+            tid = m.group(1)
+            page = self.id_page.get(tid)
+            if page is None:
+                self.err('href="#%s" has no owning page' % tid)
+                return m.group(0)
+            if page == current_page:
+                return 'href="#%s"' % tid
+            return 'href="%s#%s"' % (page, tid)
+        return re.sub(r'href="#([^"]+)"', repl, html_body)
+
+    def nav_bar(self, page):
+        links = [('<a href="index.html">Home</a>' if page != 'index.html' else '<span>Home</span>'),
+                 ('<a href="back.html">Index &amp; appendix</a>' if page != 'back.html' else '<span>Index &amp; appendix</span>')]
+        if page.startswith('L') and page.endswith('.html'):
+            try:
+                n = int(page[1:-5])
+            except ValueError:
+                n = None
+            if n is not None:
+                if n > 1:
+                    links.insert(1, '<a href="L%d.html">← Lecture %d</a>' % (n - 1, n - 1))
+                if n < len(self.lectures):
+                    links.insert(-1 if n > 1 else 1, '<a href="L%d.html">Lecture %d →</a>' % (n + 1, n + 1))
+        return '<nav class="site-nav" aria-label="Site">%s</nav>\n' % ' · '.join(links)
+
+    def wrap_monolith(self, body):
         page = (self.root / 'theme/page.html').read_text()
         js = (self.root / 'theme/guide.js').read_text().replace('__NOTE__', self.note_json())
         for k, v in (('{{STYLE}}', (self.root / 'theme/style.css').read_text()),
                      ('{{MATHJAX_CONFIG}}', (self.root / 'theme/mathjax-config.js').read_text()),
                      ('{{GUIDE_JS}}', js), ('{{BODY}}', body)):
             page = page.replace(k, v, 1)
-        self.check_tex(body)
         return page
+
+    def wrap_site_page(self, title, body, page_name):
+        tpl = (self.root / 'theme/page-site.html').read_text()
+        js = (self.root / 'theme/guide.js').read_text().replace('__NOTE__', self.note_json())
+        return (tpl.replace('{{TITLE}}', html.escape(title), 1)
+                   .replace('{{MATHJAX_CONFIG}}', (self.root / 'theme/mathjax-config.js').read_text(), 1)
+                   .replace('{{GUIDE_JS}}', js, 1)
+                   .replace('{{BODY}}', self.nav_bar(page_name) + body, 1)
+                   .replace('{{PAGE}}', page_name, 1))
+
+    def page_title(self, page):
+        if page == 'index.html':
+            return 'Holomorphic Functions'
+        if page == 'back.html':
+            return 'Index, notation and appendix · Holomorphic Functions'
+        m = re.fullmatch(r'L(\d+)\.html', page)
+        if m:
+            n = int(m.group(1))
+            lec = next(L for L in self.lectures if L['number'] == n)
+            return 'Lecture %d · %s' % (n, lec['title'])
+        return 'Holomorphic Functions'
+
+    def render(self):
+        """Build the monolith (bare # links) for checks/roundtrip and the multi-page site."""
+        self.load()
+        self.number()
+        self.check_story()
+        pieces = self.assemble_blocks()
+        combined = self.cite_pass('\n\n'.join(html for _, html in pieces))
+        self.check_tex(combined)
+        monolith = self.wrap_monolith(combined)
+
+        # Split cite_pass output back into pages by walking the same piece order with markers.
+        self.id_page = self.base_id_page()
+        body_by_page = {}
+        # Re-cite on a tagged concatenation so we can split after cite_pass.
+        tagged = []
+        for page, block in pieces:
+            tagged.append('<!--PAGE:%s-->\n%s' % (page, block))
+        tagged_body = self.cite_pass('\n\n'.join(tagged))
+        parts = re.split(r'<!--PAGE:([a-zA-Z0-9_.]+)-->\n', tagged_body)
+        # parts[0] is preamble (empty), then page, body, page, body, ...
+        for i in range(1, len(parts), 2):
+            page, chunk = parts[i], parts[i + 1]
+            body_by_page.setdefault(page, [])
+            body_by_page[page].append(chunk.strip('\n'))
+        body_by_page = {p: '\n\n'.join(chunks) for p, chunks in body_by_page.items()}
+        self.assign_citation_pages(body_by_page)
+        site_pages = {}
+        for page, body in body_by_page.items():
+            site_pages[page] = self.wrap_site_page(self.page_title(page), self.rewrite_hrefs(body, page), page)
+        return monolith, site_pages
 
     def check_tex(self, body):
         keys = set(self.notation['entries'])
@@ -669,16 +813,38 @@ class Guide:
                     break
             out.append(dict(label=i['label'], number=i['number'], id=i['id'], kind=i['word'],
                             name=i['name'], status=i['status'], file=i['file'], section=i['section'],
+                            page=self.page_of_obj(i),
                             statement_first_sentence=(text[:m.end()] if m else text)[:300]))
         return out
 
     def resolve_plain(self, text):
         return re.sub(r'<[^>]+>', '', self.resolve(text, 'items.json'))
 
+    def site_manifest(self, site_pages):
+        pages = sorted(site_pages)
+        blob = json.dumps({'pages': pages, 'ids': self.id_page}, sort_keys=True).encode()
+        return {
+            'version': hashlib.sha256(blob).hexdigest()[:16],
+            'pages': pages,
+            'ids': self.id_page,
+        }
+
+    def copy_site_assets(self, site_dir):
+        assets = site_dir / 'assets'
+        fonts_dst = assets / 'fonts'
+        if assets.exists():
+            shutil.rmtree(assets)
+        fonts_dst.mkdir(parents=True)
+        shutil.copy2(self.root / 'theme/style.css', assets / 'style.css')
+        shutil.copy2(self.root / 'theme/fonts.css', assets / 'fonts.css')
+        for f in (self.root / 'theme/assets/fonts').glob('*.woff2'):
+            shutil.copy2(f, fonts_dst / f.name)
+        shutil.copy2(self.root / 'theme/sw.js', site_dir / 'sw.js')
+
 
 def main():
     g = Guide()
-    page = g.render()
+    monolith, site_pages = g.render()
     if g.errors:
         for e in g.errors:
             print('error:', e, file=sys.stderr)
@@ -686,9 +852,21 @@ def main():
         sys.exit(1)
     out = ROOT / 'build'
     out.mkdir(exist_ok=True)
-    (out / 'guide.html').write_text(page)
+    (out / 'guide.html').write_text(monolith)
     (out / 'items.json').write_text(json.dumps(g.items_json(), ensure_ascii=False, indent=1) + '\n')
-    print('built build/guide.html (%d bytes, %d items, %d sections)' % (len(page.encode()), len(g.items), len(g.sections)))
+    site = out / 'site'
+    if site.exists():
+        shutil.rmtree(site)
+    site.mkdir()
+    for name, html_page in site_pages.items():
+        (site / name).write_text(html_page)
+    g.copy_site_assets(site)
+    manifest = g.site_manifest(site_pages)
+    (out / 'site-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    (site / 'site-manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    print('built build/guide.html (%d bytes, %d items, %d sections)' % (
+        len(monolith.encode()), len(g.items), len(g.sections)))
+    print('built build/site/ (%d pages)' % len(site_pages))
 
 
 if __name__ == '__main__':

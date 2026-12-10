@@ -1,4 +1,5 @@
-# Build the guide, typeset its math (tools/prerender.mjs), and publish it on GitHub Pages on every push to master.
+# Build the guide, typeset its math (tools/prerender.mjs), and publish the multi-page
+# site on GitHub Pages on every push to master.
 name: Publish guide
 
 on:
@@ -33,7 +34,7 @@ jobs:
       - run: node tools/prerender.mjs
       - run: |
           mkdir _site
-          cp build/index.html _site/index.html
+          cp -a build/site/. _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

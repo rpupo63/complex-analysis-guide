@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Typeset every formula of the built page at build time, so the browser does no MathJax work.
+// Typeset every formula of the built page(s) at build time, so the browser does no MathJax work.
 //
-//     node tools/prerender.mjs [build/guide.html] [build/index.html]
+//     node tools/prerender.mjs                  # prerender build/site/*.html in place
+//     node tools/prerender.mjs in.html out.html # single-file mode (legacy monolith)
 //
 // Reads the TeX settings from theme/mathjax-config.js and renders with MathJax 4 to SVG.
 // Formulas are split at operators into pieces the browser can wrap, so a formula that does
@@ -46,8 +47,6 @@ import '@mathjax/src/js/input/tex/unicode/UnicodeConfiguration.js';
 import '@mathjax/src/js/input/tex/verb/VerbConfiguration.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const src = process.argv[2] || path.join(root, 'build/guide.html');
-const out = process.argv[3] || path.join(root, 'build/index.html');
 
 // Keep an equals sign at the end of the line. The operator default is to jump to the next line.
 MmlMo.defaults.linebreakstyle = 'after';
@@ -97,41 +96,64 @@ const packages = ['base', 'ams', 'newcommand', 'noundefined', 'configmacros', 'h
   'bbox', 'boldsymbol', 'braket', 'cancel', 'cases', 'centernot', 'color', 'colortbl', 'empheq', 'enclose',
   'extpfeil', 'gensymb', 'mathtools', 'mhchem', 'upgreek', 'unicode', 'verb'];
 
-const adaptor = liteAdaptor();
-RegisterHTMLHandler(adaptor);
-const svg = new SVG({fontCache: 'global', displayOverflow: 'linebreak', linebreaks: {inline: true, width: '100%'}});
-// The lite adaptor cannot measure a container, and a zero width makes the ex-size NaN.
-// Width used when a display formula cannot wrap in the browser (an alignment or a matrix).
-// 300 of MathJax's px becomes about 240px of SVG, which still fits a padded phone column.
-svg.getMetrics = (html) => {
-  for (const math of html.math) {
-    if (math.state() < STATE.METRICS) {
-      math.setMetrics(16, 8, 300, 1);
-      math.state(STATE.METRICS);
+async function prerenderFile(src, out) {
+  const adaptor = liteAdaptor();
+  RegisterHTMLHandler(adaptor);
+  const svg = new SVG({fontCache: 'global', displayOverflow: 'linebreak', linebreaks: {inline: true, width: '100%'}});
+  // The lite adaptor cannot measure a container, and a zero width makes the ex-size NaN.
+  // Width used when a display formula cannot wrap in the browser (an alignment or a matrix).
+  // 300 of MathJax's px becomes about 240px of SVG, which still fits a padded phone column.
+  svg.getMetrics = (html) => {
+    for (const math of html.math) {
+      if (math.state() < STATE.METRICS) {
+        math.setMetrics(16, 8, 300, 1);
+        math.state(STATE.METRICS);
+      }
     }
+  };
+  let html = fs.readFileSync(src, 'utf8')
+    .replace(/<script>\s*window\.MathJax\s*=[\s\S]*?<\/script>\s*/, '')
+    .replace(/<script src="[^"]*mathjax[^"]*"><\/script>\s*/, '');
+  const doc = mathjax.document(html, {
+    InputJax: new TeX({
+      ...cfg.tex,
+      packages,
+      inlineMath: cfg.tex.inlineMath,
+      displayMath: cfg.tex.displayMath,
+    }),
+    OutputJax: svg,
+  });
+  await handleRetriesFor(() => doc.render());
+  adaptor.append(adaptor.head(doc.document), svg.styleSheet(doc));
+  const n = Array.from(doc.math).length;
+  // The lite adaptor drops the doctype; put it back so the page renders in standards mode.
+  // Soft-broken display math is marked justify="left"; the guide centers display formulas.
+  html = ('<!doctype html>\n' + adaptor.outerHTML(adaptor.root(doc.document)))
+    .replace(/ data-c="[^"]*"/g, '')
+    .replace(/ data-latex="[^"]*"/g, '')
+    .replace(/ data-mml-node="(?!maction"|merror"|mtable")[^"]*"/g, '')
+    .replace(/ justify="left"/g, '');
+  fs.writeFileSync(out, html);
+  console.log(`prerendered ${n} formulas -> ${path.relative(root, out)} (${html.length} bytes)`);
+  return n;
+}
+
+const args = process.argv.slice(2);
+if (args.length >= 1) {
+  const src = path.resolve(args[0]);
+  const out = path.resolve(args[1] || args[0]);
+  await prerenderFile(src, out);
+} else {
+  const site = path.join(root, 'build/site');
+  const files = fs.readdirSync(site).filter((f) => f.endsWith('.html')).sort();
+  if (!files.length) {
+    console.error('no HTML in build/site; run python build.py first');
+    process.exit(1);
   }
-};
-let html = fs.readFileSync(src, 'utf8')
-  .replace(/<script>\s*window\.MathJax\s*=[\s\S]*?<\/script>\s*/, '')
-  .replace(/<script src="[^"]*mathjax[^"]*"><\/script>\s*/, '');
-const doc = mathjax.document(html, {
-  InputJax: new TeX({
-    ...cfg.tex,
-    packages,
-    inlineMath: cfg.tex.inlineMath,
-    displayMath: cfg.tex.displayMath,
-  }),
-  OutputJax: svg,
-});
-await handleRetriesFor(() => doc.render());
-adaptor.append(adaptor.head(doc.document), svg.styleSheet(doc));
-const n = Array.from(doc.math).length;
-// The lite adaptor drops the doctype; put it back so the page renders in standards mode.
-// Soft-broken display math is marked justify="left"; the guide centers display formulas.
-html = ('<!doctype html>\n' + adaptor.outerHTML(adaptor.root(doc.document)))
-  .replace(/ data-c="[^"]*"/g, '')
-  .replace(/ data-latex="[^"]*"/g, '')
-  .replace(/ data-mml-node="(?!maction"|merror"|mtable")[^"]*"/g, '')
-  .replace(/ justify="left"/g, '');
-fs.writeFileSync(out, html);
-console.log(`prerendered ${n} formulas -> ${path.relative(root, out)} (${html.length} bytes)`);
+  let total = 0;
+  for (const f of files) {
+    const p = path.join(site, f);
+    total += await prerenderFile(p, p);
+  }
+  console.log(`prerendered ${files.length} pages, ${total} formulas total`);
+}
