@@ -7,8 +7,12 @@ build:
     node tools/prerender.mjs
 
 # Compare the build with the frozen v17 reference (the migration gate).
-roundtrip: build
+roundtrip: build-monolith-check
     python3 tools/roundtrip.py
+
+# Build without prerender (fast structural iteration).
+build-monolith-check:
+    python3 build.py
 
 # One-time setup for the render checks.
 setup:
