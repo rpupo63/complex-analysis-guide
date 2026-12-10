@@ -129,10 +129,10 @@ Let $f,g$ be holomorphic on a [connected](apx:C4) open set $U$ ...
 ## Checks
 
 ```
-python build.py                  # build/guide.html + build/items.json; non-zero exit on any error
-node tools/prerender.mjs         # build/index.html: the same page with all math typeset (needs npm install)
-.venv/bin/python check.py        # structure (guide.html); MathJax errors, 360 px overflow, console errors (index.html)
-python tools/roundtrip.py        # compare with reference/guide.v17.html (expected to drift once content changes)
+python build.py                  # build/guide.html (monolith for checks) + build/site/*.html (multi-page TeX) + items/manifest
+node tools/prerender.mjs         # typeset every formula in build/site/*.html in place (needs npm install)
+.venv/bin/python check.py        # monolith + site structure; sample prerendered pages (hub, largest lecture, back)
+python tools/roundtrip.py        # compare monolith with reference/guide.v17.html (expected to drift once content changes)
 just check                       # build + prerender + check.py (roundtrip is separate: just roundtrip)
 ```
 
@@ -140,4 +140,4 @@ just check                       # build + prerender + check.py (roundtrip is se
 
 ## Publishing
 
-The guide is on GitHub Pages at https://rpupo63.github.io/complex-analysis-guide/ (the repo is public). `.github/workflows/pages.yml` runs `build.py` and `tools/prerender.mjs` on every push to `master` and deploys `build/index.html`. To publish, run `just check`, commit, and push. An older copy is the claude.ai artifact `https://claude.ai/artifact/NxvWHwcmzyxE99T6Fa26uf`; it updates only when a Claude session with artifact access republishes it.
+The guide is on GitHub Pages at https://rpupo63.github.io/complex-analysis-guide/ (the repo is public). `.github/workflows/pages.yml` runs `build.py` and `tools/prerender.mjs` on every push to `master` and deploys `build/site/` (hub + one page per lecture + back matter). To publish, run `just check`, commit, and push. An older copy is the claude.ai artifact `https://claude.ai/artifact/NxvWHwcmzyxE99T6Fa26uf`; it updates only when a Claude session with artifact access republishes it.
