@@ -5,7 +5,7 @@ This repo (`graduate/complex-analysis/guide/`) is the source for an HTML textboo
 ## Rules
 
 - **Do not edit `build/`.** It is generated. Change the source and rebuild.
-- **Keep the published site fast on phones.** Do not add a script that typesets math in the browser. Publish **multi-page** HTML (not one 16 MB document): a phone cannot hold the whole book in one DOM. Keep `content-visibility` on `section,.apx` in `theme/style.css`. Jumps go through `go()` in `theme/guide.js` (same-page) or ordinary navigation (cross-page), with the back stack in `sessionStorage`.
+- **Keep the published site fast on phones.** Do not add a script that typesets math in the browser. Publish **multi-page** HTML (not one 16 MB document): a phone cannot hold the whole book in one DOM. Keep `content-visibility` on `section,.apx` in `theme/style.css`. Jumps go through `go()` in `theme/guide.js` (same-page) or ordinary navigation (cross-page), with the back stack in `sessionStorage`. Back returns to the exact link that was clicked (same screen position, the link flashes), also across pages.
 - **Do not edit `reference/guide.v17.html`.** It is the frozen v17 page that the migration was checked against.
 - **Do not run `tools/extract.py` again.** It was a one-time migration. It overwrites `content/`, `exercises/`, `appendix/`, `notation.yaml`, `figures/` and `theme/`, so it would discard every edit made since. It refuses to run without `--force`.
 - **Do not write item numbers by hand** (for example "Theorem 6.3.1") anywhere in `content/`, `exercises/`, `appendix/` or the YAML files. Write a label instead (see "References"). Numbers inside TeX are not checked, but avoid them too.

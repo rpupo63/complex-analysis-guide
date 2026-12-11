@@ -1,6 +1,7 @@
 (function(){
   var NOTE = __NOTE__;
   var STACK_KEY = 'guide-back-stack';
+  var RETURN_KEY = 'guide-return';
   var PAGE = (document.body && document.body.getAttribute('data-page')) || '';
   var MULTI = !!PAGE; // multi-page published site; monolith keeps bare # links
   var stack = [];
@@ -83,11 +84,46 @@
     lbl.textContent = 'Back to ' + stack[stack.length-1].label;
     cnt.textContent = stack.length > 1 ? '(' + stack.length + ')' : '';
   }
+  // Remember the exact link that was clicked: its nearest element with an id, which of the
+  // same-tag elements inside that host it is, and where it sat on screen.
   function pushReturn(fromEl, label){
     var el = anchorEl(fromEl);
-    var id = (el && el.id) || (el && el.closest && el.closest('[id]') && el.closest('[id]').id) || '';
-    stack.push({page: PAGE, id: id, label: label, y: window.scrollY || 0});
+    var host = el && (el.id ? el : (el.closest && el.closest('[id]')));
+    var id = (host && host.id) || '';
+    var tag = '', n = -1, top = null;
+    if (el && host){
+      if (host !== el){
+        tag = el.tagName.toLowerCase();
+        n = Array.prototype.indexOf.call(host.querySelectorAll(tag), el);
+      }
+      top = el.getBoundingClientRect().top;
+    }
+    stack.push({page: PAGE, id: id, tag: tag, n: n, top: top, label: label, y: window.scrollY || 0});
     saveStack();
+  }
+  function spotOf(s){
+    var host = s.id ? document.getElementById(s.id) : null;
+    if (!host) return null;
+    if (!s.tag || s.n < 0) return host;
+    return host.querySelectorAll(s.tag)[s.n] || host;
+  }
+  // Scroll so the clicked link is back where it was on screen, then flash it.
+  function restore(s){
+    var el = spotOf(s);
+    if (!el){ if (typeof s.y === 'number') window.scrollTo(0, s.y); return; }
+    var want = (typeof s.top === 'number' && s.top >= 0 && s.top < innerHeight - 20) ? s.top : innerHeight / 3;
+    var aim = function(behavior){
+      window.scrollBy({top: el.getBoundingClientRect().top - want, behavior: behavior});
+    };
+    var near = Math.abs(el.getBoundingClientRect().top) < 2 * innerHeight;
+    if (near) aim(reduce ? 'auto' : 'smooth');
+    else {
+      // Off-screen sections are not laid out yet: jump, let them lay out, then re-aim.
+      aim('auto');
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ aim('auto'); }); });
+    }
+    flash(el);
+    try { el.focus({preventScroll:true}); } catch(_){}
   }
   function jumpLocal(target, fromEl, label){
     hideTip(true);
@@ -106,12 +142,11 @@
     update();
     if (!s) return;
     if (s.page && s.page !== PAGE){
+      try { sessionStorage.setItem(RETURN_KEY, JSON.stringify(s)); } catch(_){}
       location.href = fullUrl(s.page, s.id);
       return;
     }
-    var el = s.id ? document.getElementById(s.id) : null;
-    if (el){ go(el); try { el.focus({preventScroll:true}); } catch(_){} }
-    else if (typeof s.y === 'number') window.scrollTo(0, s.y);
+    restore(s);
   });
   btn.querySelector('.dismiss').addEventListener('click', function(){
     stack.length = 0;
@@ -120,8 +155,12 @@
   });
   update();
 
-  // Hash on load (including return from another page)
-  if (location.hash.length > 1){
+  // Hash on load. A return from another page restores the exact clicked spot.
+  var ret = null;
+  try { ret = JSON.parse(sessionStorage.getItem(RETURN_KEY) || 'null'); sessionStorage.removeItem(RETURN_KEY); } catch(_){}
+  if (ret && ret.page === PAGE && location.hash.slice(1) === (ret.id || '')){
+    requestAnimationFrame(function(){ restore(ret); });
+  } else if (location.hash.length > 1){
     var start = document.getElementById(location.hash.slice(1));
     if (start) requestAnimationFrame(function(){ go(start); });
   }
