@@ -152,11 +152,26 @@
     if (MULTI && parsed.page && parsed.page !== PAGE){
       var kind = document.createElement('div');
       kind.className = 'tip-k';
-      kind.textContent = 'On another page';
+      kind.textContent = 'On another page · loading…';
       tip.appendChild(kind);
       var h = document.createElement('div'); h.className = 'tip-h';
       h.textContent = trg.textContent.replace(/\s+/g, ' ').trim();
       tip.appendChild(h);
+      loadPage(parsed.page).then(function(doc){
+        if (cur !== trg) return;
+        var ft = doc.getElementById(parsed.id);
+        if (!ft) { kind.textContent = 'On another page'; return; }
+        var c = document.importNode(ft, true);
+        importGlyphs(c, doc);
+        tip.innerHTML = '';
+        if (!renderTarget(c, ft)) return;
+        var a = document.createElement('a');
+        a.className = 'ir tip-go';
+        a.href = href;
+        a.textContent = 'Open on its page →';
+        tip.appendChild(a);
+        place(trg);
+      }, function(){ if (cur === trg) kind.textContent = 'On another page'; });
       var a = document.createElement('a');
       a.className = 'ir tip-go';
       a.href = href;
@@ -166,26 +181,66 @@
     }
     var t = document.getElementById(parsed.id);
     if (!t) return false;
+    return renderTarget(t.cloneNode(true), t);
+  }
+  // Fill the tip from a copy of an item; orig (in its own document) gives its section.
+  function renderTarget(c, orig){
     var kind = document.createElement('div');
     kind.className = 'tip-k';
-    if (t.matches('.env')){
-      kind.textContent = t.getAttribute('data-label') + ' · ' + (t.closest('section').querySelector('.eyebrow') || {textContent:''}).textContent;
+    if (orig.matches('.env')){
+      var sec = orig.closest('section');
+      kind.textContent = orig.getAttribute('data-label') + ' · ' + ((sec && sec.querySelector('.eyebrow')) || {textContent:''}).textContent;
       tip.appendChild(kind);
-      tip.appendChild(stripIds(t.cloneNode(true)));
-    } else if (t.matches('.apx')){
-      kind.textContent = 'Appendix ' + t.querySelector('.apx-n').textContent;
+      tip.appendChild(stripIds(c));
+    } else if (orig.matches('.apx')){
+      kind.textContent = 'Appendix ' + orig.querySelector('.apx-n').textContent;
       tip.appendChild(kind);
-      var c = stripIds(t.cloneNode(true));
+      stripIds(c);
       var hd = c.querySelector('.apx-n'); if (hd) hd.remove();
       tip.appendChild(c);
-    } else if (t.matches('section')){
-      kind.textContent = (t.querySelector('.eyebrow') || {textContent:''}).textContent;
+    } else if (orig.matches('section')){
+      kind.textContent = (orig.querySelector('.eyebrow') || {textContent:''}).textContent;
       tip.appendChild(kind);
       var h2 = document.createElement('div'); h2.className = 'tip-h';
-      h2.textContent = t.querySelector('h2').textContent;
+      h2.textContent = orig.querySelector('h2').textContent;
       tip.appendChild(h2);
     } else return false;
     return true;
+  }
+  // Other pages: fetched once (the service worker usually serves them from cache).
+  var pages = {};
+  function loadPage(page){
+    if (!pages[page]){
+      pages[page] = fetch(page).then(function(r){
+        if (!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function(t){ return new DOMParser().parseFromString(t, 'text/html'); });
+      pages[page].catch(function(){ delete pages[page]; });
+    }
+    return pages[page];
+  }
+  // Prerendered math draws glyphs from each page's own MathJax cache; copy the missing ones here.
+  function importGlyphs(node, doc){
+    var defs = document.querySelector('#MJX-SVG-global-cache defs');
+    if (!defs){
+      var svg = document.getElementById('MJX-SVG-global-cache');
+      if (!svg){
+        svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.id = 'MJX-SVG-global-cache'; svg.style.display = 'none';
+        document.body.appendChild(svg);
+      }
+      defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+      svg.appendChild(defs);
+    }
+    var uses = node.querySelectorAll('use');
+    for (var i = 0; i < uses.length; i++){
+      var ref = uses[i].getAttribute('xlink:href') || uses[i].getAttribute('href') || '';
+      if (ref.charAt(0) !== '#') continue;
+      var id = ref.slice(1);
+      if (document.getElementById(id)) continue;
+      var g = doc.getElementById(id);
+      if (g) defs.appendChild(document.importNode(g, true));
+    }
   }
   function place(trg){
     var r = trg.getBoundingClientRect();
@@ -270,6 +325,140 @@
     }
     if (!tip.contains(e.target)) hideTip(true);
   });
+
+  // ---------- contents drawer, "you are here", section steps ----------
+  (function(){
+    var drawer = document.getElementById('drawer');
+    if (!drawer) return; // monolith has no drawer
+    var menuBtn = document.querySelector('.tb-menu');
+    var shade = document.querySelector('.dr-shade');
+    var where = document.querySelector('.tb-where');
+    var q = drawer.querySelector('.dr-q');
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 100rem)') : {matches: false};
+    function isOpen(){ return wide.matches ? !document.body.classList.contains('dr-closed') : document.body.classList.contains('dr-open'); }
+    function setOpen(open){
+      if (wide.matches){
+        document.body.classList.toggle('dr-closed', !open);
+        try { localStorage.setItem('guide-drawer', open ? '' : 'closed'); } catch (_){}
+      } else {
+        document.body.classList.toggle('dr-open', open);
+        shade.hidden = !open;
+      }
+      menuBtn.setAttribute('aria-expanded', String(open));
+      if (open && !wide.matches){
+        var c = drawer.querySelector('.dr-a.cur');
+        if (c) c.scrollIntoView({block: 'center'});
+        q.focus({preventScroll: true});
+      }
+    }
+    try { if (localStorage.getItem('guide-drawer') === 'closed') document.body.classList.add('dr-closed'); } catch (_){}
+    menuBtn.setAttribute('aria-expanded', String(isOpen()));
+    menuBtn.addEventListener('click', function(){ setOpen(!isOpen()); });
+    shade.addEventListener('click', function(){ setOpen(false); });
+    drawer.querySelector('.dr-x').addEventListener('click', function(){ setOpen(false); });
+
+    // Targets on this page, in document order (bare #hrefs are same-page links).
+    var links = Array.prototype.slice.call(drawer.querySelectorAll('a.dr-a[href^="#"]'));
+    var targets = [];
+    links.forEach(function(a){
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (el) targets.push({el: el, a: a, box: el.parentElement && el.parentElement.closest('section')});
+    });
+    var curIdx = -1;
+    // Children of an off-screen section are not laid out (content-visibility), so their own
+    // rects are stale: decide from the section's rect unless the section is on screen.
+    function topOf(t){
+      if (t.box){
+        var r = t.box.getBoundingClientRect();
+        if (r.bottom < 0) return -Infinity;
+        if (r.top > innerHeight) return Infinity;
+      }
+      return t.el.getBoundingClientRect().top;
+    }
+    function spy(){
+      var line = innerHeight / 2, idx = -1; // go() centres its target, so the middle line agrees with jumps
+      for (var i = 0; i < targets.length; i++){
+        if (topOf(targets[i]) <= line) idx = i; else break;
+      }
+      if (idx === curIdx) return;
+      if (curIdx >= 0) targets[curIdx].a.classList.remove('cur');
+      curIdx = idx;
+      if (idx < 0) return;
+      var a = targets[idx].a;
+      a.classList.add('cur');
+      where.textContent = a.getAttribute('data-t');
+      var d = a.closest('details');
+      if (d && !d.open && !q.value) d.open = true;
+      if (wide.matches && isOpen()){
+        var b = drawer.querySelector('.dr-body'), r = a.getBoundingClientRect(), br = b.getBoundingClientRect();
+        if (r.top < br.top || r.bottom > br.bottom) b.scrollTop += r.top - br.top - br.height / 3;
+      }
+    }
+    var ticking = false;
+    window.addEventListener('scroll', function(){
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function(){ ticking = false; spy(); });
+    }, {passive: true});
+    window.addEventListener('load', spy);
+    spy();
+
+    function jumpTo(el){
+      if (!wide.matches) setOpen(false);
+      go(el);
+      if (history.replaceState) history.replaceState(null, '', '#' + el.id);
+    }
+    drawer.addEventListener('click', function(e){
+      var a = e.target.closest && e.target.closest('a.dr-a');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (h.charAt(0) !== '#') return; // other page: ordinary navigation
+      var el = document.getElementById(h.slice(1));
+      if (!el) return;
+      e.preventDefault();
+      jumpTo(el);
+    });
+    function step(d){
+      spy();
+      var i = Math.max(0, Math.min(targets.length - 1, curIdx + d));
+      if (curIdx < 0 && d < 0) return;
+      if (targets[i]) jumpTo(targets[i].el);
+    }
+    var steps = document.querySelectorAll('.tb-steps [data-step]');
+    for (var i = 0; i < steps.length; i++) steps[i].addEventListener('click', function(){ step(+this.getAttribute('data-step')); });
+
+    // Filter: hide entries whose text does not match; open every group while filtering.
+    q.addEventListener('input', function(){
+      var v = q.value.trim().toLowerCase();
+      var lis = drawer.querySelectorAll('.dr-body li');
+      for (var i = 0; i < lis.length; i++){
+        var a = lis[i].querySelector('a');
+        lis[i].classList.toggle('hide', !!v && a.getAttribute('data-t').toLowerCase().indexOf(v) < 0);
+      }
+      var ds = drawer.querySelectorAll('details.dr-lec');
+      for (var j = 0; j < ds.length; j++){
+        var top = ds[j].querySelector('summary a').getAttribute('data-t').toLowerCase();
+        var any = ds[j].querySelector('li:not(.hide)');
+        if (v){ ds[j].dataset.was = ds[j].dataset.was || (ds[j].open ? '1' : '0'); ds[j].open = !!any; }
+        else if (ds[j].dataset.was){ ds[j].open = ds[j].dataset.was === '1'; delete ds[j].dataset.was; }
+        ds[j].classList.toggle('hide', !!v && !any && top.indexOf(v) < 0);
+      }
+    });
+    q.addEventListener('keydown', function(e){
+      if (e.key === 'Enter'){
+        var a = drawer.querySelector('.dr-body li:not(.hide) a, details.dr-lec:not(.hide) summary a');
+        if (a) a.click();
+      }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && isOpen() && !wide.matches){ setOpen(false); menuBtn.focus(); return; }
+      var t = e.target;
+      if (e.ctrlKey || e.metaKey || e.altKey || (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))) return;
+      if (e.key === 'c'){ e.preventDefault(); setOpen(!isOpen()); }
+      else if (e.key === '['){ step(-1); }
+      else if (e.key === ']'){ step(1); }
+    });
+  })();
 
   // ---------- service worker + legacy single-page hash redirects ----------
   if ('serviceWorker' in navigator){

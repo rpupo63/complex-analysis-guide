@@ -59,7 +59,7 @@ def structural_site(site: Path):
     manifest_path = site / 'site-manifest.json'
     check('site-manifest.json present', manifest_path.exists())
     # Shared chrome (tooltip, back button) and MathJax glyph-cache ids repeat on every page.
-    SHARED_IDS = {'tip', 'backbtn'}
+    SHARED_IDS = {'tip', 'backbtn', 'drawer'}
     ids_global = {}
     dangling = []
     for p in pages:

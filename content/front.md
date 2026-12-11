@@ -5,7 +5,7 @@
 <p>The main text follows the slides one by one, with every step justified. Background the slides take for granted is collected in a lettered appendix.</p>
 </header>
 
-<h3>How to read this guide</h3>
+<h3 id="howto">How to read this guide</h3>
 <p>Every numbered item is labelled by its logical status. A definition names something and cannot be wrong. A derived result is proved from earlier items. An assumption limits which situations the argument covers.</p>
 <div class="legend">
   <div><span class="tag d">Defined</span> A name or convention we choose.</div>
@@ -59,7 +59,7 @@
 <p>Every problem from the four homework sets, the three practice midterms and the two practice finals appears as an exercise, placed in the section that supplies the last tool it needs. Each has a hidden hint (the official hint where the sheet gives one) and a full solution. The practice midterms share a pattern: Problem 1 is a trigonometric integral by residues (Lecture 8), Problem 2 is growth bounds and the identity theorem (Lectures 6 and 10), Problem 3 is Rouché (Lecture 11), and Problem 4 is conformal maps and the Schwarz lemma (Lecture 12).</p>
 <p>The practice finals (five problems, two hours) range over the whole course: a real integral by a contour (Lecture 8), Rouché (Lecture 11), Liouville and Cauchy's estimate (Lectures 6 and 12), maximum modulus or conformal maps (Lectures 9 and 12), and the Schwarz lemma or harmonic functions (Lecture 12). The course gives no answers for practice finals 1 and 2; the solutions here are written for this guide. Practice finals 3 to 7 are extra practice in the same pattern, not from the course. Finals 5 to 7 were chosen so that, with finals 1 to 4, they cover the problem types of past NYU Complex Variables qualifying exams that this course teaches. Each solution says how to recognise the problem, gives an exam write-up, and lists common mistakes. Printable copies: <a href="https://github.com/rpupo63/complex-analysis-guide/tree/master/practice-finals">practice-finals/</a>.</p>
 {{problems-table}}
-<h3>Contents</h3>
+<h3 id="contents">Contents</h3>
 {{toc}}<p class="toc-unit">Reference</p>
 <ol class="toc">
   <li><span class="n">Roadmap</span><a href="#roadmap">How the course fits together</a></li>

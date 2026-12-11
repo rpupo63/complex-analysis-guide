@@ -717,20 +717,110 @@ class Guide:
             return 'href="%s#%s"' % (page, tid)
         return re.sub(r'href="#([^"]+)"', repl, html_body)
 
+    @staticmethod
+    def plain_title(t):
+        """Title without TeX markup, for the drawer filter and the top bar's 'you are here'."""
+        t = re.sub(r'\\class\{ntn-[\w-]+\}', '', t)
+        t = re.sub(r'\\(?:operatorname|mathrm|text|mathbb|mathcal)\{([^}]*)\}', r'\1', t)
+        t = re.sub(r'\\([A-Za-z]+)', r'\1', t)
+        return re.sub(r'\s+', ' ', re.sub(r'[${}_^]', '', t)).strip()
+
+    def nav_entries(self):
+        """Ordered drawer entries: (group, page, id, number, title). group: front|part|lecture|section|back|apx."""
+        if getattr(self, '_nav', None) is None:
+            e = [('front', 'index.html', 'howto', '', 'How to read this guide'),
+                 ('front', 'index.html', 'roadmap', '', 'How the course fits together'),
+                 ('front', 'index.html', 'problems', '', 'Homework, midterms and finals'),
+                 ('front', 'index.html', 'contents', '', 'Full contents')]
+            for p in self.parts:
+                e.append(('part', 'index.html', p['id'], 'Part %s' % p['numeral'], p['title']))
+                for lec in self.lectures:
+                    if lec['part'] is not p:
+                        continue
+                    page = self.lecture_page(lec['number'])
+                    e.append(('lecture', page, 'L%d' % lec['number'], str(lec['number']), lec.get('toc', lec['title'])))
+                    for s in lec['sections']:
+                        e.append(('section', page, s['id'], s['number'], s.get('toc', s['title'])))
+            e += [('back', 'back.html', 'index', '', 'Index'), ('back', 'back.html', 'notation', '', 'Notation')]
+            for letter, part in self.apx_parts.items():
+                e.append(('apxpart', 'back.html', 'apx' + letter, 'App. ' + letter, part['title']))
+                for a in self.apx:
+                    if a['id'][0] == letter:
+                        e.append(('apx', 'back.html', a['id'], a['id'][0] + '.' + a['id'][1:], a['title']))
+            self._nav = e
+        return self._nav
+
     def nav_bar(self, page):
-        links = [('<a href="index.html">Home</a>' if page != 'index.html' else '<span>Home</span>'),
-                 ('<a href="back.html">Index &amp; appendix</a>' if page != 'back.html' else '<span>Index &amp; appendix</span>')]
-        if page.startswith('L') and page.endswith('.html'):
-            try:
-                n = int(page[1:-5])
-            except ValueError:
-                n = None
-            if n is not None:
-                if n > 1:
-                    links.insert(1, '<a href="L%d.html">← Lecture %d</a>' % (n - 1, n - 1))
-                if n < len(self.lectures):
-                    links.insert(-1 if n > 1 else 1, '<a href="L%d.html">Lecture %d →</a>' % (n + 1, n + 1))
-        return '<nav class="site-nav" aria-label="Site">%s</nav>\n' % ' · '.join(links)
+        """Sticky top bar + contents drawer. Same-page links are bare #ids (guide.js jumps with go())."""
+        def href(pg, tid):
+            return '#' + tid if pg == page else '%s#%s' % (pg, tid)
+
+        def link(cls, pg, tid, num, title):
+            t = re.sub(r'\\class\{ntn-[\w-]+\}', '', title)  # no notation tooltips inside the menu
+            n = '<span class="n">%s</span>' % num if num else ''
+            return ('<a class="%s" href="%s" data-t="%s">%s<span class="t">%s</span></a>'
+                    % (cls, href(pg, tid), html.escape(((num + ' ') if num else '') + self.plain_title(title)), n, t))
+
+        out, open_list = [], None
+        def close():
+            nonlocal open_list
+            if open_list:
+                out.append('</ol></details>' if open_list == 'det' else '</ol>')
+            open_list = None
+        out.append('<p class="dr-h">Start</p><ol class="dr-list">')
+        open_list = 'ol'
+        for grp, pg, tid, num, title in self.nav_entries():
+            if grp == 'front':
+                out.append('<li>%s</li>' % link('dr-a', pg, tid, num, title))
+            elif grp == 'part':
+                close()
+                out.append('<p class="dr-h">%s</p>' % link('dr-a dr-part', pg, tid, num, title))
+            elif grp in ('lecture', 'apxpart'):
+                close()
+                cur = ' open' if pg == page and grp == 'lecture' else ''
+                lab = 'Lecture %s' % num if grp == 'lecture' else num
+                out.append('<details class="dr-lec"%s><summary>%s</summary><ol class="dr-list">'
+                           % (cur, link('dr-a dr-lt', pg, tid, lab, title)))
+                open_list = 'det'
+            elif grp == 'back':
+                if open_list != 'back':
+                    close()
+                    out.append('<p class="dr-h">Back matter</p><ol class="dr-list">')
+                    open_list = 'back'
+                out.append('<li>%s</li>' % link('dr-a', pg, tid, num, title))
+            else:
+                out.append('<li>%s</li>' % link('dr-a', pg, tid, num, title))
+        close()
+
+        n = None
+        m = re.fullmatch(r'L(\d+)\.html', page)
+        if m:
+            n = int(m.group(1))
+        nums = [L['number'] for L in self.lectures]
+        prev_l = next_l = ''
+        if n is not None:
+            i = nums.index(n)
+            if i > 0:
+                prev_l = '<a class="tb-btn" href="L%d.html" title="Lecture %d">← L%d</a>' % (nums[i - 1], nums[i - 1], nums[i - 1])
+            if i + 1 < len(nums):
+                next_l = '<a class="tb-btn" href="L%d.html" title="Lecture %d">L%d →</a>' % (nums[i + 1], nums[i + 1], nums[i + 1])
+        elif page == 'index.html':
+            next_l = '<a class="tb-btn" href="L%d.html">L%d →</a>' % (nums[0], nums[0])
+        bar = ('<header class="topbar">'
+               '<button type="button" class="tb-btn tb-menu" aria-controls="drawer" aria-expanded="false" title="Contents (c)">'
+               '<span aria-hidden="true">☰</span> <span class="tb-lbl">Contents</span></button>'
+               '<span class="tb-where" aria-live="polite">%s</span>'
+               '<span class="tb-steps"><button type="button" class="tb-btn" data-step="-1" title="Previous section ([)" aria-label="Previous section">↑</button>'
+               '<button type="button" class="tb-btn" data-step="1" title="Next section (])" aria-label="Next section">↓</button></span>'
+               '%s%s</header>\n'
+               % (html.escape(self.page_title(page).split(' · Holomorphic')[0]), prev_l, next_l))
+        drawer = ('<div class="dr-shade" hidden></div>'
+                  '<nav id="drawer" class="drawer" aria-label="Contents">'
+                  '<div class="dr-top"><a class="dr-home" href="index.html">Holomorphic Functions</a>'
+                  '<button type="button" class="dr-x" aria-label="Close contents">×</button></div>'
+                  '<input class="dr-q" type="search" placeholder="Filter sections…" aria-label="Filter sections">'
+                  '<div class="dr-body">%s</div></nav>\n' % ''.join(out))
+        return bar + drawer
 
     def wrap_monolith(self, body):
         page = (self.root / 'theme/page.html').read_text()
