@@ -1,6 +1,6 @@
 # AGENTS.md: Complex Analysis Companion
 
-This repo (`graduate/complex-analysis/guide/`) is the source for an HTML textbook of a complex analysis course (Lectures 1–18; Lecture 14 is reconstructed, not from slides). `python build.py` writes `build/guide.html` (one-page TeX build for checks/roundtrip) and the multi-page TeX tree `build/site/` (hub + one page per lecture + back matter). `node tools/prerender.mjs` typesets every formula in `build/site/*.html` in place. GitHub Pages deploys `build/site/`. `just build` runs both. Self-hosted fonts live under `theme/assets/fonts/`; a service worker (`theme/sw.js`) caches pages for offline reading.
+This repo (`graduate/complex-analysis/guide/`) is the source for an HTML textbook of a complex analysis course (Lectures 1–18; Lecture 14 is reconstructed, not from slides). `python build.py` writes `build/guide.html` (one-page TeX build for checks/roundtrip) and the multi-page TeX tree `build/site/` (hub + one page per lecture + back matter). `node tools/prerender.mjs` typesets every formula in `build/site/*.html` in place. GitHub Pages deploys `build/site/`. `just build` runs both. Self-hosted fonts live under `theme/assets/fonts/`; a service worker (`theme/sw.js`) caches pages for offline reading. It is network-first for pages, CSS, JS and the manifest (so a deploy shows at once) and cache-first only for fonts; never make pages cache-first, or readers get stuck on old versions.
 
 ## Rules
 
