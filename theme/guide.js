@@ -88,13 +88,14 @@
   // same-tag elements inside that host it is, and where it sat on screen.
   function pushReturn(fromEl, label){
     var el = anchorEl(fromEl);
-    var host = el && (el.id ? el : (el.closest && el.closest('[id]')));
-    var id = (host && host.id) || '';
+    // No id'd ancestor (most hub links): locate the link within the whole page.
+    var host = el && (el.id ? el : ((el.closest && el.closest('[id]')) || document.body));
+    var id = (host && host !== document.body && host.id) || '';
     var tag = '', n = -1, top = null;
     if (el && host){
       if (host !== el){
         tag = el.tagName.toLowerCase();
-        n = Array.prototype.indexOf.call(host.querySelectorAll(tag), el);
+        n = sameTag(host, tag).indexOf(el);
       }
       top = el.getBoundingClientRect().top;
     }
@@ -102,10 +103,14 @@
     saveStack();
   }
   function spotOf(s){
-    var host = s.id ? document.getElementById(s.id) : null;
+    var host = s.id ? document.getElementById(s.id) : (s.tag ? document.body : null);
     if (!host) return null;
     if (!s.tag || s.n < 0) return host;
-    return host.querySelectorAll(s.tag)[s.n] || host;
+    return sameTag(host, s.tag)[s.n] || host;
+  }
+  // Same-tag elements under host, skipping the tooltip (its contents change from visit to visit).
+  function sameTag(host, tag){
+    return Array.prototype.filter.call(host.querySelectorAll(tag), function(x){ return !tip.contains(x); });
   }
   // Scroll so the clicked link is back where it was on screen, then flash it.
   function restore(s){
