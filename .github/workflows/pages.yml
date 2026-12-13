@@ -5,6 +5,9 @@ name: Publish guide
 on:
   push:
     branches: [master]
+    # Session checkpoints do not change the site; do not deploy (or email failures) for them.
+    paths-ignore:
+      - '.agent-sessions/**'
   workflow_dispatch:
 
 permissions:
