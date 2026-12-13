@@ -64,6 +64,8 @@ Beto may name things in any of these ways. Resolve each to a file before answeri
 | "A.12", "appendix C.4" | appendix entry | `appendix/A12-*.md` |
 | a symbol, e.g. "$V^g_\eps$ in L3" | notation entry | `notation.yaml` (key is the `ntn-KEY` used in TeX; `target:` is the defining item) |
 
+One command does all of this: `python3 ~/.agents/skills/guide-cite/cite.py 12.16.2 §6.11 C.4 "HW2 1(b)"` (skill `guide-cite`). It rebuilds, then prints each item's source block, file:line, page URL and the items it cites.
+
 Numbers are assigned by the build, so after an edit rebuild (`python build.py`) before trusting `build/items.json`. If a number does not resolve, say so instead of guessing; it may come from an older version of the page.
 
 ## Source format
