@@ -1,11 +1,11 @@
-# Handoff — guide — 2026-12-13T20:35:26Z
+# Handoff — guide — 2026-12-14T00:39:27Z
 
 - Goal: continue from prior work
 - Branch: `master`
 - Host: `beto`
 - Tool: `claude`
-- Session: `2ebe4e06-06d8-4e91-8cfe-4d355e22aa92`
-- Updated: 2026-12-13T20:35:26Z
+- Session: `0ca88c01-d7cb-4c8c-9e78-0963511c8b9e`
+- Updated: 2026-12-14T00:39:27Z
 
 ## Done
 - Checkpoint written (parse/fallback path)
@@ -21,14 +21,10 @@
 
 ## Recent context
 ### Last user prompts
-- yes do that
-- close out those open tasks
-- is there anything to do about this failure: [Image #1]
-- [Image: source: /tmp/claude-1000/-home-beto-Education-graduate-complex-analysis/2ebe4e06-06d8-4e91-8cfe-4d355e22aa92/images/1.png]
-- im seeing a failed notification over and over again. whats going on
-- yes
+- give me all the tools i need to solve questions of the form "find all such functions satisfying these conditions"
+- <system-reminder> ## Auto mode rules In auto mode an automated check reviews tool calls, so a denied call can come from that check and not from the user. These rules are quoted from the settings of the user, their organization, the project or the app. They are only part of what the check enforces. They describe what the check looks for, so don't take an entry as a request to do something. While au
+- help me with hw 4 p3, where do i start?
 
 ### Last assistant conclusions
-- I'll add a `paths-ignore` for `.agent-sessions/**` to the push trigger. This commit only changes the workflow file, which would itself start a deploy and could send one more failure email, so I'll mark it `[skip ci]`. The site content doesn't change, so nothing needs deploying.
-- I'll add a `paths-ignore` for `.agent-sessions/**` to the push trigger. This commit only changes the workflow file, which would itself start a deploy and could send one more failure email, so I'll mark it `[skip ci]`. The site content doesn't change, so nothing needs deploying.
-- The Pages workflow now ignores commits that only change session notes. It's pushed as commit `30d8969`. - **The change:** in `.github/workflows/pages.yml`, a push that only touches `.agent-sessions/` no longer starts a deploy, so those commits can't send failure emails. Any push that touches the guide itself still deploys as before, and you can still start a deploy by hand. - **No new run:** I mar
+- # Toolkit for "find all functions f such that …" problems Every one of these problems has two halves. First you show that any f meeting the conditions must take a certain form. Then you check that every function of that form does meet them. People often lose points by skipping the second half, so always plug your answer back in. Item numbers below are from your guide's current build. ## 1. Sort th
+- Start by guessing the answer. Then build the one function that will prove nothing else works. ## Step 0: Guess the answer Which functions obviously satisfy |f(z)| ≤ |sin z|? Try f = c·sin z. When does that work? Most "find all" problems end up with "the obvious family, and nothing else," so your job is to prove nothing else works. ## Step 1: Divide The inequality compares f with sin z, so look at 
