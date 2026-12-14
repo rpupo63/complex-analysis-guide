@@ -1,11 +1,11 @@
-# Handoff — guide — 2026-12-14T00:58:04Z
+# Handoff — guide — 2026-12-14T02:27:35Z
 
 - Goal: continue from prior work
 - Branch: `master`
 - Host: `beto`
 - Tool: `claude`
-- Session: `0ca88c01-d7cb-4c8c-9e78-0963511c8b9e`
-- Updated: 2026-12-14T00:58:04Z
+- Session: `3d8f0d2b-7631-476d-9391-8e82fc4072b6`
+- Updated: 2026-12-14T02:27:35Z
 
 ## Done
 - Checkpoint written (parse/fallback path)
@@ -21,10 +21,13 @@
 
 ## Recent context
 ### Last user prompts
-- give me all the tools i need to solve questions of the form "find all such functions satisfying these conditions"
+- help me round out this proof using the proper math from the guide: <pasted_content id="fead"> %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% %%% Problem 7 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% \item \textit{Let $f$ be an entire function with $f(z+1)=f(z)$ for all $z\in\mathbb{C}$.} \begin{enumerate}[label=(\alph*)] \item \textit{Show that there is a holomorphic function $g$ on $\m
 - <system-reminder> ## Auto mode rules In auto mode an automated check reviews tool calls, so a denied call can come from that check and not from the user. These rules are quoted from the settings of the user, their organization, the project or the app. They are only part of what the check enforces. They describe what the check looks for, so don't take an entry as a request to do something. While au
-- help me with hw 4 p3, where do i start?
+- wheres the gluing theorem i need here?
+- is this correctL <pasted_content id="fead"> \begin{enumerate}[label=(\alph*)] \item \textit{Show that there is a holomorphic function $g$ on $\mathbb{C}\setminus\{0\}$ such that $f(z)=g(e^{2\pi iz})$ for all $z\in\mathbb{C}$.} \vspace{0.2cm} \textbf{Answer:} Let's reverse engineer this by seeing what $f(e^{2\pi i z})$ gives us and continue until we have a holomorphic function on $e^{2\pi i z}$: \[
+- rewrite your answer as close to my original as possible
 
 ### Last assistant conclusions
-- # Toolkit for "find all functions f such that …" problems Every one of these problems has two halves. First you show that any f meeting the conditions must take a certain form. Then you check that every function of that form does meet them. People often lose points by skipping the second half, so always plug your answer back in. Item numbers below are from your guide's current build. ## 1. Sort th
-- Start by guessing the answer. Then build the one function that will prove nothing else works. ## Step 0: Guess the answer Which functions obviously satisfy |f(z)| ≤ |sin z|? Try f = c·sin z. When does that work? Most "find all" problems end up with "the obvious family, and nothing else," so your job is to prove nothing else works. ## Step 1: Divide The inequality compares f with sin z, so look at 
+- The gluing result is **Proposition 11.1.2 ("gluing and uniqueness")**, part (1). It's in Lecture 11, §11.1 "Analytic continuation", the first section of that lecture. - **Source file:** `guide/content/L11/01-analytic-continuation.md` - **On the site:** the `L11.html` page, anchor `#it-11-1-2` - **Label:** `prop:gluing-and-uniqueness` What it says: > Let $U$, $V$, $W$ be open. > (1) **Gluing.** If 
+- No, not yet. The overall structure (two branches, then glue) is right, but there are three real problems and a few typos. ## 1. Your $g_2$ is the wrong function Use the principal $\operatorname{Log}$ on $-w$. For $w=e^{2\pi iz}$ we have $-w=e^{i\pi}e^{2\pi iz}$, so $$\operatorname{Log}(-w)=2\pi iz+i\pi+2\pi ik\quad(k\in\mathbb Z).$$ Then $$i\,\frac{\operatorname{Log}(-w)}{2\pi}=\frac{i(2\pi iz+i\p
+- Here's your proof with only the necessary fixes. I kept your reverse-engineering lines and your wording. ```latex \textbf{Answer:} Let's reverse engineer this by seeing what $f(e^{2\pi i z})$ gives us and continue until we have a holomorphic function on $e^{2\pi i z}$: \[f(z)=u(z)+iv(z)\implies f(e^{2\pi i z})=u(e^{2\pi i z})+iv(e^{2\pi i z})\] \[\implies f(\log e^{2\pi i z})=u(2\pi i z+2\pi i k)+
