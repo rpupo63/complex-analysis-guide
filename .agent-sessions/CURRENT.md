@@ -1,11 +1,11 @@
-# Handoff — guide — 2026-12-14T00:39:27Z
+# Handoff — guide — 2026-12-14T00:58:04Z
 
 - Goal: continue from prior work
 - Branch: `master`
 - Host: `beto`
 - Tool: `claude`
 - Session: `0ca88c01-d7cb-4c8c-9e78-0963511c8b9e`
-- Updated: 2026-12-14T00:39:27Z
+- Updated: 2026-12-14T00:58:04Z
 
 ## Done
 - Checkpoint written (parse/fallback path)
