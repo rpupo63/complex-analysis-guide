@@ -731,6 +731,7 @@ class Guide:
             e = [('front', 'index.html', 'howto', '', 'How to read this guide'),
                  ('front', 'index.html', 'roadmap', '', 'How the course fits together'),
                  ('front', 'index.html', 'problems', '', 'Homework, midterms and finals'),
+                 ('front', 'index.html', 'final', '', 'Final exam checklist'),
                  ('front', 'index.html', 'contents', '', 'Full contents')]
             for p in self.parts:
                 e.append(('part', 'index.html', p['id'], 'Part %s' % p['numeral'], p['title']))
